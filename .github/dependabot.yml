@@ -9,6 +9,10 @@ updates:
     groups:
       python:
         update-types: [minor, patch]
+      # Security fixes ignore the schedule: one pull request for all, not one per package.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: github-actions
     directory: /
