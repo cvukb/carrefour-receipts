@@ -65,6 +65,22 @@ the same cagnotte (`total_deferred_discount`). Months where no source mentions i
 {% enddocs %}
 
 
+{% docs personal_inflation %}
+How the price of *the same products* moved, on shelf prices, next to INSEE's food index on
+the same months. Buying cheaper brands or more promotions is not deflation, so neither
+enters the figure. A personal basket is a small sample: read the 80% interval, and
+`basket_share`, before the number itself. Method:
+`carrefour_receipts_api.analysis.prices`.
+{% enddocs %}
+
+
+{% docs spend_change %}
+Why the last 12 months cost more or less than the 12 before: price, quantity, assortment
+(dearer or cheaper choices), checkout discounts, and what is not tied to an article
+(coupons, promo codes). The effects add up exactly to the change in the amount paid.
+{% enddocs %}
+
+
 {% docs loyalty_operation_id %}
 Natural key of a fidélité operation (the API's `operationId`) — one shopping trip's
 cagnotte movement. The `/loyalty/transactions` endpoint exposes loyalty only at operation

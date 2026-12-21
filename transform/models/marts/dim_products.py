@@ -31,7 +31,7 @@ def model(dbt, session):
         dbt.ref("seed_product_keywords").df().to_dict("records"),
         subcategories.to_dict("records"),
     )
-    category_of = dict(zip(subcategories["subcategory"], subcategories["category"]))
+    category_of = dict(zip(subcategories["subcategory"], subcategories["category"], strict=True))
     decisions = read_decisions(config.PRODUCT_LABELS_FILE)
 
     rows = []

@@ -1,21 +1,21 @@
-.PHONY: classify demo eval-assistant install lint format format-check typecheck test elt dbt build clean dashboard assistant docs-dbt docker-build docker-run auth-service
+.PHONY: refresh-cpi classify demo eval-assistant install lint format format-check typecheck test elt dbt build clean dashboard assistant docs-dbt docker-build docker-run auth-service
 
 # Dev workflow. Requires `uv` (https://docs.astral.sh/uv/).
 
 # Modern data stack modules — mypy scope (legacy modules have unresolved typing debt).
-STACK := src/carrefour_receipts_api/config.py src/carrefour_receipts_api/db.py src/carrefour_receipts_api/demo_data.py src/carrefour_receipts_api/categorization.py src/carrefour_receipts_api/logging_config.py src/carrefour_receipts_api/elt src/carrefour_receipts_api/dashboard src/carrefour_receipts_api/auth_service src/carrefour_receipts_api/assistant
+STACK := src/carrefour_receipts_api/config.py src/carrefour_receipts_api/db.py src/carrefour_receipts_api/demo_data.py src/carrefour_receipts_api/categorization.py src/carrefour_receipts_api/analysis src/carrefour_receipts_api/logging_config.py src/carrefour_receipts_api/elt src/carrefour_receipts_api/dashboard src/carrefour_receipts_api/auth_service src/carrefour_receipts_api/assistant
 
 install:  ## Create the venv and install the full local stack (dev + `all` extra)
 	uv sync --extra all
 
 lint:  ## Ruff lint (whole codebase)
-	uv run ruff check src tests
+	uv run ruff check src tests tools transform
 
 format:  ## Auto-format the whole codebase
-	uv run ruff format src
+	uv run ruff format src tests tools transform
 
 format-check:  ## Check formatting without modifying files (CI / pre-commit parity)
-	uv run ruff format --check src
+	uv run ruff format --check src tests tools transform
 
 typecheck:  ## Mypy on the modern stack code (legacy modules excluded — unresolved typing debt)
 	uv run mypy $(STACK)
@@ -42,6 +42,9 @@ assistant:  ## Run the dashboard incl. the NL financial assistant page (ASSISTAN
 
 classify:  ## Let the configured model classify your product labels (then `make dbt`)
 	uv run --extra elt --extra assistant python -m carrefour_receipts_api.assistant.classify
+
+refresh-cpi:  ## Download the latest INSEE food price index (then `make dbt`)
+	uv run python tools/refresh_food_cpi.py
 
 eval-assistant:  ## Score the assistant on reference questions, on fictional data (uses your quota)
 	uv run --extra elt --extra assistant python tools/eval_assistant.py

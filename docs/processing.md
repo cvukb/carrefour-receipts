@@ -81,6 +81,8 @@ Quantities and amounts are those **delivered**. Orders carry no per-line VAT.
 each purchase. Store receipts match to the cent (a dbt warning says otherwise); some Drive
 orders keep a small gap (weighed articles, refunds, a promo code that did not apply).
 
+Methods behind the analytics marts: [analysis.md](analysis.md).
+
 ## Marts — store + Drive unified by `channel`
 
 The star schema keeps **separate facts** (`fct_receipts`/`fct_receipt_lines` and

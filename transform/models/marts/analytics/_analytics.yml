@@ -10,6 +10,9 @@ models:
       - name: year_month
         description: "Month as YYYY-MM (join key for the time-series marts)."
         tests: [not_null, unique]
+      - name: is_complete
+        description: "False for a first or last month seen only in part."
+        tests: [not_null]
 
   - name: mart_monthly_spend
     description: >
@@ -138,3 +141,105 @@ models:
         description: "Kilograms for loose produce, articles otherwise."
       - name: net_grams
         description: "Grams bought (scale, or pack size in the label); NULL when unknown."
+
+  - name: int_food_prices
+    description: "Shelf spend and quantity per food product and month: input of the price indexes."
+
+  - name: int_product_windows
+    description: >
+      Each product over 12 months (`_now`) and the 12 before (`_before`), for every month
+      end with two full years behind it.
+    columns:
+      - name: window_month
+        tests: [not_null]
+      - name: is_comparable
+        description: "Bought in both years at prices that can belong to the same article."
+        tests: [not_null]
+
+  - name: mart_monthly_overview
+    description: "One row per month, both channels: paid, saved, cagnotte, trips, average basket."
+    columns:
+      - name: year_month
+        tests: [not_null, unique]
+      - name: total_paid
+        tests: [not_null]
+      - name: shelf_spend
+        description: "Before checkout discounts: total_paid + immediate_discount."
+      - name: discount_rate
+        description: "Checkout discount as a share of the shelf price."
+      - name: loyalty_earned
+        description: "Cagnotte earned; NULL when unknown (see loyalty_coverage)."
+      - name: average_basket
+        description: "Amount paid per trip, refund slips excluded."
+
+  - name: mart_inflation
+    description: '{{ doc("personal_inflation") }}'
+    columns:
+      - name: year_month
+        description: "Last month of the 12 compared with the 12 before."
+        tests: [not_null, unique]
+      - name: inflation
+        description: "Price change of the same food products, 0.04 = +4%."
+        tests: [not_null]
+      - name: inflation_low
+        description: "Lower bound of the 80% interval."
+      - name: inflation_high
+        description: "Upper bound of the 80% interval."
+      - name: insee_inflation
+        description: "Same months, INSEE food index; NULL when the seed is too old."
+      - name: basket_share
+        description: "Share of the food spend covered by the products compared."
+
+  - name: mart_price_index
+    description: '{{ doc("personal_inflation") }}'
+    columns:
+      - name: quarter_label
+        tests: [not_null, unique]
+      - name: price_index
+        description: "Price level of the food bought, 100 in the first full quarter."
+        tests: [not_null]
+      - name: insee_index
+        description: "INSEE food index, also 100 in that quarter."
+
+  - name: mart_spend_change
+    description: '{{ doc("spend_change") }}'
+    columns:
+      - name: window_month
+        tests: [not_null]
+      - name: effect
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["price", "quantity", "assortment", "discount", "other"]
+      - name: amount
+        description: "Euros, positive when it raised the spending."
+        tests: [not_null]
+      - name: price_coverage
+        description: "Share of the spend whose price could be compared from one year to the next."
+
+  - name: mart_product_summary
+    description: "Every product over the last 12 complete months against the 12 before."
+    columns:
+      - name: product_label
+        tests: [not_null]
+      - name: price_effect
+        description: "Euros added (or saved) over the year by the price change alone."
+
+  - name: mart_spend_forecast
+    description: >
+      Expected spending for the month of the last purchase loaded (horizon 0) and the next
+      three, with an 80% interval taken from the errors the method made on past months.
+    columns:
+      - name: horizon
+        tests: [not_null, unique]
+      - name: method
+        description: "Candidate with the smallest replayed error: mean_3m, mean_6m, mean_12m or seasonal."
+
+  - name: mart_unusual_months
+    description: "Distance of each month from the 12 before it, and the subcategory behind it."
+    columns:
+      - name: year_month
+        tests: [not_null, unique]
+      - name: is_unusual
+        tests: [not_null]

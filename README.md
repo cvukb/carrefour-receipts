@@ -77,6 +77,7 @@ places:
 | [docs/architecture.md](docs/architecture.md) | End-to-end data flow and how the pieces fit |
 | [docs/api-extraction.md](docs/api-extraction.md) | Scraping & authentication (cookies, Cloudflare), extractors |
 | [docs/processing.md](docs/processing.md) | Product classification, loading rules, loyalty coverage, reconciliation |
+| [docs/analysis.md](docs/analysis.md) | Inflation, spending breakdown, forecast: methods and limits |
 | [docs/dashboard.md](docs/dashboard.md) | Running the Streamlit dashboard (local + Docker) |
 | [docs/assistant.md](docs/assistant.md) | Natural-language SQL assistant (subscription, API or local; setup, architecture) |
 | [docs/deployment.md](docs/deployment.md) | Containerized batch ingestion (`make build` as a re-runnable job) |

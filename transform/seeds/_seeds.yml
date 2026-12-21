@@ -52,3 +52,18 @@ seeds:
               arguments:
                 values: [-1, 0, 1]
                 quote: false
+
+  - name: seed_food_cpi
+    description: >
+      Consumer price index for food in France, all households, monthly, 2025 = 100.
+      Source: Insee, series 011813717 (https://www.insee.fr/fr/statistiques/serie/011813717).
+      Refresh with `make refresh-cpi`.
+    config:
+      column_types:
+        month: date
+        index_value: double
+    columns:
+      - name: month
+        tests: [not_null, unique]
+      - name: index_value
+        tests: [not_null]

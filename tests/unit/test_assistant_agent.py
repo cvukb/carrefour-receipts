@@ -54,7 +54,13 @@ def _scripted(*steps):
 
 def test_answer_recovers_from_bad_sql_and_charts(db):
     sql = "select year_month, total_paid from main.mart_monthly_spend order by 1"
-    chart = {"result_number": 1, "kind": "bar", "x": "year_month", "y": ["total_paid"], "title": "T"}
+    chart = {
+        "result_number": 1,
+        "kind": "bar",
+        "x": "year_month",
+        "y": ["total_paid"],
+        "title": "T",
+    }
     model, seen = _scripted(
         ("run_sql", {"sql": "select nope from main.mart_monthly_spend"}),
         ("run_sql", {"sql": "select * from stg_receipts"}),
