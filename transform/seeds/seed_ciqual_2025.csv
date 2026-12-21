@@ -53,6 +53,7 @@ ciqual_code,ciqual_name,energy_kcal,protein,fibre,sugars,saturated_fat,salt,alco
 11110,"Sauce vinaigrette (50 à 75% d'huile), préemballée",475.0,0.55,0.75,2.11,5.52,2.2,0.0
 11179,"Sauce pesto, préemballée",370.0,3.94,2.5,3.2,4.39,2.64,0.0
 11184,Sauce (aliment moyen),246.0,1.51,1.18,4.64,2.79,1.81,0.003
+11194,"Sauce nuoc mâm ou sauce au poisson, préemballée",81.2,9.3,0.2,8.34,0.0,22.2,0.0
 12001,"Camembert, sans précision sur le type de lait (pasteurisé ou cru)",281.0,19.1,0.0,0.0,15.8,1.45,0.0
 12066,"Feta, au lait de brebis 70% minimum et lait de chèvre 30% maximum",285.0,14.8,0.2,0.0,16.8,2.27,0.0
 12068,"Fromage frais ou spécialité fromagère non affinée, nature, à tartiner, en barquette, non allégée en matière grasse",226.0,6.13,0.0,3.31,13.0,0.9,0.0
@@ -113,6 +114,8 @@ ciqual_code,ciqual_name,energy_kcal,protein,fibre,sugars,saturated_fat,salt,alco
 19016,Lait entier (aliment moyen),64.2,3.35,0.0,4.29,2.12,0.12,0.0
 19026,"Lait concentré sans sucres ajoutés, entier",120.0,6.31,0.0,9.47,3.96,0.24,0.0
 19033,Lait demi-écrémé (aliment moyen),47.8,3.38,0.0,4.91,0.98,0.087,0.0
+19050,"Lait écrémé, UHT",34.7,3.53,0.0,4.68,0.0,0.085,0.0
+19054,"Lait en poudre, écrémé",364.0,34.6,0.0,53.1,0.48,1.32,0.0
 19120,"Boisson lactée aromatisée (sans précision sur l'arôme), sucrée, au lait partiellement écrémé, enrichie et/ou restaurée en vitamine(s) et/ou minéraux (aliment moyen)",61.2,2.59,0.2,10.4,0.56,0.11,0.0
 19402,"Crème ou spécialité à base de crème légère, sans précision sur la teneur en matière grasse (aliment moyen)",248.0,2.4,0.93,2.36,16.1,0.077,0.0
 19501,"Fromage blanc, nature ou aux fruits (aliment moyen)",80.6,6.87,0.02,6.05,1.83,0.09,0.0

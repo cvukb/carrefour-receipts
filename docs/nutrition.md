@@ -69,6 +69,8 @@ No source settles these; they are choices, all in `seed_foods.csv`:
 - **Cooked per dry**, from the energy of both forms in Ciqual: lentils 2.6, other pulses 2.4,
   bulgur and quinoa 2.6, whole pasta 2.0, brown rice 1.9; instant noodles 3.3, from their
   water content. Syrups are diluted 8 times.
+- **Stand-ins**: Ciqual has no liquid seasoning (Maggi, Viandox): fish sauce is used, the
+  closest for salt. Powdered milk counts ten times its weight as dairy.
 - **Fruit** is always counted by weight (150 g), so a small fruit is less than a serving.
 - **Counted**: compotes and canned vegetables as fruit and vegetables (PNNS); sweetcorn as a
   vegetable for the Daily Dozen only; breaded fish as fish, at the weight sold; diet drinks

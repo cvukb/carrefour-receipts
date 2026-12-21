@@ -179,6 +179,9 @@ egg,egg,Œufs,,0,22000,50,false,,0.88,1,,,,,raw
 flavoured_milk,milk,Laits aromatisés,candyup|candy up|chocolat|arome|arom,1,19120,,false,1.03,1,1,,,,,elaborate
 condensed_milk,milk,Lait concentré,concentre,1,19026,,false,1.03,1,1,,,,,simple
 whole_milk,milk,Lait entier,entier|ent,0,19016,,false,1.03,1,1,,,dairy,155,raw
+semi_skimmed_milk,milk,Lait demi-écrémé,demi|1 2|12 g,1,19033,,false,1.03,1,1,,,dairy,155,raw
+skimmed_milk,milk,Lait écrémé,ecreme|ecrem|ecr|0 g|0 mg,0,19050,,false,1.03,1,1,,,dairy,155,raw
+powdered_milk,milk,Lait écrémé en poudre,poudre|regilait|regila,1,19054,,false,,1,10,,,dairy,155,simple
 milk,milk,Lait demi-écrémé ou écrémé,,0,19033,,false,1.03,1,1,,,dairy,155,raw
 fromage_blanc,yogurt,Fromages blancs et skyr,skyr|fromage blanc|faisselle|fjord|fro blc|from blanc,0,19501,,false,,1,1,,,dairy,125,simple
 petit_suisse,yogurt,Petits-suisses,petit suisse|gervais|petit filou,0,19664,,false,,1,1,,,dairy,125,simple
@@ -206,7 +209,8 @@ vinegar,sauce_condiment,Vinaigres,vinaigre|vinaig,0,11018,,false,1.0,1,1,,,,,ing
 mustard,sauce_condiment,Moutardes,moutarde,0,11013,,false,1.0,1,1,,,,,simple
 mayonnaise,sauce_condiment,Mayonnaises,mayonnaise|mayo,0,11054,,false,1.0,1,1,,,,,elaborate
 ketchup,sauce_condiment,Ketchups,ketchup,0,11008,,false,1.0,1,1,,,,,elaborate
-soy_sauce,sauce_condiment,"Sauces soja, nuoc-mâm et arômes",soja|nuoc mam|poisson|kikkoman|maggi|viandox,1,11104,,false,1.0,1,1,,,,,elaborate
+fish_sauce,sauce_condiment,Nuoc-mâm et arômes liquides,nuoc mam|poisson|maggi|viandox,1,11194,,false,1.0,1,1,,,,,elaborate
+soy_sauce,sauce_condiment,Sauces soja,soja|kikkoman,1,11104,,false,1.0,1,1,,,,,elaborate
 dressing,sauce_condiment,Vinaigrettes,vinaigrette|sauce salade,0,11110,,false,1.0,1,1,,,,,elaborate
 pesto,sauce_condiment,Pestos,pesto,0,11179,,false,,1,1,,,,,elaborate
 tomato_sauce,sauce_condiment,Sauces tomate,tomate|basilic|napolitaine|bolognaise|provencale|arrabiata|bolo,1,11107,,false,1.0,1,1,,,,,elaborate

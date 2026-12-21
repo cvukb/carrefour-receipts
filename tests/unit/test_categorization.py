@@ -140,6 +140,11 @@ def foods():
         ("LENTILLES VERTES 500G", "legume", "dry_lentil"),
         ("POIS CHICHES", "legume", "legume"),  # default of its subcategory
         ("CREME UHT 30%", "butter_cream", "cream"),
+        ("LAIT UHT ECREME 1L", "milk", "skimmed_milk"),
+        ("LAIT DEMI ECREME 1L", "milk", "semi_skimmed_milk"),
+        ("LAIT 1,2% MG 6X1L", "milk", "semi_skimmed_milk"),
+        ("LAIT ECREME EN POUDRE", "milk", "powdered_milk"),
+        ("AROME MAGGI 250G", "sauce_condiment", "fish_sauce"),
         ("BEURRE GASTRONOMIQUE", "butter_cream", "butter"),
         ("NUGGETS DE POULET", "processed_meat", "nuggets"),
         ("BLANC DE POULET 4T", "processed_meat", "poultry_ham"),
