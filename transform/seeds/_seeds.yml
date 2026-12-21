@@ -67,3 +67,107 @@ seeds:
         tests: [not_null, unique]
       - name: index_value
         tests: [not_null]
+
+  - name: seed_foods
+    description: >
+      Nutrition profile of each kind of food: which Ciqual row gives its nutrients, how much
+      one piece weighs, what part is edible, and what counts as one serving. `keywords`
+      (separated by `|`) are looked up in the label, inside the subcategory only; the row
+      without keywords is the default of its subcategory. Sources and conventions are listed
+      in `docs/nutrition.md`.
+    config:
+      column_types:
+        priority: integer
+        ciqual_code: varchar
+        piece_grams: double
+        sold_singly: boolean
+        grams_per_ml: double
+        edible_share: double
+        eaten_factor: double
+        dozen_grams: double
+        pnns_grams: double
+    columns:
+      - name: food
+        tests: [not_null, unique]
+      - name: subcategory
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('seed_subcategories')
+                field: subcategory
+      - name: ciqual_code
+        description: "Row of seed_ciqual_2025; empty when no row fits: the food is then not converted."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('seed_ciqual_2025')
+                field: ciqual_code
+      - name: piece_grams
+        description: "Edible weight of one piece, or content of one bottle."
+      - name: sold_singly
+        description: "True when an article without any size is one piece (a cauliflower, a bottle)."
+      - name: edible_share
+        description: "What is left once peeled, boned or drained; applies to weights, not to pieces."
+      - name: eaten_factor
+        description: "Grams eaten per gram bought: cooked per dry, or diluted per syrup."
+        tests: [not_null]
+      - name: dozen_group
+        description: "Benchmark of the Daily Dozen it counts for (target_key)."
+      - name: pnns_group
+        description: "Benchmark of the PNNS it counts for (target_key)."
+      - name: processing
+        description: "raw, ingredient, simple or elaborate; judged on the kind of food, not on the recipe."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["raw", "ingredient", "simple", "elaborate"]
+
+  - name: seed_ciqual_2025
+    description: >
+      Nutrients per 100 g of edible food, for the codes used by seed_foods. Values below the
+      detection threshold and traces count as 0. Source: Anses. 2025. Table de composition
+      nutritionnelle des aliments Ciqual, https://doi.org/10.57745/RDMHWY (Licence Ouverte).
+      Refresh with `make refresh-ciqual`.
+    config:
+      column_types:
+        ciqual_code: varchar
+    columns:
+      - name: ciqual_code
+        tests: [not_null, unique]
+      - name: energy_kcal
+        tests: [not_null]
+
+  - name: seed_nutrition_targets
+    description: >
+      Benchmarks of the Daily Dozen, of the French PNNS and European reference intakes, each
+      with its source.
+    config:
+      column_types:
+        target: double
+        is_measurable: boolean
+    columns:
+      - name: target_key
+        tests: [not_null]
+      - name: system
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["daily_dozen", "pnns", "eu_reference"]
+      - name: direction
+        description: "min: at least this much; max: no more than this."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["min", "max"]
+      - name: period
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["day", "week"]
+      - name: source_url
+        tests: [not_null]

@@ -1,4 +1,4 @@
-.PHONY: refresh-cpi classify demo eval-assistant install lint format format-check typecheck test elt dbt build clean dashboard assistant docs-dbt docker-build docker-run auth-service
+.PHONY: refresh-cpi refresh-ciqual classify demo eval-assistant install lint format format-check typecheck test elt dbt build clean dashboard assistant docs-dbt docker-build docker-run auth-service
 
 # Dev workflow. Requires `uv` (https://docs.astral.sh/uv/).
 
@@ -45,6 +45,9 @@ classify:  ## Let the configured model classify your product labels (then `make 
 
 refresh-cpi:  ## Download the latest INSEE food price index (then `make dbt`)
 	uv run python tools/refresh_food_cpi.py
+
+refresh-ciqual:  ## Extract the foods of seed_foods.csv from Anses's composition table (then `make dbt`)
+	uv run --with openpyxl python tools/refresh_ciqual.py
 
 eval-assistant:  ## Score the assistant on reference questions, on fictional data (uses your quota)
 	uv run --extra elt --extra assistant python tools/eval_assistant.py

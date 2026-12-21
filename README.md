@@ -22,7 +22,7 @@ End-to-end personal grocery analytics — from browser login to conversational i
 
 **📥 Extraction pipeline** — pulls in-store receipts, Drive orders and fidélité operations from the authenticated API, loads them into DuckDB via dlt, and transforms them into analytics-ready marts with dbt.
 
-**📊 Dashboard + NL assistant** — a Streamlit dashboard (KPIs, spend trends, category breakdown, price evolution) paired with a conversational assistant: ask in French, get read-only SQL, a result table and a Plotly chart — runs on your Claude subscription, a paid API (Anthropic, OpenAI) or a local Ollama model.
+**📊 Dashboard + NL assistant** — a Streamlit dashboard (spending, personal inflation, real savings, forecast, nutrition) paired with a conversational assistant: ask in French, get read-only SQL, a result table and a Plotly chart — runs on your Claude subscription, a paid API (Anthropic, OpenAI) or a local Ollama model.
 
 ## Prerequisites
 
@@ -78,6 +78,7 @@ places:
 | [docs/api-extraction.md](docs/api-extraction.md) | Scraping & authentication (cookies, Cloudflare), extractors |
 | [docs/processing.md](docs/processing.md) | Product classification, loading rules, loyalty coverage, reconciliation |
 | [docs/analysis.md](docs/analysis.md) | Inflation, spending breakdown, forecast: methods and limits |
+| [docs/nutrition.md](docs/nutrition.md) | Servings and nutrients: sources, conventions, limits |
 | [docs/dashboard.md](docs/dashboard.md) | Running the Streamlit dashboard (local + Docker) |
 | [docs/assistant.md](docs/assistant.md) | Natural-language SQL assistant (subscription, API or local; setup, architecture) |
 | [docs/deployment.md](docs/deployment.md) | Containerized batch ingestion (`make build` as a re-runnable job) |

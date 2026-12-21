@@ -20,6 +20,7 @@ TITLES = {
     "analysis.py": "Analyse financière",
     "prices.py": "Prix et inflation",
     "savings.py": "Fidélité et économies",
+    "nutrition.py": "Nutrition",
     "quality.py": "Qualité des données",
     "assistant.py": "Assistant",
 }
@@ -92,3 +93,21 @@ def test_change_is_measured_against_a_period_of_the_same_length(demo_db, monkeyp
     assert "Évolutions par rapport à : décembre 2023 à novembre 2024." in _text(app)
     everything = _open("overview.py", demo_db, monkeypatch, period="Toute la période")
     assert "Évolutions" not in _text(everything)  # nothing before to compare with
+
+
+def test_nutrition_does_not_depend_on_the_household_by_default(demo_db, monkeypatch):
+    app = _open("nutrition.py", demo_db, monkeypatch)
+    assert not app.warning
+    assert "pas ce que chacun a mangé" in _text(app)
+    # Two people cannot live on what the fictional receipts bring home: the page says so.
+    app.radio(key="basis").set_value("Par personne du foyer et par jour").run()
+    assert not app.exception
+    assert "`HOUSEHOLD_SIZE=2`" in app.warning[0].value
+
+
+def test_every_benchmark_can_be_followed_over_time(demo_db, monkeypatch):
+    app = _open("nutrition.py", demo_db, monkeypatch, period="Toute la période")
+    assert len(app.selectbox(key="benchmark").options) == 23
+    for key in (("daily_dozen", "flaxseed"), ("pnns", "alcohol"), ("eu_reference", "sugars")):
+        app.selectbox(key="benchmark").set_value(key).run()
+        assert not app.exception, key

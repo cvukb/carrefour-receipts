@@ -8,10 +8,11 @@ A multi-page [Streamlit](https://streamlit.io/) app over the dbt marts, in Frenc
 | Analyse financière | why the spending changed, habits, forecast | `mart_spend_change`, `mart_spend_forecast` |
 | Prix et inflation | personal inflation next to INSEE's, products behind it | `mart_inflation`, `mart_price_index`, `mart_product_summary` |
 | Fidélité et économies | real discount rate, cagnotte, unknown months | `mart_monthly_overview`, `mart_loyalty_coverage` |
+| Nutrition | servings, nutrients and cost against the Daily Dozen and the French guidelines | `mart_nutrition`, `mart_food_servings`, `dim_nutrition_targets` |
 | Qualité des données | what the other pages rest on, what is missing | `mart_purchase_reconciliation`, `dim_products` |
 | Assistant | your own questions, in French | see [assistant.md](assistant.md) |
 
-Methods and limits of the figures: [analysis.md](analysis.md).
+Methods and limits of the figures: [analysis.md](analysis.md), [nutrition.md](nutrition.md).
 
 ## Run
 
@@ -33,6 +34,8 @@ The database is opened read-only, so the dashboard can stay open. After a new
 - **Unknown loyalty is never zero.** Carrefour keeps about a year of loyalty history;
   older months are rebuilt from the receipts when these mention it. The others are
   hatched, and excluded from the totals.
+- **Nutrition is about purchases**, not intake. It is shown per 2,000 kcal bought; the
+  per-person view depends on `HOUSEHOLD_SIZE` in `.env`.
 - **Every chart has its table**, under "Voir les données".
 - **Light and dark** follow the system setting. Colours are in
   [.streamlit/config.toml](../.streamlit/config.toml) (interface) and

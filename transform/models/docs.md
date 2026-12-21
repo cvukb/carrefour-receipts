@@ -97,3 +97,18 @@ rolling 3/6/12-month and year-over-year (lag-12) windows span the wrong period. 
 time-series analytics mart left-joins onto this spine so empty months count as zero and
 the windows are correct.
 {% enddocs %}
+
+{% docs food_content %}
+
+One row per food line, with what it brought home: edible grams, nutrients (Ciqual 2025) and
+servings (Daily Dozen, PNNS).
+
+`weight_source` tells how solid the weight is: read on the scale or in the label
+(`measured`), a number of pieces times a usual weight (`piece`), or the amount paid divided
+by the average price per kilogram of the same food (`price`). A line without any of these is
+`unknown` and counts for nothing: the share of spending it represents must be shown next to
+any total.
+
+These are purchases for the whole household, not what anyone ate.
+
+{% enddocs %}

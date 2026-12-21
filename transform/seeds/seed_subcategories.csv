@@ -30,7 +30,7 @@ plant_milk,food,Boissons et desserts végétaux,plant,5.5
 butter_cream,food,Beurre et crème,animal,5.5
 oil_fat,food,Huiles et margarines,plant,5.5|20.0
 sauce_condiment,food,Sauces et condiments,mixed,5.5
-sugar_spread,food,"Sucre, miel et pâtes à tartiner",mixed,5.5|20.0
+sugar_spread,food,"Sucre, miel et pâtes à tartiner",plant,5.5|20.0
 sweets,food,Chocolat et confiseries,mixed,5.5|20.0
 ice_cream,food,Glaces,mixed,5.5
 savory_snack,food,Chips et apéritif,mixed,5.5|20.0

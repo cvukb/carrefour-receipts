@@ -11,6 +11,7 @@ import pytest
 
 from carrefour_receipts_api.categorization import (
     Classifier,
+    FoodFinder,
     PackSize,
     parse_pack_size,
     read_decisions,
@@ -116,10 +117,53 @@ def test_tokenize_normalizes_words():
         ("CHOCOLAT 70% NOIR", PackSize()),
         ("CHEWING GUM 5X10", PackSize()),  # pieces, not grams
         ("BANANES", PackSize()),
+        ("ENDIVES SCH.500G", PackSize(grams=500)),
+        ("1.5K POMMES", PackSize(grams=1500)),
+        ("420GPIZZA", PackSize(grams=420)),
+        ("12 0EUFS", PackSize(pieces=12)),  # a zero typed for an O
+        ("150+50G CHIPS", PackSize(grams=200)),
+        ("600G X100 BISCOTTES", PackSize(grams=600, pieces=100)),  # the pack, not each
     ],
 )
 def test_parses_pack_sizes(text, expected):
     assert parse_pack_size(text) == expected
+
+
+@pytest.fixture(scope="module")
+def foods():
+    return FoodFinder(_seed("seed_foods"))
+
+
+@pytest.mark.parametrize(
+    "label, subcategory, expected",
+    [
+        ("LENTILLES VERTES 500G", "legume", "dry_lentil"),
+        ("POIS CHICHES", "legume", "legume"),  # default of its subcategory
+        ("CREME UHT 30%", "butter_cream", "cream"),
+        ("BEURRE GASTRONOMIQUE", "butter_cream", "butter"),
+        ("NUGGETS DE POULET", "processed_meat", "nuggets"),
+        ("BLANC DE POULET 4T", "processed_meat", "poultry_ham"),
+        ("GRESSINS OLIVE", "savory_snack", "breadstick"),
+        ("CITRONS VERTS DOUX", "fruit", "lime"),
+        ("EAU 6X1.5L", "water", None),  # nothing to count
+        ("LENTILLES", None, None),
+    ],
+)
+def test_finds_the_nutrition_profile(foods, label, subcategory, expected):
+    assert foods.find(label, subcategory) == expected
+
+
+def test_foods_are_consistent():
+    rows, targets = _seed("seed_foods"), _seed("seed_nutrition_targets")
+    defaults = [row["subcategory"] for row in rows if not row["keywords"]]
+    assert len(defaults) == len(set(defaults)), "one default per subcategory"
+    assert {row["subcategory"] for row in rows} == set(defaults), "and none without"
+    for system, column in (("daily_dozen", "dozen"), ("pnns", "pnns")):
+        keys = {t["target_key"] for t in targets if t["system"] == system}
+        for row in rows:
+            group, grams = row[f"{column}_group"], row[f"{column}_grams"]
+            assert bool(group) == bool(grams), row["food"]
+            assert not group or group in keys, row["food"]
 
 
 def test_local_decisions_are_read_by_label(tmp_path):

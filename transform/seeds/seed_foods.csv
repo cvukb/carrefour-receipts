@@ -1,0 +1,266 @@
+food,subcategory,label_fr,keywords,priority,ciqual_code,piece_grams,sold_singly,grams_per_ml,edible_share,eaten_factor,dozen_group,dozen_grams,pnns_group,pnns_grams,processing
+strawberry,fruit_berry,Fraises,fraise|gariguette|charlotte,0,13014,,false,,0.94,1,berries,70,fruit_veg,80,raw
+raspberry,fruit_berry,Framboises,framboise,0,13015,,false,,0.96,1,berries,70,fruit_veg,80,raw
+blueberry,fruit_berry,Myrtilles,myrtille,0,13028,,false,,0.95,1,berries,70,fruit_veg,80,raw
+cherry,fruit_berry,Cerises,cerise|griotte|bigarreau,0,13008,,false,,0.92,1,berries,70,fruit_veg,80,raw
+berries,fruit_berry,Autres fruits rouges,,0,13019,,false,,0.95,1,berries,70,fruit_veg,80,raw
+cherry_fruit,fruit,Cerises,cerise|bigarreau,0,13008,,false,,0.92,1,berries,70,fruit_veg,80,raw
+banana,fruit,Bananes,banane,0,13005,118,false,,0.64,1,other_fruit,150,fruit_veg,80,raw
+golden_kiwi,fruit,Kiwis jaunes,kiwi jaune|kiwi gold|kiwi sungold,0,13021,81,false,,0.72,1,other_fruit,150,fruit_veg,80,raw
+kiwi,fruit,Kiwis,kiwi,0,13021,69,false,,0.76,1,other_fruit,150,fruit_veg,80,raw
+avocado,fruit,Avocats,avocat,0,13004,136,true,,0.67,1,other_fruit,150,fruit_veg,80,raw
+apple,fruit,Pommes,pomme|gala|golden|granny|pink lady|chantecler|ariane|jazz|reinette|pom,0,13039,182,false,,0.9,1,other_fruit,150,fruit_veg,80,raw
+pear,fruit,Poires,poire|conference|williams|comice,0,13037,178,false,,0.9,1,other_fruit,150,fruit_veg,80,raw
+orange,fruit,Oranges,orange|oran,0,13034,131,false,,0.73,1,other_fruit,150,fruit_veg,80,raw
+mandarin,fruit,Clémentines et mandarines,clementine|mandarine|clem,0,13024,88,false,,0.74,1,other_fruit,150,fruit_veg,80,raw
+lime,fruit,Citrons verts,citron vert|lime,0,13067,67,true,,0.84,1,other_fruit,150,fruit_veg,80,raw
+lemon,fruit,Citrons,citron,0,13009,58,false,,0.53,1,other_fruit,150,fruit_veg,80,raw
+grapefruit,fruit,Pomelos,pomelo|pamplemousse,0,13040,246,true,,0.51,1,other_fruit,150,fruit_veg,80,raw
+mango,fruit,Mangues,mangue,0,13025,336,true,,0.71,1,other_fruit,150,fruit_veg,80,raw
+pineapple,fruit,Ananas,ananas,0,13002,905,true,,0.51,1,other_fruit,150,fruit_veg,80,raw
+melon,fruit,Melons,melon,0,13026,552,true,,0.51,1,other_fruit,150,fruit_veg,80,raw
+watermelon,fruit,Pastèques,pasteque,0,13036,,false,,0.52,1,other_fruit,150,fruit_veg,80,raw
+grape,fruit,Raisins,raisin,0,13395,,false,,0.96,1,other_fruit,150,fruit_veg,80,raw
+peach,fruit,Pêches,peche|pech,0,13398,150,false,,0.96,1,other_fruit,150,fruit_veg,80,raw
+nectarine,fruit,Nectarines,nectarine|brugnon,0,13399,142,false,,0.91,1,other_fruit,150,fruit_veg,80,raw
+apricot,fruit,Abricots,abricot,0,13000,35,false,,0.93,1,other_fruit,150,fruit_veg,80,raw
+plum,fruit,Prunes,prune|mirabelle|quetsche|reine claude,0,13100,66,false,,0.94,1,other_fruit,150,fruit_veg,80,raw
+fig,fruit,Figues,figue,0,13012,50,false,,0.99,1,other_fruit,150,fruit_veg,80,raw
+persimmon,fruit,Kakis,kaki|persimon,0,13066,168,true,,0.84,1,other_fruit,150,fruit_veg,80,raw
+pomegranate,fruit,Grenades,grenade,0,13018,282,true,,0.56,1,other_fruit,150,fruit_veg,80,raw
+papaya,fruit,Papayes,papaye,0,13035,,false,,0.62,1,other_fruit,150,fruit_veg,80,raw
+fruit,fruit,Autres fruits,,0,13999,,false,,0.85,1,other_fruit,150,fruit_veg,80,raw
+dried_fruit,fruit_dried,Fruits secs sucrés,,0,13996,,false,,1,1,other_fruit,40,,,simple
+canned_pineapple,fruit_processed,Ananas en conserve,ananas,0,13719,,false,,0.68,1,,,fruit_veg,80,simple
+fruit_spread,fruit_processed,Préparations de fruits à tartiner,prepa|preparation,0,31082,,false,,1,1,,,,,simple
+compote,fruit_processed,Compotes et fruits en conserve,,0,13185,,false,,1,1,,,fruit_veg,80,simple
+broccoli,vegetable_cruciferous,Brocolis,brocoli|broccoli|brocolis,0,20057,,false,,0.61,1,cruciferous,90,fruit_veg,80,raw
+cauliflower,vegetable_cruciferous,Choux-fleurs,chou fleur|choufleur|choudou,0,20016,588,true,,0.39,1,cruciferous,90,fruit_veg,80,raw
+romanesco,vegetable_cruciferous,Choux romanesco,romanesco,0,20280,,false,,0.61,1,cruciferous,90,fruit_veg,80,raw
+brussels_sprout,vegetable_cruciferous,Choux de Bruxelles,chou bruxelle|bruxelle,0,20058,,false,,0.9,1,cruciferous,90,fruit_veg,80,raw
+chinese_cabbage,vegetable_cruciferous,Choux chinois,chou chinois|pak choi|bok choy|pe tsai,0,20167,,false,,0.93,1,cruciferous,90,fruit_veg,80,raw
+red_cabbage,vegetable_cruciferous,Choux rouges,chou rouge,0,20014,839,true,,0.8,1,cruciferous,90,fruit_veg,80,raw
+white_cabbage,vegetable_cruciferous,Choux blancs,chou blanc,0,20116,908,true,,0.8,1,cruciferous,90,fruit_veg,80,raw
+kale,vegetable_cruciferous,Chou kale,kale,0,20346,,false,,1,1,greens,60,fruit_veg,80,raw
+rocket_cruciferous,vegetable_cruciferous,Roquette,roquette,0,20217,,false,,1,1,greens,60,fruit_veg,80,raw
+radish,vegetable_cruciferous,Radis,radis,0,20045,,false,,0.9,1,cruciferous,90,fruit_veg,80,raw
+cabbage,vegetable_cruciferous,Autres choux,,0,20069,,false,,0.8,1,cruciferous,90,fruit_veg,80,raw
+cooked_spinach,vegetable_leafy,Épinards surgelés ou en conserve,epinard hache|epinard branche|epinard creme|epinard surgele,0,20060,,false,,1,1,greens,90,fruit_veg,80,raw
+spinach,vegetable_leafy,Épinards frais,epinard,0,20059,,false,,0.72,1,greens,60,fruit_veg,80,raw
+rocket,vegetable_leafy,Roquette,roquette,0,20217,,false,,1,1,greens,60,fruit_veg,80,raw
+young_leaves,vegetable_leafy,Mesclun et jeunes pousses,mesclun|jeune pousse,0,20270,,false,,1,1,greens,60,fruit_veg,80,raw
+kale_leafy,vegetable_leafy,Chou kale,kale,0,20346,,false,,1,1,greens,60,fruit_veg,80,raw
+chard,vegetable_leafy,Blettes,blette|bette,0,20301,,false,,1,1,greens,90,fruit_veg,80,raw
+watercress,vegetable_leafy,Cresson,cresson,0,20022,,false,,1,1,cruciferous,60,fruit_veg,80,raw
+lambs_lettuce,vegetable_leafy,Mâche,mache,0,20099,,false,,1,1,other_vegetables,60,fruit_veg,80,raw
+endive,vegetable_leafy,Endives,endive|chicon,0,20026,53,false,,0.89,1,other_vegetables,60,fruit_veg,80,raw
+iceberg,vegetable_leafy,Laitue iceberg,iceberg,0,20200,539,true,,0.95,1,other_vegetables,60,fruit_veg,80,raw
+romaine,vegetable_leafy,Romaine et sucrine,romaine|sucrine,0,20171,,false,,0.94,1,other_vegetables,60,fruit_veg,80,raw
+lettuce,vegetable_leafy,Laitues et salades vertes,,0,25604,163,true,,0.74,1,other_vegetables,60,fruit_veg,80,raw
+cherry_tomato,vegetable,Tomates cerises,tomate cerise|tom cerise|tomate cocktail,0,20172,,false,,1,1,other_vegetables,90,fruit_veg,80,raw
+tomato_paste,vegetable,Concentré de tomate,concentre|double concentre,1,20068,,false,,1,1,,,,,simple
+canned_tomato,vegetable,Tomates en conserve,pulpe|tomate pelee|coulis|tomate concassee|puree tomate|passata|polpa,1,20169,,false,,1,1,other_vegetables,90,fruit_veg,80,simple
+tomato,vegetable,Tomates,tomate|tom,0,20385,123,false,,0.91,1,other_vegetables,90,fruit_veg,80,raw
+carrot,vegetable,Carottes,carotte,0,20009,61,false,,0.89,1,other_vegetables,90,fruit_veg,80,raw
+cucumber,vegetable,Concombres,concombre,0,20019,301,true,,0.97,1,other_vegetables,90,fruit_veg,80,raw
+courgette,vegetable,Courgettes,courgette,0,20020,196,false,,0.95,1,other_vegetables,90,fruit_veg,80,raw
+aubergine,vegetable,Aubergines,aubergine,0,20053,458,true,,0.81,1,other_vegetables,90,fruit_veg,80,raw
+pepper,vegetable,Poivrons,poivron,0,20041,119,false,,0.82,1,other_vegetables,90,fruit_veg,80,raw
+onion,vegetable,Oignons,oignon|cebette|oign|oig,0,20034,110,false,,0.9,1,other_vegetables,90,fruit_veg,80,raw
+shallot,vegetable,Échalotes,echalote|echalion|echal|echalot,0,20097,,false,,0.88,1,other_vegetables,90,fruit_veg,80,raw
+garlic,vegetable,Ail,ail,0,11000,,false,,0.87,1,,,,,raw
+mushroom,vegetable,Champignons,champignon|pleurote|cepe|girolle|champ,0,20010,,false,,0.97,1,other_vegetables,90,fruit_veg,80,raw
+leek,vegetable,Poireaux,poireau,0,20039,89,false,,0.44,1,other_vegetables,90,fruit_veg,80,raw
+green_bean,vegetable,Haricots verts,haricot vert|haricot beurre|haricot plat|coco plat|haricot coco plat,0,20061,,false,,0.88,1,other_vegetables,90,fruit_veg,80,raw
+green_pea,vegetable,Petits pois,petit pois|pois carotte,0,20084,,false,,1,1,beans,100,fruit_veg,80,raw
+sweetcorn,vegetable,Maïs doux,mais,0,20066,,false,,1,1,other_vegetables,90,,,raw
+artichoke_heart,vegetable,Cœurs et fonds d'artichaut,coeur artichaut|fond artichaut,0,20155,,false,,1,1,other_vegetables,90,fruit_veg,80,simple
+artichoke,vegetable,Artichauts,artichaut,0,20052,128,true,,0.4,1,other_vegetables,90,fruit_veg,80,raw
+beetroot,vegetable,Betteraves,betterave,0,20003,,false,,1,1,other_vegetables,90,fruit_veg,80,raw
+celeriac,vegetable,Céleri-rave,celeri rave|celeri remoulade,0,20055,,false,,0.86,1,other_vegetables,90,fruit_veg,80,raw
+celery,vegetable,Céleri branche,celeri,0,20023,,false,,0.89,1,other_vegetables,90,fruit_veg,80,raw
+fennel,vegetable,Fenouil,fenouil,0,20028,234,false,,0.72,1,other_vegetables,90,fruit_veg,80,raw
+butternut,vegetable,Courges butternut,butternut|doubeurre,0,20138,,false,,0.84,1,other_vegetables,90,fruit_veg,80,raw
+red_kuri,vegetable,Potimarrons,potimarron,0,20132,,false,,0.71,1,other_vegetables,90,fruit_veg,80,raw
+pumpkin,vegetable,Potirons et courges,potiron|courge|citrouille,0,20044,,false,,0.7,1,other_vegetables,90,fruit_veg,80,raw
+asparagus,vegetable,Asperges,asperge|asp,0,20279,,false,,0.53,1,other_vegetables,90,fruit_veg,80,raw
+turnip,vegetable,Navets,navet,0,20064,,false,,0.81,1,other_vegetables,90,fruit_veg,80,raw
+sweet_potato,vegetable,Patates douces,patate douce,0,4101,130,false,,0.72,1,other_vegetables,90,,,raw
+starchy_root,vegetable,"Ignames, taros et manioc",taro|igname|manioc,0,53502,,false,,0.86,1,,,,,raw
+vegetables,vegetable,Autres légumes,,0,25616,,false,,0.9,1,other_vegetables,90,fruit_veg,80,raw
+sweet_potato_tuber,potato,Patates douces,patate douce,0,4101,130,false,,0.72,1,other_vegetables,90,,,raw
+fried_potato,potato,Frites et pommes de terre cuisinées,frite|rosti|potatoe|pomme noisette|duchesse|croquette|rissole|rape,0,4049,,false,,1,1,,,,,elaborate
+potato,potato,Pommes de terre,,0,4008,213,false,,0.75,1,,,,,raw
+hummus,legume,Houmous,houmous|houmou|hommos|humus,0,25621,,false,,1,1,beans,70,,,simple
+tofu,legume,Tofu et tempeh,tofu|tempeh,0,20904,,false,,1,1,beans,80,,,simple
+canned_legume,legume,Légumes secs en conserve,bte|boite|bocal|conserve|cuisine|cuit,1,20700,,false,,0.56,1,beans,100,legumes,100,simple
+dry_lentil,legume,Lentilles sèches,lentille,0,20359,,false,,1,2.6,beans,100,legumes,100,raw
+dry_legume,legume,Autres légumes secs,sec|pois casse|mungo|azuki|feve|flageolet,0,20516,,false,,1,2.4,beans,100,legumes,100,raw
+legume,legume,Pois chiches et haricots,,0,20700,,false,,0.56,1,beans,100,legumes,100,simple
+peanut_butter,nuts_seeds,Beurre de cacahuète,beurre cacahuete|pate arachide|puree amande|puree cacahuete|puree noisette|beurre arachide|bdc|pate darachide|pat cacahuet|pate cacahuete,0,15202,,false,,1,1,nuts_seeds,32,,,simple
+coconut,nuts_seeds,Noix de coco,coco,0,15007,,false,,1,1,,,,,raw
+salted_nuts,nuts_seeds,Fruits à coque salés,sale|grille sale|aperitif,1,15065,,false,,1,1,nuts_seeds,30,,,simple
+seeds,nuts_seeds,Graines,graine|sesame|chia|tournesol|courge|pignon,0,15011,,false,,1,1,nuts_seeds,30,,,raw
+chestnut,nuts_seeds,Châtaignes et marrons,chataigne|chata|marron,1,15039,,false,0.58,1,1,,,,,raw
+unsalted_nuts,nuts_seeds,Fruits à coque sans sel ajouté,non sale|sel ajoute,1,15066,,false,,1,1,nuts_seeds,30,nuts,30,raw
+nuts,nuts_seeds,Fruits à coque,,0,15066,,false,,1,1,nuts_seeds,30,nuts,30,raw
+flaxseed,flaxseed,Graines de lin,,0,15034,,false,,1,1,flaxseed,7,,,raw
+fresh_herbs,herb_spice,Herbes fraîches,menthe|persil|basilic|coriandre|ciboulette|aneth|estragon|cerfeuil,0,11080,,false,,1,1,,,,,raw
+spices,herb_spice,Épices,,0,11081,,false,,1,1,,,,,raw
+oats,grain_whole,Flocons d'avoine et autres flocons,avoine|flocon|muesli|floc,0,32140,,false,,1,1,whole_grains,50,whole_grains,50,raw
+whole_pasta,grain_whole,Pâtes complètes,pate|spaghetti|penne|fusilli|coquillette|farfalle|macaroni|torti,0,9870,,false,,1,2.0,whole_grains,100,whole_grains,100,raw
+whole_flour,grain_whole,Farine complète,farine,0,9410,,false,,1,1,whole_grains,50,whole_grains,50,ingredient
+whole_rice,grain_whole,Riz complet,riz,0,9102,,false,,1,1.9,whole_grains,100,whole_grains,100,raw
+whole_grain,grain_whole,"Quinoa, boulgour et autres grains",,0,9690,,false,,1,2.6,whole_grains,100,whole_grains,100,raw
+rice,grain_refined,Riz blanc,riz,0,9100,,false,,1,1,,,,,raw
+couscous,grain_refined,Semoule,couscous|semoule,0,9610,,false,,1,1,,,,,raw
+flour,grain_refined,Farine,farine|maizena|fecule,0,9436,,false,,1,1,,,,,ingredient
+gnocchi,grain_refined,Gnocchis,gnocchi,0,26264,,false,,1,1,,,,,simple
+pasta,grain_refined,Pâtes,,0,9810,,false,,1,1,,,,,raw
+whole_bread,bread_whole,Pain complet,complet|complete|cplt|cpt|integral|integrale,1,7110,,false,,1,1,whole_grains,32,whole_grains,32,simple
+seeded_bread,bread_whole,Pain aux céréales,cereale|graine|cereal|multicereale,0,7255,,false,,1,1,,,whole_grains,32,simple
+other_whole_bread,bread_whole,Pain de seigle et autres,,0,7255,,false,,1,1,,,,,simple
+rusk,bread,Biscottes et pains grillés,biscotte|cracotte|grille|crouton|wasa|krisproll|petit pain grille,0,7300,,false,,1,1,,,,,simple
+baguette,bread,Baguettes,baguette|bag,0,7000,250,true,,1,1,,,,,simple
+wrap,bread,Galettes et wraps,wrap|tortilla|fajita,0,7815,,false,,1,1,,,,,simple
+sandwich_bread,bread,Pain de mie et pains à burger,mie|burger|hamburger|toast|bun,0,7200,,false,,1,1,,,,,simple
+bread,bread,Autres pains,,0,7000,,false,,1,1,,,,,simple
+muesli,breakfast_cereal,Muesli et flocons,muesli|granola|flocon|avoine|weetabix,0,32004,,false,,1,1,whole_grains,50,whole_grains,50,elaborate
+breakfast_cereal,breakfast_cereal,Autres céréales,,0,32003,,false,,1,1,,,,,elaborate
+croissant,pastry,Croissants,croissant,0,7603,57,false,,1,1,,,,,elaborate
+viennoiserie,pastry,Viennoiseries,viennoiserie|pain choc|pain choco|pain chocolat|chocolatine|pain raisin|chausson|pain lait,0,7600,,false,,1,1,,,,,elaborate
+brioche,pastry,Brioches,brioche|boulangere,0,7746,,false,,1,1,,,,,elaborate
+king_cake,pastry,Galettes des rois,galette frangipane|galette roi|frangipane|pithivier,0,23684,,false,,1,1,,,,,elaborate
+biscuit,pastry,Biscuits,biscuit|cookie|sable|petit beurre|galette|speculoo|gaufrette|gerble|lu|bn|prince|oreo|granola|palmier|boudoir|macaron|tartelette|bisc|champ elysee|champ elys,0,24000,,false,,1,1,,,,,elaborate
+crepe,pastry,Crêpes,crepe|pancake|blini,0,23799,,false,,1,1,,,,,elaborate
+waffle,pastry,Gaufres,gaufre,0,23851,,false,,1,1,,,,,elaborate
+cereal_bar,pastry,Barres céréalières,barre|bar,0,31113,,false,,1,1,,,,,elaborate
+madeleine,pastry,Madeleines,madeleine,0,24632,,false,,1,1,,,,,elaborate
+fruit_tart,pastry,Tartes aux fruits,tarte|tatin,0,23498,,false,,1,1,,,,,elaborate
+cake,pastry,Gâteaux,,0,23000,,false,,1,1,,,,,elaborate
+lean_mince,meat_red,Steak haché 5 %,hache 5|h 5|5 mg,1,6250,,false,,1,1,,,red_meat,1,raw
+mince,meat_red,Steak haché 15 à 20 %,hache 15|hache 20|15 mg|20 mg,1,6254,,false,,1,1,,,red_meat,1,raw
+mince_other,meat_red,Viande hachée,hache|hach|bolognaise|egrene,0,6252,,false,,1,1,,,red_meat,1,raw
+pork_chop,meat_red,Côtes et travers de porc,cote|cotelette|travers|echine,0,28100,,false,,0.75,1,,,red_meat,1,raw
+pork,meat_red,Porc,porc|saute porc|roti porc|filet mignon,0,28300,,false,,1,1,,,red_meat,1,raw
+veal,meat_red,Veau,veau,0,6550,,false,,1,1,,,red_meat,1,raw
+lamb,meat_red,Agneau,agneau|gigot|mouton,0,21504,,false,,1,1,,,red_meat,1,raw
+stewing_beef,meat_red,Bœuf à mijoter,bourguignon|pot feu|gite|paleron|joue,0,6231,,false,,1,1,,,red_meat,1,raw
+beef,meat_red,Bœuf,,0,6201,,false,,1,1,,,red_meat,1,raw
+breaded_poultry,poultry,Volaille panée,nugget|pane|cordon|strip|crunchy|crispy|croustillant|tender,1,25512,,false,,1,1,,,,,elaborate
+turkey,poultry,Escalopes de dinde,dinde|dde,0,36304,,false,,1,1,,,,,raw
+duck,poultry,Canard,canard|magret|cnd,0,36204,,false,,1,1,,,,,raw
+poultry_leg,poultry,"Cuisses, pilons et ailes",cuisse|cuis|pilon|aile|ht cuisse|ht cs|htc|hct,0,36002,,false,,0.73,1,,,,,raw
+poultry_fillet,poultry,Filets de poulet,filet|flt|escalope|aiguillette|aiguil|aiguillett|blanc|emince,0,36017,,false,,1,1,,,,,raw
+whole_chicken,poultry,Poulets entiers,,0,36016,,false,,0.68,1,,,,,raw
+cured_ham,processed_meat,Jambon cru,jambon cru|jambon sec|bayonne|serrano|parme|aoste|coppa,0,28800,,false,,1,1,,,processed_meat,1,elaborate
+poultry_ham,processed_meat,Blancs et rôtis de volaille en tranches,blanc poulet|blanc dinde|blanc volaille|roti poulet|roti dinde|jambon volaille|jambon dinde|blc plt|blc poulet|blc dinde|flt|filet poulet|filet dinde|blc,0,28963,,false,,1,1,,,processed_meat,1,elaborate
+bacon,processed_meat,"Lardons, bacon et poitrine",lardon|lardo|bacon|poitrine|allumette,0,28720,,false,,1,1,,,processed_meat,1,elaborate
+dry_sausage,processed_meat,Saucisson et chorizo,saucisson|chorizo|rosette|salami|saucisse seche|fuet,0,30309,,false,,1,1,,,processed_meat,1,elaborate
+sausage,processed_meat,Saucisses,saucisse|knacki|knack|chipolata|chipo|merguez|francfort|strasbourg|toulouse|hot dog,0,30780,,false,,1,1,,,processed_meat,1,elaborate
+foie_gras,processed_meat,Foie gras,foie gras|fg,0,8331,,false,,1,1,,,processed_meat,1,elaborate
+pate,processed_meat,"Pâtés, rillettes et mousses",pate|rillette|rillet|mousse|terrine|mouss,0,8332,,false,,1,1,,,processed_meat,1,elaborate
+ham,processed_meat,Jambon et rôti de porc cuits en tranches,jambon|jbn|jb|jamb|paris|roti|bpari|lbp|etouf|etouffee|torchon,0,28900,,false,,1,1,,,processed_meat,1,elaborate
+cordon_bleu,processed_meat,Cordons bleus,cordon,1,25089,,false,,1,1,,,,,elaborate
+nuggets,processed_meat,Nuggets et volaille panée,nugget|pane|tender|wing|crispy|panee,1,25512,,false,,1,1,,,,,elaborate
+charcuterie,processed_meat,Autres charcuteries,,0,30900,,false,,1,1,,,processed_meat,1,elaborate
+breaded_fish,fish,Poissons panés ou meunière,pane|meuniere|meun|beignet|nugget|fish|croustillant|batonnet,1,26029,,false,,1,1,,,fish,100,elaborate
+fish_in_sauce,fish,Poissons en sauce,bordelaise|sauce|sce|provencale|florentine,1,24998,,false,,1,1,,,fish,100,elaborate
+surimi,fish,Surimi,surimi|coraya,1,26046,,false,,1,1,,,,,elaborate
+smoked_salmon,fish,Poissons fumés,saumon fume|truite fumee|sf|haddock|fume|saum fum|saum fu,1,26037,,false,,1,1,,,fish,100,simple
+salmon,fish,Saumon,saumon|saum|truite,0,26036,,false,,1,1,,,fish,100,raw
+tuna,fish,Thon en conserve,thon,0,26039,,false,,1,1,,,fish,100,simple
+sardine,fish,Sardines en conserve,sardine|sard,0,26034,,false,,1,1,,,fish,100,simple
+mackerel,fish,Maquereaux en conserve,maquereau|mqx,0,26123,,false,,1,1,,,fish,100,simple
+prawn,fish,Crevettes,crevette|gambas|langoustine|crev,0,10021,,false,,0.87,1,,,,,raw
+shellfish,fish,Coquillages et crustacés,langouste|homard|crabe|tourteau|moule|huitre|bulot|palourde|coquille|petoncle|htre|calamar|encornet|poulpe|st jacques|noix st jacques|saint jacques,0,,,false,,1,1,,,,,raw
+white_fish,fish,Poissons blancs,,0,26129,,false,,1,1,,,fish,100,raw
+egg,egg,Œufs,,0,22000,50,false,,0.88,1,,,,,raw
+flavoured_milk,milk,Laits aromatisés,candyup|candy up|chocolat|arome|arom,1,19120,,false,1.03,1,1,,,,,elaborate
+condensed_milk,milk,Lait concentré,concentre,1,19026,,false,1.03,1,1,,,,,simple
+whole_milk,milk,Lait entier,entier|ent,0,19016,,false,1.03,1,1,,,dairy,155,raw
+milk,milk,Lait demi-écrémé ou écrémé,,0,19033,,false,1.03,1,1,,,dairy,155,raw
+fromage_blanc,yogurt,Fromages blancs et skyr,skyr|fromage blanc|faisselle|fjord|fro blc|from blanc,0,19501,,false,,1,1,,,dairy,125,simple
+petit_suisse,yogurt,Petits-suisses,petit suisse|gervais|petit filou,0,19664,,false,,1,1,,,dairy,125,simple
+plain_yogurt,yogurt,Yaourts nature,nature|nat|brasse nature|natur,0,19600,125,false,1.03,1,1,,,dairy,125,simple
+yogurt,yogurt,Autres yaourts,,0,19624,125,false,1.03,1,1,,,dairy,125,simple
+hard_cheese,cheese,Fromages à pâte pressée,emmental|emtl|comte|gruyere|raclette|cantal|parmesan|parmigiano|grana|beaufort|mimolette|gouda|edam|tomme|rape|reblochon,0,12100,,false,,1,1,,,dairy,30,simple
+cheese_spread,cheese,Fromages frais à tartiner,kiri|philadelphia|boursin|tartare|st moret|saint moret|ail fine herbe|carre frai|carre fr|madame loik|pf loik|ricotta|mascarpone,0,12068,,false,,1,1,,,dairy,30,simple
+mozzarella,cheese,Mozzarella,mozzarella|mozzarel|mozza|burrata,0,19590,,false,,1,1,,,dairy,30,simple
+feta,cheese,Feta et salades,feta|salakis|salade,0,12066,,false,,1,1,,,dairy,30,simple
+soft_cheese,cheese,"Camembert, brie et pâtes molles",camembert|brie|coulommier|coulommiers|caprice|munster|neufchatel,0,12001,,false,,1,1,,,dairy,30,simple
+processed_cheese,cheese,Fromages fondus,vache rit|vqr|fondu|toastinette|burger|apericube|vache qui rit|aperic,0,12300,,false,,1,1,,,dairy,30,elaborate
+cheese,cheese,Autres fromages,,0,12999,,false,,1,1,,,dairy,30,simple
+rice_pudding,dairy_dessert,Riz et semoules au lait,riz|semoule,0,39212,,false,,1,1,,,,,elaborate
+chocolate_mousse,dairy_dessert,Mousses au chocolat,mousse,0,39206,,false,,1,1,,,,,elaborate
+dairy_dessert,dairy_dessert,Crèmes dessert et flans,,0,39230,,false,,1,1,,,,,elaborate
+soy_dessert,plant_milk,Desserts au soja,dessert|yaourt|brasse|skyr,0,20929,,false,,1,1,,,,,elaborate
+plant_milk,plant_milk,Boissons végétales,,0,18112,,false,1.0,1,1,,,,,elaborate
+cream,butter_cream,Crème,creme|chantilly|crem|uht|fleurette|fl 30,0,19402,,false,1.0,1,1,,,,,ingredient
+salted_butter,butter_cream,Beurre demi-sel,demi sel|1 2 sel|sale,1,16413,,false,,1,1,,,,,ingredient
+light_butter,butter_cream,Beurre allégé,allege|leger,1,16415,,false,,1,1,,,,,ingredient
+butter,butter_cream,Beurre doux,,0,16414,,false,,1,1,,,,,ingredient
+oil,oil_fat,Huiles,huile|hle|olive|tournesol|colza|arachide|pepin raisin|puget,0,17001,,false,0.91,1,1,,,,,ingredient
+margarine,oil_fat,Margarines,,0,16601,,false,0.91,1,1,,,,,elaborate
+vinegar,sauce_condiment,Vinaigres,vinaigre|vinaig,0,11018,,false,1.0,1,1,,,,,ingredient
+mustard,sauce_condiment,Moutardes,moutarde,0,11013,,false,1.0,1,1,,,,,simple
+mayonnaise,sauce_condiment,Mayonnaises,mayonnaise|mayo,0,11054,,false,1.0,1,1,,,,,elaborate
+ketchup,sauce_condiment,Ketchups,ketchup,0,11008,,false,1.0,1,1,,,,,elaborate
+soy_sauce,sauce_condiment,"Sauces soja, nuoc-mâm et arômes",soja|nuoc mam|poisson|kikkoman|maggi|viandox,1,11104,,false,1.0,1,1,,,,,elaborate
+dressing,sauce_condiment,Vinaigrettes,vinaigrette|sauce salade,0,11110,,false,1.0,1,1,,,,,elaborate
+pesto,sauce_condiment,Pestos,pesto,0,11179,,false,,1,1,,,,,elaborate
+tomato_sauce,sauce_condiment,Sauces tomate,tomate|basilic|napolitaine|bolognaise|provencale|arrabiata|bolo,1,11107,,false,1.0,1,1,,,,,elaborate
+guacamole,sauce_condiment,Guacamole,guacamole|guaca,0,25620,,false,,1,1,,,,,elaborate
+gherkin,sauce_condiment,Cornichons,cornichon|capre,0,11004,,false,,0.55,1,,,,,simple
+sauce,sauce_condiment,Autres sauces,,0,11184,,false,1.0,1,1,,,,,elaborate
+chocolate_spread,sugar_spread,Pâtes à tartiner,tartiner|nutella|speculoo|pate choc|pate noisette|noisette,0,31032,,false,,1,1,,,,,elaborate
+jam,sugar_spread,Confitures,confiture|conf|bonne maman|marmelade|gelee|confi|moins sucre|moin sucre|myrtille|framboise|fraise,0,30999,,false,,1,1,,,,,simple
+honey,sugar_spread,Miel,miel,0,31008,,false,,1,1,,,,,ingredient
+table_syrup,sugar_spread,Sirops de table,sirop|erable,0,31034,,false,1.35,1,1,,,,,ingredient
+jam_sugar,sugar_spread,Sucre à confiture,spec gelee|special gelee|special confiture|confisuc|gelifiant,1,31016,,false,,1,1,,,,,ingredient
+sugar,sugar_spread,Sucre,,0,31016,,false,,1,1,,,,,ingredient
+chewing_gum,sweets,Chewing-gums,chewing|gum|freedent|fdt|hollywood|hlw|mentos|chloro|drag|dragee|tab,0,31121,,false,,1,1,,,,,elaborate
+dark_chocolate,sweets,Chocolat noir,chocolat noir|noir|choco noir,0,31005,,false,,1,1,,,,,elaborate
+chocolate,sweets,Chocolats,chocolat|choco|choc|lindt|lindor|ferrero|milka|nestle|poulain|cote or|praline|kinder|mar|twix|snicker|carre|rocher|creation|rda|lrda|mon cheri|revillon,0,31120,,false,,1,1,,,,,elaborate
+sweets,sweets,Bonbons,,0,31060,,false,,1,1,,,,,elaborate
+ice_cream,ice_cream,Glaces,,0,39527,,false,0.56,1,1,,,,,elaborate
+olives,savory_snack,Olives,olive|oliv,1,13184,,false,,1,1,,,,,simple
+salted_nut_snack,savory_snack,Cacahuètes et noix salées,cacahuete|cacahouete|cajou|pistache|amande|noix|noisette,0,15065,,false,,1,1,,,,,simple
+coated_peanut,savory_snack,Cacahuètes enrobées,curly|cacahouet|enrobe,1,38406,,false,,1,1,,,,,elaborate
+tortilla_chips,savory_snack,Chips de maïs,tortilla|torti|mai|dorito|nacho|nachip,0,38105,,false,,1,1,,,,,elaborate
+crisps,savory_snack,Chips,chip|pringle|lay,0,4004,,false,,1,1,,,,,elaborate
+breadstick,savory_snack,Gressins,gressin,1,7525,,false,,1,1,,,,,elaborate
+cracker,savory_snack,Biscuits apéritifs,,0,38399,,false,,1,1,,,,,elaborate
+pizza,prepared_meal,Pizzas,pizza|piz|pizzaiolo,1,25516,,false,,1,1,,,,,elaborate
+soup,prepared_meal,Soupes,soupe|veloute|potage|gaspacho|bouillon,0,25969,,false,1.0,1,1,,,,,elaborate
+quiche,prepared_meal,Quiches et tartes salées,quiche|tarte|flammekueche,0,25573,,false,,1,1,,,,,elaborate
+sandwich,prepared_meal,Sandwichs,sandwich|sandw|club|wrap|burger|kebab|panini,0,25522,,false,,1,1,,,,,elaborate
+croque,prepared_meal,Croque-monsieur,croque,0,25547,,false,,1,1,,,,,elaborate
+savory_crepe,prepared_meal,Crêpes et galettes garnies,crepe|galette,0,25410,,false,,1,1,,,,,elaborate
+spring_roll,prepared_meal,Nems et samoussas,nem|samoussa|rouleau printemp|accra|acra,0,25674,,false,,1,1,,,,,elaborate
+lasagne,prepared_meal,Lasagnes et cannellonis,lasagne|cannelloni|cannelo,0,25081,,false,,1,1,,,,,elaborate
+ravioli,prepared_meal,Pâtes farcies,ravioli|raviole|tortellini|ravio|cappelletti|gir|girasoli,0,25216,,false,,1,1,,,,,elaborate
+shepherds_pie,prepared_meal,Hachis parmentier,hachi|parmentier,0,25009,,false,,1,1,,,,,elaborate
+fish_meal,prepared_meal,Plats de poisson,brandade|saumon|poisson|morue|colin|saum,0,25038,,false,,1,1,,,,,elaborate
+couscous_meal,prepared_meal,Couscous et tajines,couscou|tajine|paella|couscs,0,25152,,false,,1,1,,,,,elaborate
+vegetable_gratin,prepared_meal,Gratins de légumes,gratin|poelee,0,25162,,false,,1,1,,,,,elaborate
+puff_pastry,prepared_meal,Feuilletés et friands,feuillete|friand|roule,0,25578,,false,,1,1,,,,,elaborate
+salad_meal,prepared_meal,Salades composées,taboule|salade|piemontaise,0,25608,,false,,1,1,,,,,elaborate
+instant_noodles,prepared_meal,Nouilles instantanées,nissin|demae|ramen|soupe saveur|noodle|nouille instantanee,1,9085,,false,,1,3.3,,,,,elaborate
+asian_meal,prepared_meal,Nouilles et riz cuisinés,nouille|riz|cantonai|pad thai|ramen,0,9085,,false,,1,1,,,,,elaborate
+meat_meal,prepared_meal,Plats de viande en sauce,poulet|boeuf|veau|porc|bourguignon|blanquette|cassoulet|chili,0,25172,,false,,1,1,,,,,elaborate
+other_meal,prepared_meal,Autres plats préparés,,0,,,false,,1,1,,,,,elaborate
+dilutable_syrup,soft_drink,Sirops à diluer,sirop,1,18017,,false,1.35,1,8,,,sugary_drinks,200,elaborate
+diet_drink,soft_drink,Boissons sans sucre,zero|light|ss sucre|sans sucre|max|sssc|sss|ssminican|colasss|colasssc,1,18060,,false,1.0,1,1,,,sugary_drinks,200,elaborate
+energy_drink,soft_drink,Boissons énergisantes,red bull|bull|monster|energi|energy,0,18324,,false,1.0,1,1,,,sugary_drinks,200,elaborate
+iced_tea,soft_drink,Thés glacés,ice tea|the|lipton|fuze|may tea,0,18062,,false,1.0,1,1,,,sugary_drinks,200,elaborate
+soft_drink,soft_drink,Autres sodas,,0,18029,,false,1.0,1,1,,,sugary_drinks,200,elaborate
+juice,juice,Jus de fruits,,0,2004,,false,1.0,1,1,,,sugary_drinks,200,simple
+alcohol_free_beer,alcohol,Bières sans alcool,sans alcool|tourtel|0 0,1,5030,,false,1.0,1,1,,,,,elaborate
+beer,alcohol,Bières,biere|leffe|heineken|kronenbourg|1664|desperado|grimbergen|affligem|corona|hoegaarden,0,5001,,false,1.0,1,1,,,alcohol,10,simple
+cider,alcohol,Cidres,cidre|ecusson|poire,0,5003,750,true,1.0,1,1,,,alcohol,10,simple
+spirits,alcohol,Spiritueux,whisky|whiskey|wh|rhum|vodka|gin|cognac|armagnac|pastis|ricard|calvado|tequila|jack daniel|jack daniels,0,1005,660,true,0.94,1,1,,,alcohol,10,simple
+fortified_wine,alcohol,Vins doux et apéritifs,porto|martini|muscat|aperitif|campari|suze,0,1007,750,true,1.0,1,1,,,alcohol,10,simple
+sparkling_wine,alcohol,Vins effervescents,champagne|cremant|mousseux|prosecco|clairette,0,5207,750,true,1.0,1,1,,,alcohol,10,simple
+sangria,alcohol,Sangrias,sangria,0,1017,,false,1.0,1,1,,,alcohol,10,simple
+wine,alcohol,Vins,,0,5210,750,true,1.0,1,1,,,alcohol,10,simple

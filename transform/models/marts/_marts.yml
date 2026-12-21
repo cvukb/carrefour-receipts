@@ -44,6 +44,13 @@ models:
           - accepted_values:
               arguments:
                 values: ["local", "keyword", "vat"]
+      - name: food
+        description: "Nutrition profile (seed_foods); NULL for products that have none."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('seed_foods')
+                field: food
       - name: pack_grams
         description: "Net weight of one article read in the label, in grams."
       - name: pack_ml
@@ -56,6 +63,19 @@ models:
     columns:
       - name: subcategory
         tests: [not_null, unique]
+
+  - name: dim_nutrition_targets
+    description: "Nutrition benchmarks with their source, on a per-day basis."
+    columns:
+      - name: target_key
+        description: "What is measured; unique within a system."
+        tests: [not_null]
+      - name: direction
+        description: "min: at least this much; max: no more than this."
+      - name: target_per_day
+        tests: [not_null]
+      - name: is_measurable
+        description: "False for what a receipt cannot show: spices used, tap water, exercise."
 
   - name: fct_receipts
     description: "One row per receipt with totals and the main payment methods."

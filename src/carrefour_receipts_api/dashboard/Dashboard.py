@@ -16,6 +16,7 @@ PAGES = (
     ("views/analysis.py", "Analyse financière", ":material/query_stats:"),
     ("views/prices.py", "Prix et inflation", ":material/trending_up:"),
     ("views/savings.py", "Fidélité et économies", ":material/savings:"),
+    ("views/nutrition.py", "Nutrition", ":material/nutrition:"),
     ("views/quality.py", "Qualité des données", ":material/fact_check:"),
     ("views/assistant.py", "Assistant", ":material/chat:"),
 )

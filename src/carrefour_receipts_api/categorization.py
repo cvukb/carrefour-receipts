@@ -20,6 +20,7 @@ import csv
 import re
 import unicodedata
 from collections import defaultdict
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -34,46 +35,47 @@ def tokenize(text: str) -> list[str]:
     """Lowercase words without accents, plurals or stopwords; digits split from letters."""
     text = unicodedata.normalize("NFKD", text.lower().replace("œ", "oe"))
     text = "".join(c for c in text if not unicodedata.combining(c))
-    text = re.sub(r"\b0eufs?\b", "oeuf", text)  # tills type "0EUFS" with a zero
-    text = re.sub(r"(?<=[a-z])x(?=\d)", " x", text)  # "RAISINSX1"
-    text = re.sub(r"(?<=\d{3})(k?g|[cm]l)(?=[a-z]{4})", r"\1 ", text)  # "420GPIZZA"
+    text = _unglue(text)
     words = re.findall(r"[a-z]+|\d+", text)
     return [w[:-1] if len(w) > 3 and w[-1] in "sx" else w for w in words if w not in STOPWORDS]
 
 
+def _unglue(text: str) -> str:
+    text = re.sub(r"\b0eufs?\b", "oeuf", text)  # tills type "0EUFS" with a zero
+    text = re.sub(r"(?<=[a-z])x(?=\d)", " x", text)  # "RAISINSX1"
+    text = re.sub(r"(\d)(?=fruits?\b)", r"\1 ", text)  # "6FRUITS"
+    return re.sub(r"(?<=\d{3})(k?g|[cm]l)(?=[a-z]{4})", r"\1 ", text)  # "420GPIZZA"
+
+
 @dataclass(frozen=True)
 class Keyword:
-    """A keyword entry: its words, target subcategory, and priority (-1, 0 or 1)."""
+    """A keyword entry: its words, what they stand for, and priority (-1, 0 or 1)."""
 
     words: tuple[str, ...]
-    subcategory: str
+    target: str
     priority: int
 
 
-class Classifier:
-    """Keyword classifier built from the two dbt seeds."""
+class KeywordMatcher:
+    """Finds the best keyword of a label, by the rules above."""
 
-    def __init__(self, keywords: list[dict], subcategories: list[dict]) -> None:
-        """Index ``keywords`` by first word; read each subcategory's possible VAT rates."""
-        self._vat = {s["subcategory"]: _rates(s["vat_rates"]) for s in subcategories}
+    def __init__(self, entries: Iterable[tuple[str, str, int]]) -> None:
+        """Index ``(keyword, target, priority)`` entries by first word."""
         self._index: dict[str, list[Keyword]] = defaultdict(list)
-        for row in keywords:
-            words = tuple(tokenize(str(row["keyword"])))
+        for text, target, priority in entries:
+            words = tuple(tokenize(text))
             if words:
-                self._index[words[0]].append(
-                    Keyword(words, row["subcategory"], int(row["priority"]))
-                )
+                self._index[words[0]].append(Keyword(words, target, priority))
         self._first_words = sorted(self._index)
 
-    def classify(self, label: str, vat_rate: str | float | None = None) -> str | None:
-        """Best subcategory for ``label``, or ``None`` when no keyword fits."""
+    def best(self, label: str, accept: Callable[[str], bool] = lambda _: True) -> str | None:
+        """Target of the best keyword whose target is accepted, or ``None``."""
         words = tokenize(label)
         cut = len(label.strip()) >= CUT_LABEL_LENGTH
-        rate = _rate(vat_rate)
         best: tuple[tuple[int, int, int, int], str] | None = None
         for position in range(len(words)):
             for keyword in self._candidates(words, position, cut):
-                if rate is not None and rate not in self._vat[keyword.subcategory]:
+                if not accept(keyword.target):
                     continue
                 rank = (
                     keyword.priority,
@@ -82,7 +84,7 @@ class Classifier:
                     sum(map(len, keyword.words)),
                 )
                 if best is None or rank > best[0]:
-                    best = (rank, keyword.subcategory)
+                    best = (rank, keyword.target)
         return best[1] if best else None
 
     def _candidates(self, words: list[str], position: int, cut: bool) -> list[Keyword]:
@@ -93,6 +95,51 @@ class Classifier:
                 if first.startswith(word):
                     found += [k for k in self._index[first] if len(k.words) == 1]
         return found
+
+
+class Classifier:
+    """Label -> subcategory, from the keywords and subcategories seeds."""
+
+    def __init__(self, keywords: list[dict], subcategories: list[dict]) -> None:
+        """Read the keywords, and the VAT rates each subcategory can carry."""
+        self._vat = {s["subcategory"]: _rates(s["vat_rates"]) for s in subcategories}
+        self._matcher = KeywordMatcher(
+            (str(k["keyword"]), k["subcategory"], int(k["priority"])) for k in keywords
+        )
+
+    def classify(self, label: str, vat_rate: str | float | None = None) -> str | None:
+        """Best subcategory for ``label``, or ``None`` when no keyword fits."""
+        rate = _rate(vat_rate)
+        return self._matcher.best(label, lambda target: rate is None or rate in self._vat[target])
+
+
+class FoodFinder:
+    """Label and subcategory -> food of ``seed_foods``, whose weights and nutrients apply.
+
+    Only the foods of the label's own subcategory compete. The one without keywords stands
+    for the whole subcategory when nothing more precise is written.
+    """
+
+    def __init__(self, foods: list[dict]) -> None:
+        """Build one matcher per subcategory."""
+        entries: dict[str, list[tuple[str, str, int]]] = defaultdict(list)
+        self._default: dict[str, str] = {}
+        for food in foods:
+            if keywords := food["keywords"] or "":
+                entries[food["subcategory"]] += [
+                    (keyword, food["food"], int(food["priority"]))
+                    for keyword in keywords.split("|")
+                ]
+            else:
+                self._default[food["subcategory"]] = food["food"]
+        self._matchers = {name: KeywordMatcher(rows) for name, rows in entries.items()}
+
+    def find(self, label: str, subcategory: str | None) -> str | None:
+        """Food of ``label``, or ``None`` when its subcategory has no nutrition profile."""
+        if subcategory is None:
+            return None
+        matcher = self._matchers.get(subcategory)
+        return (matcher.best(label) if matcher else None) or self._default.get(subcategory)
 
 
 def _matches(keyword: Keyword, words: list[str], position: int, cut: bool) -> bool:
@@ -131,13 +178,15 @@ def read_decisions(path: Path) -> dict[str, dict[str, str]]:
 
 # --- Pack size ---------------------------------------------------------------
 _NUMBER = r"(\d+(?:[.,]\d+)?)"
-_UNIT = r"(kg|gr|g|cl|ml|dl|l)(?![a-wyz])"  # "125GX16": an x may follow the unit
-_FACTORS = {"kg": 1000, "gr": 1, "g": 1, "l": 1000, "dl": 100, "cl": 10, "ml": 1}
+# "125GX16": an x may follow the unit; "1.5K", "2KGF": kilograms cut or glued to a word.
+_UNIT = r"(kg|(?:k|gr|g|cl|ml|dl|l)(?![a-wyz]))"
+_FACTORS = {"kg": 1000, "k": 1000, "gr": 1, "g": 1, "l": 1000, "dl": 100, "cl": 10, "ml": 1}
 _MULTIPACK = re.compile(rf"(\d+)\s*x\s*{_NUMBER}\s*{_UNIT}")
 _MULTIPACK_REVERSED = re.compile(rf"{_NUMBER}\s*{_UNIT}\s*x\s*(\d+)")
 _MULTIPACK_WORDS = re.compile(rf"\b(\d+)\s+\D{{3,25}}?(?:d'|de\s+){_NUMBER}\s*{_UNIT}")
 _MULTIPACK_NO_UNIT = re.compile(r"(?<![\d.,])(\d{1,2})\s*x\s*(\d{2,3})(?![\da-z.,])")
-_SINGLE = re.compile(rf"(?<![\d.,]){_NUMBER}\s*{_UNIT}")
+_SUM = re.compile(rf"(\d+)\s*\+\s*(\d+)\s*{_UNIT}")  # "175+20G": 20 g offered
+_SINGLE = re.compile(rf"(?<!\d)(?<!\d[.,]){_NUMBER}\s*{_UNIT}")  # "SCH.500G" is 500 g
 _PIECES = re.compile(r"(?:^|\s)x?(\d{1,3})(?:x)?(?=\s+[a-z])|(?<![\da-z])x\s?(\d{1,3})\b")
 
 
@@ -152,16 +201,20 @@ class PackSize:
 
 def parse_pack_size(text: str) -> PackSize:
     """Read the net content out of a label: "6X1.5L EAU" is 9 L in 6 pieces."""
-    text = unicodedata.normalize("NFKD", text.lower())
+    text = _unglue(unicodedata.normalize("NFKD", text.lower()))
     amount: float | None = None
     unit = "g"
     pieces: int | None = None
     if match := _MULTIPACK.search(text):
         pieces, amount, unit = int(match[1]), int(match[1]) * _number(match[2]), match[3]
     elif match := _MULTIPACK_REVERSED.search(text):
-        pieces, amount, unit = int(match[3]), int(match[3]) * _number(match[1]), match[2]
+        pieces, unit = int(match[3]), match[2]
+        amount = _pack_total(pieces, _number(match[1]), unit)
     elif match := _MULTIPACK_WORDS.search(text):
-        pieces, amount, unit = int(match[1]), int(match[1]) * _number(match[2]), match[3]
+        pieces, unit = int(match[1]), match[3]
+        amount = _pack_total(pieces, _number(match[2]), unit)
+    elif match := _SUM.search(text):
+        amount, unit = float(int(match[1]) + int(match[2])), match[3]
     elif match := _SINGLE.search(text):
         amount, unit = _number(match[1]), match[2]
     elif (match := _MULTIPACK_NO_UNIT.search(text)) and int(match[2]) >= 50:
@@ -173,9 +226,15 @@ def parse_pack_size(text: str) -> PackSize:
     if not amount:
         return PackSize(pieces=pieces)
     content = round(amount * _FACTORS[unit], 3)
-    if unit in ("kg", "gr", "g"):
+    if unit in ("kg", "k", "gr", "g"):
         return PackSize(grams=content, pieces=pieces)
     return PackSize(milliliters=content, pieces=pieces)
+
+
+def _pack_total(pieces: int, amount: float, unit: str) -> float:
+    """Content of "125GX16" (125 g each) or "800G X100" (800 g for all 100 pieces)."""
+    is_whole_pack = pieces >= 8 and unit in ("gr", "g") and amount >= 200
+    return amount if is_whole_pack else pieces * amount
 
 
 def _number(text: str) -> float:

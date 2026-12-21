@@ -248,3 +248,70 @@ models:
         tests: [not_null, unique]
       - name: is_unusual
         tests: [not_null]
+
+  - name: int_food_content
+    description: '{{ doc("food_content") }}'
+    columns:
+      - name: weight_source
+        description: "measured (scale or label), piece, price (estimated from the amount paid) or unknown."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["measured", "piece", "price", "unknown"]
+      - name: is_nutritive
+        description: "False for water, coffee, tea, salt and alcohol."
+        tests: [not_null]
+      - name: edible_grams
+        description: "Edible weight bought; negative for a refund, NULL when unknown."
+      - name: energy_kcal
+        description: "Energy bought, alcohol excluded."
+      - name: dozen_servings
+        description: "Servings for the Daily Dozen group of the food."
+      - name: pnns_servings
+        description: "Amount in the unit of the PNNS benchmark (servings, grams, glasses)."
+
+  - name: mart_nutrition
+    description: >
+      Nutrients bought per month, channel, food and weight source, in grams (energy in
+      kcal). Purchases, not intake. For a rate that does not depend on the household, divide
+      by energy_kcal and multiply by 2000.
+    columns:
+      - name: year_month
+        tests: [not_null]
+      - name: channel
+        tests: [not_null]
+      - name: food
+        description: "Nutrition profile; NULL when the product has none."
+      - name: processing
+        description: "raw, ingredient (oil, sugar...), simple (bread, cheese...) or elaborate."
+      - name: spend
+        description: "Amount paid; sums to the whole food spend, converted or not."
+        tests: [not_null]
+      - name: energy_kcal
+        description: "NULL when the weight is unknown."
+
+  - name: mart_food_servings
+    description: >
+      Servings bought against each measurable benchmark, per month and channel. `amount`
+      adds up; `per_person_per_day` compares with `target_per_day` (add the channels first).
+    columns:
+      - name: year_month
+        tests: [not_null]
+      - name: target_key
+        tests: [not_null]
+      - name: days
+        description: "Days of the month covered by the data."
+        tests: [not_null]
+      - name: amount
+        description: "In the unit of the benchmark (unit_fr)."
+        tests: [not_null]
+      - name: spend
+        description: "Amount paid for the foods that count towards the benchmark."
+        tests: [not_null]
+      - name: unweighed_spend
+        description: "Part of `spend` without a known weight, so missing from `amount`."
+        tests: [not_null]
+      - name: per_person_per_day
+        description: "amount / days / household_size (dim_settings)."
+        tests: [not_null]
