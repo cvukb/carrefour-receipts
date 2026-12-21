@@ -1,4 +1,4 @@
-"""Read-only SQL guardrail for the assistant (sqlglot only — no vanna/duckdb import).
+"""Read-only SQL guardrail for the assistant (sqlglot only, no duckdb import).
 
 The LLM-generated SQL is parsed and rejected unless it is a **single read-only query**
 (``SELECT`` / set operation) over the **analytical layer** (``main`` schema, tables named

@@ -63,12 +63,14 @@ api = [
     "uvicorn[standard]>=0.30",
     "python-multipart>=0.0.9",
 ]
-# Natural-language financial assistant (text-to-SQL + Plotly) over the DuckDB marts.
-# Vanna 2.0 agent (LLM via OpenAI-compatible endpoint: OpenAI or local Ollama);
-# sqlglot guards generated SQL to read-only SELECTs on the analytical layer.
+# Natural-language assistant (text-to-SQL + Plotly) over the DuckDB marts. One Pydantic AI
+# agent, any backend: `claude-agent:` (your own Claude subscription, through the official
+# Claude Code executable), `anthropic:` / `openai:` (API keys) or `ollama:` (local).
+# sqlglot guards the generated SQL.
 assistant = [
-    "vanna[openai,duckdb,chromadb]>=2.0,<3",
-    "sqlglot>=25",
+    "pydantic-ai-slim[claude-agent,anthropic,openai]>=2.83,<3",
+    "plotly>=5.24",
+    "sqlglot>=29",
 ]
 # Convenience aggregate for local development: the full runnable stack (pipeline +
 # dashboard + auth service). The heavy/optional extras `scraping` (selenium/

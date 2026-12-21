@@ -1,74 +1,75 @@
-# Financial assistant (natural-language text-to-SQL)
+# Assistant (natural-language text-to-SQL)
 
-A chat assistant over the DuckDB marts: ask a question in plain language, it generates
-**read-only** SQL, runs it, and shows the SQL, a result table and a Plotly chart when
-relevant. It answers both from the pre-aggregated **marts** and via **ad-hoc aggregation
-on the fact tables** (e.g. daily spend, per-product, per-VAT).
-
-Surface: a Streamlit page (`Assistant`) inside the dashboard.
+Ask in French; the assistant writes **read-only** SQL over the dbt marts, runs it, answers
+in a few sentences and charts the result when useful. The SQL and data behind every answer
+are one click away.
 
 ```bash
-make build          # marts must exist
-make assistant      # dashboard + assistant page → http://localhost:8501
+make build            # marts must exist
+make assistant        # dashboard + assistant → http://localhost:8501
+make eval-assistant   # score it on 25 reference questions (fictional data, uses your quota)
 ```
+
+## Choosing who runs (and pays for) the model
+
+One line in `.env`. Prompt, tools and guardrails are identical in every mode.
+
+| `ASSISTANT_MODEL` | Billing | Needs |
+| --- | --- | --- |
+| `claude-agent:claude-opus-5-5` (default) | your Claude subscription limits | `claude auth login`, once |
+| `anthropic:claude-opus-5-5` | paid API | `ANTHROPIC_API_KEY` |
+| `openai:<model>` | paid API | `OPENAI_API_KEY` |
+| `ollama:<model>` | free, fully local | `OLLAMA_BASE_URL` |
+
+About the subscription mode:
+
+- It drives the official Claude Code executable with your own login, its built-in tools
+  disabled: what a hand-written `claude -p` wrapper would do.
+- `claude -p` uses `ANTHROPIC_API_KEY` whenever it is set, even when you are logged in,
+  which bills the API. Here the key is withheld from the process (covered by a test).
+- **Personal use only**: Anthropic does not allow serving other people through your plan.
+  Hence `make assistant` binds to `127.0.0.1`.
+- Not available in Docker, which has no Claude login: use an API provider there.
+- Anthropic states that Agent SDK and `claude -p` usage counts against plan limits
+  [for now](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan).
+
+**Privacy**: your question, the schema and up to 60 rows per query result are sent to the
+chosen provider. Only `ollama:` keeps everything on your machine.
 
 ## Architecture
 
 ```
-question ─▶ Vanna 2.0 Agent (LLM, OpenAI-compatible)
-              │   system prompt = schema card (dbt manifest + curated Q→SQL examples)
-              ├─ run_sql  → ReadOnlyDuckDBRunner ─ sqlglot guard ─ duckdb(read_only) → DataFrame
-              └─ visualize_data → Plotly figure
-            ▼
-   Streamlit: narration + SQL + table + chart
+question ─▶ Pydantic AI agent ── any model
+              │  instructions = schema card (dbt descriptions + definitions + examples)
+              ├─ run_sql     ─ sqlglot guard ─ plan check ─ DuckDB read-only
+              │                └─ refusals and SQL errors go back to the model to fix
+              └─ make_chart  ─ the model picks columns, our code builds the figure
 ```
 
-- **Vanna 2.0** ([vanna-ai/vanna](https://github.com/vanna-ai/vanna), MIT) — agent with two
-  tools: `run_sql` and `visualize_data` (Plotly). Code in
-  [src/carrefour_receipts_api/assistant/](../src/carrefour_receipts_api/assistant/).
-- **Grounding** ([grounding.py](../src/carrefour_receipts_api/assistant/grounding.py)) — Vanna 2.0
-  has no `vn.train()`; the schema is injected as the **system prompt** (`schema_card()`): table
-  grains + column types (live DuckDB introspection) + descriptions (dbt `manifest.json`) + curated
-  question→SQL examples. The small schema fits entirely in the prompt — no vector store needed.
-- **Read-only safety** ([sql_guard.py](../src/carrefour_receipts_api/assistant/sql_guard.py) +
-  [read_only_runner.py](../src/carrefour_receipts_api/assistant/read_only_runner.py)) — every
-  generated query is parsed with **sqlglot** and must be a single `SELECT`/CTE over the
-  **analytical layer** (`main.{fct_,dim_,int_,mart_}`). Writes/DDL, multi-statements, file-reading
-  functions (`read_csv`/`read_parquet`/…), and the PII tables (`raw.*`, `stg_*` which holds the
-  loyalty card number) are rejected — and the DuckDB connection itself is opened `read_only`.
+| File | Role |
+| --- | --- |
+| [agent.py](../src/carrefour_receipts_api/assistant/agent.py) | agent, tools, conversation, error messages |
+| [grounding.py](../src/carrefour_receipts_api/assistant/grounding.py) | schema card, metric definitions, example queries |
+| [sql_guard.py](../src/carrefour_receipts_api/assistant/sql_guard.py) | static allowlist: one `SELECT` over `main.{fct_,dim_,int_,mart_}` |
+| [read_only_runner.py](../src/carrefour_receipts_api/assistant/read_only_runner.py) | execution, timeout, physical-plan check |
+| [charts.py](../src/carrefour_receipts_api/assistant/charts.py) | Plotly figures |
 
-## LLM provider — OpenAI or Ollama (OpenAI-compatible)
+The loyalty card number lives in the same DuckDB file (`raw.*`, `stg_*`), so three
+independent barriers protect it: the static guard, a connection that cannot write or reach
+files and network, and a check of the tables DuckDB's own planner is about to scan.
 
-Configured in `.env` (see [.env.example](../.env.example)). The OpenAI SDK honours `base_url`,
-so any OpenAI-compatible endpoint works:
+## Why Pydantic AI
 
-| Provider | `ASSISTANT_LLM_BASE_URL` | `ASSISTANT_LLM_API_KEY` | `ASSISTANT_MODEL` |
-| --- | --- | --- | --- |
-| OpenAI | `https://api.openai.com/v1` | your key | `gpt-4o-mini` |
-| Ollama (local, free) | `http://localhost:11434/v1` | any dummy value | e.g. `qwen2.5-coder` |
+Vanna, used previously, was archived on 29 March 2026. The replacement had to run the same
+agent on a Claude subscription *and* on any API.
 
-> No Claude/Anthropic provider. (A Claude *Max* subscription can't be used by a standalone app —
-> it needs an API key — so it is out of scope here.)
+| Option | Verdict |
+| --- | --- |
+| **Pydantic AI** | Chosen: `claude-agent:` and API providers behind one interface, MIT, typed tools |
+| WrenAI | Strong semantic layer, but its Pydantic integration pins `<2`, which has no subscription mode, and rejecting tables outside the model is off by default |
+| nao | A complete application with bring-your-own-key, not a library to embed |
+| Claude Agent SDK alone | Claude only |
 
-## Usage examples
-
-- « Combien ai-je dépensé par catégorie cette année ? » (marts)
-- « Magasin vs Drive : combien sur chaque canal ? » (`channel` dimension)
-- « Combien la cagnotte fidélité m'a fait gagner cette année ? » (`mart_loyalty_savings`)
-- « Mes courses jour par jour ce mois-ci » (**ad-hoc** on `int_purchases` facts)
-- « Top 10 des produits les plus achetés » · « Évolution du prix moyen du lait »
-
-## Tech-survey rationale (why this stack)
-
-- **dbt Semantic Layer / dbt-mcp querying** — requires dbt Cloud (paid); not available for local
-  dbt-Core + DuckDB. We reuse the free part: the local dbt **metadata** as grounding context.
-- **Airbyte** — ingestion tool, irrelevant (we use dlt). **LangGraph** — orchestration overkill
-  for a ~15-table schema. Both excluded.
-- **Vanna 2.0** chosen for batteries-included agent + Plotly viz; **sqlglot** for the read-only
-  guardrail.
-
-## Tests
-
-[tests/unit/test_assistant_guard.py](../tests/unit/test_assistant_guard.py) (allowlist / read-only
-rejection) and [test_assistant_grounding.py](../tests/unit/test_assistant_grounding.py)
-(schema card) — pure, no LLM/network; skipped when the `assistant` extra isn't installed.
+These verdicts come from each project's documentation, not from a side-by-side benchmark.
+[tools/eval_assistant.py](../tools/eval_assistant.py) makes one possible: it grades results,
+not SQL text.

@@ -22,7 +22,7 @@ End-to-end personal grocery analytics — from browser login to conversational i
 
 **📥 Extraction pipeline** — pulls in-store receipts, Drive orders and fidélité operations from the authenticated API, loads them into DuckDB via dlt, and transforms them into analytics-ready marts with dbt.
 
-**📊 Dashboard + NL assistant** — a Streamlit dashboard (KPIs, spend trends, category breakdown, price evolution) paired with a conversational assistant: ask in French, get read-only SQL, a result table and a Plotly chart — powered by Vanna 2.0 + LLM provider (either Openai API or Ollama as of now).
+**📊 Dashboard + NL assistant** — a Streamlit dashboard (KPIs, spend trends, category breakdown, price evolution) paired with a conversational assistant: ask in French, get read-only SQL, a result table and a Plotly chart — runs on your Claude subscription, a paid API (Anthropic, OpenAI) or a local Ollama model.
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ uv sync --extra elt --extra analysis   # install dependencies
 cp .env.example .env                   # configure paths and keys (.env is git-ignored)
 make build                             # load fixtures into DuckDB + dbt build + tests
 make dashboard                         # analytics dashboard  →  http://localhost:8501
-make assistant                         # dashboard + NL assistant (requires ASSISTANT_LLM_API_KEY in .env)
+make assistant                         # dashboard + NL assistant (Claude subscription by default)
 ```
 
 ### Live data extraction (Carrefour account required)
@@ -78,7 +78,7 @@ places:
 | [docs/api-extraction.md](docs/api-extraction.md) | Scraping & authentication (cookies, Cloudflare), extractors |
 | [docs/processing.md](docs/processing.md) | Matching, embeddings, categorization, loyalty merge key |
 | [docs/dashboard.md](docs/dashboard.md) | Running the Streamlit dashboard (local + Docker) |
-| [docs/assistant.md](docs/assistant.md) | Natural-language SQL assistant (Vanna 2.0 + OpenAI, architecture + setup) |
+| [docs/assistant.md](docs/assistant.md) | Natural-language SQL assistant (subscription, API or local; setup, architecture) |
 | [docs/deployment.md](docs/deployment.md) | Containerized batch ingestion (`make build` as a re-runnable job) |
 | [docs/development.md](docs/development.md) | Setup, extras, Make targets, tests/CI, env vars |
 

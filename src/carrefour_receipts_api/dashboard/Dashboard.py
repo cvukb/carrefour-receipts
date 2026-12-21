@@ -17,6 +17,7 @@ import pandas as pd
 import streamlit as st
 
 from carrefour_receipts_api import config
+from carrefour_receipts_api.db import connect_read_only
 
 
 def _last_extraction_date() -> str | None:
@@ -63,7 +64,7 @@ MARTS = {
 @st.cache_data(show_spinner=False)
 def load_mart(name: str, db_path: str, schema: str = "main") -> pd.DataFrame:
     """Load one mart into a DataFrame (cached). Empty frame if the table is absent."""
-    con = duckdb.connect(db_path, read_only=True)
+    con = connect_read_only(db_path)
     try:
         return con.sql(f"select * from {schema}.{name}").df()
     except duckdb.CatalogException:

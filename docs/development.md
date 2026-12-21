@@ -27,7 +27,7 @@ uv run pre-commit install                # wire the git hooks (lint/type on comm
 | `dashboard` | streamlit, altair, duckdb | the analytics dashboard |
 | `api` | fastapi, uvicorn | the auth service (browser login → cookies) |
 | `ml` | fastembed (ONNX, no torch) | semantic embeddings (optional, heavy — not in `all`) |
-| `assistant` | vanna[openai,duckdb,chromadb], sqlglot | NL financial assistant page ([assistant.md](assistant.md)) — not in `all` |
+| `assistant` | pydantic-ai-slim, plotly, sqlglot | NL financial assistant page ([assistant.md](assistant.md)) — not in `all` |
 | `scraping` | selenium, seleniumbase, playwright, patchright, curl_cffi | browser extraction + auth-service login (heavy — not in `all`) |
 
 The granular extras still exist so the **Docker image** (`--extra dashboard` only) and **CI**
@@ -48,6 +48,9 @@ convenience aggregate for local dev and does not change those.
 | `make build` | `elt` then `dbt` — the full pipeline |
 | `make docs-dbt` | generate + serve the dbt documentation site |
 | `make dashboard` | run the Streamlit dashboard |
+| `make assistant` | dashboard + assistant page ([assistant.md](assistant.md)) |
+| `make eval-assistant` | score the assistant on reference questions (uses your quota) |
+| `make demo` | dashboard on a fictional 3-year dataset, in its own database |
 | `make auth-service` | run the FastAPI auth service (browser login → cookies) |
 | `make docker-build` / `make docker-run` | build / run the dashboard container |
 | `make clean` | remove the DuckDB file, dbt artifacts and the dlt pipeline state (full reset) |
@@ -123,6 +126,7 @@ defaults in [.env.example](../.env.example):
 | `RECEIPTS_SOURCE_DIR`, `LOYALTY_SOURCE_DIR`, `ORDERS_SOURCE_DIR` | fixtures | ELT inputs (dirs of JSON) |
 | `CATEGORY_MATCH_THRESHOLD` | `0.80` | categorization cutoff |
 | `CATEGORY_USE_EMBEDDINGS` | `false` | use fastembed for categorization |
+| `ASSISTANT_MODEL` | `claude-agent:claude-opus-5-5` | assistant backend, `provider:model` ([assistant.md](assistant.md)) |
 | `LOG_LEVEL`, `LOG_JSON` | `INFO`, `false` | logging level / JSON output |
 
 ## Conventions

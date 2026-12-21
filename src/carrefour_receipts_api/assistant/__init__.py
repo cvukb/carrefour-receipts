@@ -1,6 +1,6 @@
-"""Natural-language financial assistant (Vanna 2.0 text-to-SQL) over the DuckDB marts.
+"""Natural-language assistant (Pydantic AI text-to-SQL) over the DuckDB marts.
 
-The assistant answers questions in natural language by generating SQL, running it
-**read-only** against the analytical layer (facts/dims/intermediate/marts — never the
-raw PII tables), and optionally charting the result (Plotly). See ``docs/assistant.md``.
+Answers questions by generating SQL, running it **read-only** against the analytical
+layer (never the raw PII tables) and optionally charting the result. The same agent runs
+on a Claude subscription, a paid API or a local model. See ``docs/assistant.md``.
 """

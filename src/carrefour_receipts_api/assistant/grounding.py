@@ -1,7 +1,7 @@
 """Build the assistant's grounding context (the "schema card") from dbt + DuckDB.
 
-Vanna 2.0 has no ``vn.train()``; instead we inject the schema as the agent's **system
-prompt**. The card describes the queryable analytical layer (facts/dims/intermediate/
+The schema is small enough to fit whole in the agent's **system prompt**, so there is no
+vector store. The card describes the queryable analytical layer (facts/dims/intermediate/
 marts) — table grains + column types (live DuckDB introspection) + column descriptions
 (dbt ``manifest.json``) — plus a handful of curated question→SQL examples that act as a
 lightweight semantic layer for the most common financial questions.
@@ -14,8 +14,8 @@ from pathlib import Path
 
 import duckdb
 
-from carrefour_receipts_api import config
 from carrefour_receipts_api.assistant.sql_guard import ALLOWED_TABLE_PREFIXES
+from carrefour_receipts_api.db import connect_read_only
 
 _MANIFEST_PATH = Path("transform/target/manifest.json")
 
@@ -93,7 +93,6 @@ def _allowed_tables(con: duckdb.DuckDBPyConnection) -> list[str]:
 
 def schema_card(db_path: str | None = None, manifest_path: Path | None = None) -> str:
     """Build the system-prompt schema card for the queryable analytical layer."""
-    db_path = db_path or config.DUCKDB_PATH
     descriptions = _load_manifest_descriptions(manifest_path or _MANIFEST_PATH)
 
     lines: list[str] = [
@@ -110,16 +109,25 @@ def schema_card(db_path: str | None = None, manifest_path: Path | None = None) -
         "grain ligne/ticket/jour. `channel` vaut 'store' (magasin) ou 'drive'.",
         "",
         "MÉTHODE — pour chaque question :",
-        "1. Appelle l'outil `run_sql` avec une requête SELECT (lecture seule).",
-        "2. Si la question implique une tendance, une évolution dans le temps, une "
-        "comparaison entre catégories/canaux, ou une répartition, enchaîne avec l'outil "
-        "`visualize_data` en passant le `filename` CSV renvoyé par `run_sql` (un graphique "
-        "vaut mieux qu'un tableau pour ces cas). Sinon, un tableau suffit.",
-        "3. Termine par une courte synthèse en français répondant directement à la question.",
+        "1. Appelle `run_sql` avec une requête SELECT. N'affirme jamais un chiffre qui ne "
+        "vient pas d'un résultat ; si les données ne permettent pas de répondre, dis-le.",
+        "2. Pour une évolution dans le temps ou une comparaison, enchaîne avec `make_chart` "
+        "sur le numéro du résultat. Pour un chiffre isolé, pas de graphique.",
+        "3. Termine par une synthèse d'une à trois phrases qui répond à la question. Le "
+        "tableau et le graphique sont déjà affichés à l'utilisateur : ne les recopie pas.",
+        "",
+        "DÉFINITIONS — à respecter sauf demande contraire :",
+        "- « Dépensé », « payé », « budget » : `total_paid` (mart_monthly_spend, "
+        "int_purchases), les deux canaux réunis.",
+        "- Dépense d'un produit ou d'une catégorie : `total_after_discount` des lignes "
+        "(int_purchase_lines) ou `spend` (mart_category_insights).",
+        "- « Panier moyen » : total payé divisé par le nombre d'achats (int_purchases).",
+        "- Prix moyen d'un produit : somme payée divisée par la quantité, pas la moyenne "
+        "des moyennes mensuelles.",
         "",
     ]
 
-    con = duckdb.connect(db_path, read_only=True)
+    con = connect_read_only(db_path)
     try:
         for table in _allowed_tables(con):
             meta = descriptions.get(table, {})
@@ -139,7 +147,7 @@ def schema_card(db_path: str | None = None, manifest_path: Path | None = None) -
     finally:
         con.close()
 
-    lines.append("Example questions and the SQL that answers them:")
+    lines.append("Exemples de questions et le SQL qui y répond :")
     for question, sql in EXAMPLE_QUERIES:
         lines.append(f"\nQ: {question}\nSQL:\n{sql}")
     return "\n".join(lines)

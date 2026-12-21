@@ -83,11 +83,36 @@ CATEGORY_MATCH_THRESHOLD: float = float(_get("CATEGORY_MATCH_THRESHOLD", "0.80")
 # and deterministic.
 CATEGORY_USE_EMBEDDINGS: bool = _get("CATEGORY_USE_EMBEDDINGS", "false").lower() == "true"
 
-# --- Financial assistant (Vanna 2.0 text-to-SQL over the DuckDB marts) -------
-# LLM via an OpenAI-compatible endpoint: OpenAI (default) or a local Ollama
-# (ASSISTANT_LLM_BASE_URL=http://localhost:11434/v1, any dummy key). No Claude.
-ASSISTANT_LLM_BASE_URL: str = _get("ASSISTANT_LLM_BASE_URL", "https://api.openai.com/v1")
-ASSISTANT_LLM_API_KEY: str = _get("ASSISTANT_LLM_API_KEY", "") or os.getenv("OPENAI_API_KEY", "")
-ASSISTANT_MODEL: str = _get("ASSISTANT_MODEL", "gpt-4o-mini")
-# Optional ChromaDB vector store for learned examples (git-ignored under data/).
-ASSISTANT_VECTOR_DIR: str = _get("ASSISTANT_VECTOR_DIR", "data/vanna_chroma")
+# --- Assistant (Pydantic AI text-to-SQL over the DuckDB marts) ---------------
+# "provider:model". The provider decides who pays:
+#   claude-agent:  your own Claude subscription, through your logged-in Claude Code
+#   anthropic: / openai:  paid API (ANTHROPIC_API_KEY / OPENAI_API_KEY)
+#   ollama:        local model (OLLAMA_BASE_URL), nothing leaves the machine
+ASSISTANT_MODEL: str = _get("ASSISTANT_MODEL", "claude-agent:claude-opus-5-5")
+ASSISTANT_PROVIDERS: dict[str, str | None] = {  # provider -> required variable
+    "claude-agent": None,
+    "anthropic": "ANTHROPIC_API_KEY",
+    "openai": "OPENAI_API_KEY",
+    "ollama": "OLLAMA_BASE_URL",
+}
+
+
+def assistant_problem() -> str | None:
+    """What is wrong with the assistant configuration, in French, or ``None`` if fine."""
+    provider, _, model = ASSISTANT_MODEL.partition(":")
+    if provider not in ASSISTANT_PROVIDERS or not model:
+        known = ", ".join(f"`{p}:`" for p in ASSISTANT_PROVIDERS)
+        legacy = (
+            " Les variables `ASSISTANT_LLM_BASE_URL` et `ASSISTANT_LLM_API_KEY` de l'ancienne "
+            "version ne sont plus lues."
+            if os.getenv("ASSISTANT_LLM_BASE_URL") or os.getenv("ASSISTANT_LLM_API_KEY")
+            else ""
+        )
+        return (
+            f"`ASSISTANT_MODEL={ASSISTANT_MODEL}` doit être de la forme `fournisseur:modèle`, "
+            f"avec un fournisseur parmi {known}.{legacy}"
+        )
+    required = ASSISTANT_PROVIDERS[provider]
+    if required and not os.getenv(required):
+        return f"`{required}` est absente de `.env`, or `{provider}:` en a besoin."
+    return None
