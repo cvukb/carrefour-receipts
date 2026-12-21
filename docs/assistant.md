@@ -85,6 +85,10 @@ Claude Code, from this directory:
 claude mcp add --scope user carrefour -- "$(which uv)" --directory "$PWD" run --extra mcp python -m carrefour_receipts_api.assistant.mcp_server
 ```
 
+`--scope user` loads the server in every session. To have it only when you ask, skip that
+command, put the `mcpServers` block below in `data/mcp.json` and start
+`claude --mcp-config data/mcp.json`: the server stops with the session.
+
 Claude Desktop, in `claude_desktop_config.json` (absolute paths, `which uv` gives the first):
 
 ```json
@@ -98,6 +102,9 @@ Claude Desktop, in `claude_desktop_config.json` (absolute paths, `which uv` give
   }
 }
 ```
+
+Claude Desktop starts its servers when it opens and has no on-demand mode: remove the
+block to stop that.
 
 The client starts the server itself, with no network port, and the database is open only
 during a call, so `make build` is not blocked. Results go to the client's model provider,

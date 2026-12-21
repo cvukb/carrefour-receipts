@@ -5,7 +5,7 @@ Data flows left to right; each stage is independently runnable.
 
 ```
  Carrefour portal
-       │  curl + browser-exported cookies            (api-extraction.md)
+       │  curl_cffi + cookies from a browser login            (api-extraction.md)
        ▼
  JSON receipts + loyalty + Drive orders  ──▶  data/  (git-ignored, PII)
        │  dlt  (carrefour_receipts_api.elt.load)
@@ -17,6 +17,7 @@ Data flows left to right; each stage is independently runnable.
        │  duckdb
        ▼
  Streamlit dashboard           ──▶  http://localhost:8501   (dashboard.md)
+ MCP server (same marts)       ──▶  Claude Code / Desktop   (assistant.md)
 ```
 
 ## Stages
@@ -28,6 +29,7 @@ Data flows left to right; each stage is independently runnable.
 | **Transform (T)** | [transform/](../transform/) (dbt) | star schema + analytics marts |
 | **Process (Python in dbt)** | [categorization.py](../src/carrefour_receipts_api/categorization.py) | imported by the dbt Python model `dim_products` |
 | **Serve** | [dashboard/Dashboard.py](../src/carrefour_receipts_api/dashboard/Dashboard.py) (Streamlit) | multi-page [dashboard](dashboard.md) + NL [assistant](assistant.md) (text-to-SQL) |
+| **Serve (MCP)** | [assistant/mcp_server.py](../src/carrefour_receipts_api/assistant/mcp_server.py) | the same marts, read-only, for MCP clients |
 
 ## Design choices
 

@@ -20,17 +20,17 @@ uv run pre-commit install                # wire the git hooks (lint/type on comm
 
 | Extra | Brings | Needed for |
 | --- | --- | --- |
-| `all` | `elt` + `analysis` + `dashboard` + `assistant` + `api` | the full local stack (one flag; what `make install` uses) |
+| `all` | `elt` + `analysis` + `dashboard` + `assistant` + `api` + `mcp` | the full local stack (one flag; what `make install` uses) |
 | `elt` | dlt, duckdb, dbt-duckdb | the ELT + dbt pipeline |
 | `analysis` | scikit-learn, scipy, matplotlib, seaborn | legacy helpers of the extractor (`utils.py`) |
 | `dashboard` | streamlit, plotly, duckdb | the analytics dashboard |
 | `api` | fastapi, uvicorn | the auth service (browser login → cookies) |
 | `assistant` | pydantic-ai-slim, plotly, sqlglot | NL financial assistant page ([assistant.md](assistant.md)) |
+| `mcp` | mcp, duckdb, sqlglot | MCP server ([assistant.md](assistant.md#from-claude-code-or-claude-desktop-mcp)) |
 | `scraping` | playwright, patchright, curl_cffi | browser extraction + auth-service login (heavy — not in `all`) |
 
-The granular extras still exist so the **Docker image** (`--extra dashboard` only) and **CI**
-(`elt`, plus the others in the quality job) stay lean; `all` is a
-convenience aggregate for local dev and does not change those.
+The granular extras keep the **Docker images** lean (`dashboard` or `elt` only); local
+development and CI use `all`.
 
 `structlog` ships in the core dependencies (structured logging).
 
@@ -52,19 +52,19 @@ convenience aggregate for local dev and does not change those.
 | `make eval-assistant` | score the assistant on reference questions (uses your quota) |
 | `make demo` | dashboard on a fictional 3-year dataset, in its own database |
 | `make auth-service` | run the FastAPI auth service (browser login → cookies) |
+| `make audit` | known vulnerabilities in the locked dependencies ([below](#secrets-and-dependencies)) |
 | `make docker-build` / `make docker-run` | build / run the dashboard container |
 | `make clean` | remove the DuckDB file, dbt artifacts and the dlt pipeline state (full reset) |
 
 ## Pre-commit hooks
 
-[.pre-commit-config.yaml](../.pre-commit-config.yaml) mirrors the CI **quality** job using
-the same tools and the same modern-stack scope. The hooks delegate to the Make targets, so
-the scope is single-sourced (Makefile `STACK` ↔ CI ↔ pre-commit) and never drifts.
+[.pre-commit-config.yaml](../.pre-commit-config.yaml) mirrors the CI. The hooks call
+`uv run` directly, so they also work without `make`.
 
 | Stage | Hooks |
 | --- | --- |
-| **commit** | `make lint` (ruff check), `make format-check` (ruff format --check), `make typecheck` (mypy), plus a large-file guard (PII) and merge-conflict check |
-| **push** | `make test` (offline pytest, `-m "not integration"`) — keeps commits fast, blocks pushes that break tests |
+| **commit** | gitleaks, ruff format and `ruff check --fix` (both rewrite files: stage again), mypy, large-file and merge-conflict guards |
+| **push** | offline tests (`-m "not integration"`) |
 
 ```bash
 uv run pre-commit install                 # one-time: wire commit + push hooks
@@ -72,8 +72,17 @@ uv run pre-commit run --all-files         # run the commit-stage hooks on demand
 uv run pre-commit run --all-files --hook-stage pre-push   # also run the test hook
 ```
 
-The push hook needs the full stack installed (`make install`). To bypass in a
-pinch: `git commit --no-verify` / `git push --no-verify`.
+The push hook needs the full stack installed (`make install`).
+
+## Secrets and dependencies
+
+[.gitleaks.toml](../.gitleaks.toml) adds Carrefour card numbers to gitleaks' own rules. The
+commit hook scans what is staged, CI scans the committed files. A new fictional card number
+in a test has to be added to the allowlist there.
+
+Dependabot ([dependabot.yml](../.github/dependabot.yml)) opens the update pull requests.
+`make audit` lists the known vulnerabilities of the lock file at any time; it does not block
+the CI, since a fix may not exist yet or be capped by another library.
 
 ## Loading your real data
 
@@ -105,10 +114,9 @@ real databases (loader + dbt) on fictional data with known answers: see
 [.github/workflows/ci.yml](../.github/workflows/ci.yml) has two jobs, neither touching the
 live API:
 
-- **quality** — ruff lint + format check + mypy on the modern stack, then pytest with
-  coverage.
-- **data** — dlt-load the fixtures into DuckDB, then `dbt build` (the seed loads
-  automatically).
+- **secrets** — gitleaks over the committed files.
+- **quality** — ruff, mypy, pytest with coverage (it builds every dbt model on fictional
+  data), then `make build` on the fixtures, as in the README quickstart.
 
 ## Environment variables
 

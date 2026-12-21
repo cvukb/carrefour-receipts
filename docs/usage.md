@@ -13,7 +13,8 @@ your data up to date over time. For the "why" behind each step see
 git clone <repo>
 cd carrefour_receipts
 
-# The whole stack, and the browser needed for extraction
+# The whole stack and the extraction libraries. Google Chrome or Microsoft Edge must be
+# installed for the login (Brave and Safari are not supported).
 uv sync --extra all --extra scraping
 
 cp .env.example .env
@@ -47,16 +48,16 @@ once. The **auth service** automates this:
 make auth-service   # starts FastAPI on http://localhost:8000
 ```
 
-Open `http://localhost:8000` and click **Open browser & capture cookies**. The service
-launches a Playwright/patchright browser; you log in (clearing Turnstile), and once you
-reach your account page it:
+Open `http://localhost:8000` and click **Open browser & capture cookies**. A browser opens on
+the shop's home page: click the account icon and sign in. When you come back from the login
+page (or stay ten seconds on your account page if already signed in), the service:
 
 1. writes `data/cookies.txt`
-2. reads your **loyalty / Pass card numbers** from the my-cards endpoint and saves them to `data/secrets.yml`
-3. redirects your tab to a **confirmation page** showing both card numbers and the cookie count
+2. reads your **loyalty / Pass card numbers** and saves them to `data/secrets.yml`
+3. shows a **confirmation page** with both card numbers and the cookie count
 
-If a number is missing on the confirmation page, click *Back* and fill in the
-*Loyalty / fidélité card* form manually.
+If a number is missing, enter it in the *Loyalty / fidélité card* form of the main page. The
+loyalty number is the full one, starting with `913572`.
 
 > The service keeps running after a successful login — stop it with `Ctrl+C`.
 
@@ -82,7 +83,10 @@ This writes JSON under a **dated folder per extraction run**:
   carrying a `history` array of loyalty line items
 - `data/{YYYYMMDD}/…_order_{id}_details.json` — individual Drive order details
 
-All three record types are plain JSON — there is no CSV intermediate.
+All three record types are plain JSON.
+
+The extractor logs the addresses it calls, **card numbers included**: mask them before
+sharing its output.
 
 ### Pointing the loader at your files
 

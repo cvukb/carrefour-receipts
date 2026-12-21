@@ -19,7 +19,7 @@ on the host (mounted read-only).
 
 ## Why the batch is safe to re-run
 
-The load is **merge-based** (receipts on `id`, loyalty on a synthetic key — see
+The load is **merge-based** (receipts on `id`, loyalty on the month, orders on `order_number` — see
 [processing.md](processing.md)), so re-running is idempotent and accumulates history rather than
 replacing it. The only extra requirement for a container is **state persistence**: keep both
 `carrefour.duckdb` and dlt's pipeline state on a durable volume (the `--pipelines-dir` flag
@@ -48,8 +48,8 @@ pipeline's status code.
 The named volume `carrefour_state` holds **both** `carrefour.duckdb` and the dlt state
 (`.dlt/`). `DUCKDB_PATH` is read by both the EL (`config.DUCKDB_PATH`) and the dbt profile
 (`{{ env_var('DUCKDB_PATH') }}` in [transform/profiles.yml](../transform/profiles.yml)), so the
-DB path has a single source of truth. Set `LOYALTY_SOURCE_DIR` (and `RECEIPTS_SOURCE_DIR`) in
-[docker-compose.batch.yml](../docker-compose.batch.yml) to your data directory.
+DB path has a single source of truth. The source directories are `./data`, mounted read-only
+by [docker-compose.batch.yml](../docker-compose.batch.yml).
 
 A named volume (not a single-file bind mount) is used on purpose: bind-mounting a not-yet-existing
 `carrefour.duckdb` would make Docker create a *directory* by that name and break the build.

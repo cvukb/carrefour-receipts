@@ -46,8 +46,8 @@ Open <http://127.0.0.1:8000> and pick:
 | `POST /account` | Manual fallback: enter the loyalty / Pass card numbers in the UI form to save them to `SECRETS_FILE`. |
 | `GET /status` | JSON — whether valid cookies are present. |
 
-Cookies are written in the **Netscape format** that the extractor's `curl -b` calls
-expect, at `config.COOKIES_FILE` (default `data/cookies.txt`). Configure the portal URLs
+Cookies are written in the **Netscape format** that the extractor
+reads, at `config.COOKIES_FILE` (default `data/cookies.txt`). Configure the portal URLs
 with `CARREFOUR_LOGIN_URL` / `CARREFOUR_ACCOUNT_URL`. The window opens on the shop's home
 page: click the account icon and sign in. The capture starts when you come back from
 `moncompte.carrefour.fr` (or stay ten seconds on your account page if already signed in).

@@ -18,11 +18,13 @@ dlt → DuckDB → dbt pipeline · Streamlit dashboard · natural-language SQL a
 
 End-to-end personal grocery analytics — from browser login to conversational insights.
 
-**🔐 Browser authentication** — Playwright opens a real Chrome/Edge browser, solves Cloudflare Turnstile, and auto-captures the loyalty and Pass card numbers used to query the Carrefour API. Single-tenant today; card number is the natural key for a multi-user extension.
+**🔐 Browser authentication** — a real Chrome/Edge window opens, you sign in (Cloudflare Turnstile included), and the session cookies and the loyalty and Pass card numbers are saved locally.
 
 **📥 Extraction pipeline** — pulls in-store receipts, Drive orders and fidélité operations from the authenticated API, loads them into DuckDB via dlt, and transforms them into analytics-ready marts with dbt.
 
 **📊 Dashboard + NL assistant** — a Streamlit dashboard (spending, personal inflation, real savings, forecast, nutrition) paired with a conversational assistant: ask in French, get read-only SQL, a result table and a Plotly chart — runs on your Claude subscription, a paid API (Anthropic, OpenAI) or a local Ollama model.
+
+**🔌 MCP server** — ask about your groceries from Claude Code or Claude Desktop, read-only ([setup](docs/assistant.md#from-claude-code-or-claude-desktop-mcp)).
 
 ## Prerequisites
 
@@ -49,7 +51,8 @@ make demo                              # same, on three fictional years: more to
 ### Live data extraction (Carrefour account required)
 
 ```bash
-make auth-service   # opens a browser (Chrome/Edge via Playwright) to log in
+uv sync --extra all --extra scraping
+make auth-service   # http://localhost:8000, then sign in in the Chrome/Edge window
 uv run python -m carrefour_receipts_api.user_api_extractor --type receipt
 uv run python -m carrefour_receipts_api.user_api_extractor --type loyalty_operation
 uv run python -m carrefour_receipts_api.user_api_extractor --type order   # Drive
