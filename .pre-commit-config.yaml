@@ -22,6 +22,11 @@ repos:
         args: [--maxkb=1024]
       - id: check-merge-conflict
 
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
   - repo: local
     hooks:
       - id: ruff-format
@@ -42,7 +47,10 @@ repos:
         name: mypy (modern stack)
         entry: uv run mypy
           src/carrefour_receipts_api/config.py
+          src/carrefour_receipts_api/db.py
+          src/carrefour_receipts_api/demo_data.py
           src/carrefour_receipts_api/categorization.py
+          src/carrefour_receipts_api/analysis
           src/carrefour_receipts_api/logging_config.py
           src/carrefour_receipts_api/elt
           src/carrefour_receipts_api/dashboard

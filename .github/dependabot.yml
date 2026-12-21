@@ -1,0 +1,21 @@
+# Quarterly update pull requests, checked by the CI. Security fixes do not wait for this
+# schedule once enabled in the repository settings. `make audit` lists advisories on demand.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: quarterly
+    groups:
+      python:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: quarterly
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: quarterly
