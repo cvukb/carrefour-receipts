@@ -1,32 +1,43 @@
 -- Purchase-grain union of in-store receipts and Drive orders, tagged with `channel`.
--- Feeds the channel-aware monthly spend mart. Common columns only.
--- `immediate_discount` is normalized to a POSITIVE "amount saved" — receipts store it as
--- a negative reduction, Drive orders as a positive amount, so we flip the receipt sign.
--- `total_before_immediate_discount` = what would have been paid without the immediate
--- (checkout) discount = paid + saved. (NOT the receipt's full gross, which also nets out
--- the deferred cagnotte discount.)
+--
+-- Refund slips stay in (their negative total belongs in the spending) but `is_return`
+-- keeps them out of trip counts and average baskets. Cancelled orders are left out.
 with store as (
     select
-        'store'                                              as channel,
+        'store'                                             as channel,
+        receipt_id                                          as purchase_id,
         receipt_date                                        as purchase_date,
+        store_name,
+        is_return,
         coalesce(total_paid, 0)                             as total_paid,
-        -coalesce(total_immediate_discount, 0)              as immediate_discount,
-        coalesce(total_paid, 0) - coalesce(total_immediate_discount, 0)
-                                                            as total_before_immediate_discount
+        total_immediate_discount                            as immediate_discount,
+        loyalty_payment
     from {{ ref('fct_receipts') }}
 ),
 
 drive as (
     select
         'drive'                                             as channel,
+        order_number                                        as purchase_id,
         order_date                                          as purchase_date,
+        cast(null as varchar)                               as store_name,
+        false                                               as is_return,
         coalesce(total_paid, 0)                             as total_paid,
-        coalesce(total_immediate_discount, 0)              as immediate_discount,
-        coalesce(total_paid, 0) + coalesce(total_immediate_discount, 0)
-                                                            as total_before_immediate_discount
+        total_immediate_discount + promo_code_discount      as immediate_discount,
+        loyalty_payment
     from {{ ref('fct_orders') }}
+    where not is_cancelled
+),
+
+unioned as (
+    select * from store
+    union all
+    select * from drive
 )
 
-select * from store
-union all
-select * from drive
+select
+    *,
+    strftime(purchase_date, '%Y-%m')    as year_month,
+    -- What would have been paid without the checkout discounts.
+    total_paid + immediate_discount     as total_before_immediate_discount
+from unioned

@@ -1,166 +1,241 @@
-"""Product-label categorization — keyword/rapidfuzz classifier (no matplotlib, no torch).
+"""Turn a terse product label into a subcategory and a pack size.
 
-Turns a free-text product label (e.g. ``"LIQUIDE VAISSELLE 500ML"``) into a coarse
-``category`` (food / hygiene_beauty / household / other) plus a finer ``subcategory``,
-by fuzzy-matching the label against a small curated keyword table (the dbt seed
-``seed_product_categories``).
+Receipt labels are uppercase, abbreviated, and cut at about 18 characters
+("6X1L LT 1/2 ECR", "125GX4 YRT NAT"). Substring or fuzzy matching finds "eau" in
+GATEAU and "vin" in VINAIGRE, so keywords are compared word by word here:
 
-Kept dependency-light and free of matplotlib/fastembed so the dbt-duckdb Python model
-``int_product_categorized`` can import it during a normal ``dbt build`` (the ``analysis``
-extra — rapidfuzz — is enough; the ``ml`` extra is *not* required). This mirrors the
-isolation rationale of :mod:`carrefour_receipts_api.matching`.
+- accents, plurals and small words (de, la, au...) are ignored;
+- the last word of a cut label may match the beginning of a keyword;
+- the VAT rate rules out impossible answers (LAIT DEMAQUILLANT at 20% is not milk);
+- when several keywords fit, the first in the label wins, then the longest (in French
+  the noun comes first: YAOURT FRUITS ROUGES is a yogurt). A keyword's priority comes
+  before that: 1 for unambiguous words, -1 for brands and flavours.
 
-The default scorer is :func:`rapidfuzz.fuzz.partial_ratio` so a short keyword matches
-when it appears *inside* a longer label (``"banane"`` ⊂ ``"bananes bio"``). Matching is
-fully deterministic — ties break on ``(score, priority, keyword)`` — so it is CI-safe.
-
-An optional embeddings-based path (:func:`categorize_labels_semantic`) is provided for
-local exploration; it is guarded so the absence of the ``ml`` extra never breaks a build.
+Deterministic and free of heavy dependencies: ``dim_products`` runs it in every build.
 """
 
 from __future__ import annotations
 
-import pandas as pd
-from rapidfuzz import fuzz
+import csv
+import re
+import unicodedata
+from collections import defaultdict
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+from pathlib import Path
 
-from carrefour_receipts_api.matching import preprocess
+STOPWORDS = frozenset(
+    "a au aux avec d de des du en et l la le les ou par pour s sans sur un une".split()
+)
+# Receipts cut labels at 18 characters: from this length on, the last word may be partial.
+CUT_LABEL_LENGTH = 17
 
-CATEGORIES = ("food", "hygiene_beauty", "household", "other")
 
-_OUTPUT_COLUMNS = ["product_label", "category", "subcategory", "match_confidence"]
+def tokenize(text: str) -> list[str]:
+    """Lowercase words without accents, plurals or stopwords; digits split from letters."""
+    text = unicodedata.normalize("NFKD", text.lower().replace("œ", "oe"))
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    text = _unglue(text)
+    words = re.findall(r"[a-z]+|\d+", text)
+    return [w[:-1] if len(w) > 3 and w[-1] in "sx" else w for w in words if w not in STOPWORDS]
 
 
-def categorize_labels(
-    labels: pd.DataFrame,
-    seed: pd.DataFrame,
-    threshold: float,
-    scorer=fuzz.partial_ratio,
-) -> pd.DataFrame:
-    """Classify distinct product labels against a keyword seed table.
+def _unglue(text: str) -> str:
+    text = re.sub(r"\b0eufs?\b", "oeuf", text)  # tills type "0EUFS" with a zero
+    text = re.sub(r"(?<=[a-z])x(?=\d)", " x", text)  # "RAISINSX1"
+    text = re.sub(r"(\d)(?=fruits?\b)", r"\1 ", text)  # "6FRUITS"
+    return re.sub(r"(?<=\d{3})(k?g|[cm]l)(?=[a-z]{4})", r"\1 ", text)  # "420GPIZZA"
 
-    Args:
-        labels: rows with a ``product_label`` column (duplicates/NA tolerated).
-        seed: keyword table with columns ``keyword``, ``category``, ``subcategory``,
-            ``priority`` (higher priority wins on near-ties).
-        threshold: minimum similarity in [0, 1] for a keyword to classify a label;
-            below it the label gets a NULL category (caller falls back, e.g. to the
-            VAT heuristic).
-        scorer: rapidfuzz scorer (0-100; normalized to [0, 1]). ``partial_ratio`` by
-            default so a keyword matches as a substring of the label.
 
-    Returns one row per *distinct* product label with columns ``product_label``,
-    ``category``, ``subcategory``, ``match_confidence``. Deterministic: among keywords
-    at/above the threshold the winner maximizes ``(score, priority)``, ties broken by
-    keyword text.
-    """
-    uniq = labels["product_label"].dropna().astype(str).drop_duplicates().tolist()
+@dataclass(frozen=True)
+class Keyword:
+    """A keyword entry: its words, what they stand for, and priority (-1, 0 or 1)."""
 
-    seed = seed.copy()
-    seed["_kw"] = seed["keyword"].astype(str).map(preprocess)
-    seed["priority"] = seed["priority"].fillna(0).astype(int)
-    keywords = list(
-        zip(
-            seed["_kw"],
-            seed["priority"],
-            seed["category"].astype(str),
-            seed["subcategory"].astype(str),
-            strict=True,
+    words: tuple[str, ...]
+    target: str
+    priority: int
+
+
+class KeywordMatcher:
+    """Finds the best keyword of a label, by the rules above."""
+
+    def __init__(self, entries: Iterable[tuple[str, str, int]]) -> None:
+        """Index ``(keyword, target, priority)`` entries by first word."""
+        self._index: dict[str, list[Keyword]] = defaultdict(list)
+        for text, target, priority in entries:
+            words = tuple(tokenize(text))
+            if words:
+                self._index[words[0]].append(Keyword(words, target, priority))
+        self._first_words = sorted(self._index)
+
+    def best(self, label: str, accept: Callable[[str], bool] = lambda _: True) -> str | None:
+        """Target of the best keyword whose target is accepted, or ``None``."""
+        words = tokenize(label)
+        cut = len(label.strip()) >= CUT_LABEL_LENGTH
+        best: tuple[tuple[int, int, int, int], str] | None = None
+        for position in range(len(words)):
+            for keyword in self._candidates(words, position, cut):
+                if not accept(keyword.target):
+                    continue
+                rank = (
+                    keyword.priority,
+                    -position,
+                    len(keyword.words),
+                    sum(map(len, keyword.words)),
+                )
+                if best is None or rank > best[0]:
+                    best = (rank, keyword.target)
+        return best[1] if best else None
+
+    def _candidates(self, words: list[str], position: int, cut: bool) -> list[Keyword]:
+        word = words[position]
+        found = [k for k in self._index.get(word, ()) if _matches(k, words, position, cut)]
+        if not found and cut and position == len(words) - 1 and len(word) >= 5:
+            for first in self._first_words:
+                if first.startswith(word):
+                    found += [k for k in self._index[first] if len(k.words) == 1]
+        return found
+
+
+class Classifier:
+    """Label -> subcategory, from the keywords and subcategories seeds."""
+
+    def __init__(self, keywords: list[dict], subcategories: list[dict]) -> None:
+        """Read the keywords, and the VAT rates each subcategory can carry."""
+        self._vat = {s["subcategory"]: _rates(s["vat_rates"]) for s in subcategories}
+        self._matcher = KeywordMatcher(
+            (str(k["keyword"]), k["subcategory"], int(k["priority"])) for k in keywords
         )
-    )
 
-    records: list[dict] = []
-    for label in uniq:
-        processed = preprocess(label)
-        best: tuple[float, int, str, str] | None = None
-        for kw, priority, category, subcategory in keywords:
-            if not kw:
-                continue
-            score = scorer(kw, processed) / 100.0
-            if score < threshold:
-                continue
-            candidate = (score, priority, category, subcategory)
-            # Deterministic: higher (score, priority) wins; break ties on keyword text.
-            if best is None or (score, priority) > (best[0], best[1]):
-                best = candidate
-
-        if best is not None:
-            records.append(
-                {
-                    "product_label": label,
-                    "category": best[2],
-                    "subcategory": best[3],
-                    "match_confidence": best[0],
-                }
-            )
-        else:
-            records.append(
-                {
-                    "product_label": label,
-                    "category": None,
-                    "subcategory": None,
-                    "match_confidence": 0.0,
-                }
-            )
-
-    return pd.DataFrame(records, columns=_OUTPUT_COLUMNS)
+    def classify(self, label: str, vat_rate: str | float | None = None) -> str | None:
+        """Best subcategory for ``label``, or ``None`` when no keyword fits."""
+        rate = _rate(vat_rate)
+        return self._matcher.best(label, lambda target: rate is None or rate in self._vat[target])
 
 
-def categorize_labels_semantic(
-    labels: pd.DataFrame,
-    seed: pd.DataFrame,
-    threshold: float,
-) -> pd.DataFrame | None:
-    """Embeddings-based variant (optional, local-only).
+class FoodFinder:
+    """Label and subcategory -> food of ``seed_foods``, whose weights and nutrients apply.
 
-    Encodes labels and seed keywords with the fastembed ONNX encoder and assigns each
-    label the category of its nearest keyword by cosine similarity. Returns ``None`` if
-    the optional ``ml`` extra (fastembed) or sklearn is unavailable, so callers can fall
-    back to :func:`categorize_labels` without the build ever failing in CI.
+    Only the foods of the label's own subcategory compete. The one without keywords stands
+    for the whole subcategory when nothing more precise is written.
     """
+
+    def __init__(self, foods: list[dict]) -> None:
+        """Build one matcher per subcategory."""
+        entries: dict[str, list[tuple[str, str, int]]] = defaultdict(list)
+        self._default: dict[str, str] = {}
+        for food in foods:
+            if keywords := food["keywords"] or "":
+                entries[food["subcategory"]] += [
+                    (keyword, food["food"], int(food["priority"]))
+                    for keyword in keywords.split("|")
+                ]
+            else:
+                self._default[food["subcategory"]] = food["food"]
+        self._matchers = {name: KeywordMatcher(rows) for name, rows in entries.items()}
+
+    def find(self, label: str, subcategory: str | None) -> str | None:
+        """Food of ``label``, or ``None`` when its subcategory has no nutrition profile."""
+        if subcategory is None:
+            return None
+        matcher = self._matchers.get(subcategory)
+        return (matcher.best(label) if matcher else None) or self._default.get(subcategory)
+
+
+def _matches(keyword: Keyword, words: list[str], position: int, cut: bool) -> bool:
+    for offset, expected in enumerate(keyword.words):
+        index = position + offset
+        if index >= len(words):
+            return False
+        if words[index] == expected:
+            continue
+        is_cut_word = cut and offset > 0 and index == len(words) - 1 and len(words[index]) >= 2
+        if not (is_cut_word and expected.startswith(words[index])):
+            return False
+    return True
+
+
+def _rate(value: str | float | None) -> float | None:
     try:
-        from sklearn.metrics.pairwise import cosine_similarity
-
-        from carrefour_receipts_api.embeddings import load_encoder
-    except ImportError:
+        rate = float(value) if value is not None else None
+    except ValueError:
         return None
+    return None if rate is None or rate != rate else rate  # NaN from pandas
 
-    uniq = labels["product_label"].dropna().astype(str).drop_duplicates().tolist()
-    if not uniq:
-        return pd.DataFrame(columns=_OUTPUT_COLUMNS)
 
-    seed = seed.copy()
-    seed["priority"] = seed["priority"].fillna(0).astype(int)
+def _rates(value: str | float) -> frozenset[float]:
+    return frozenset(float(rate) for rate in str(value).split("|"))
 
-    try:
-        encoder = load_encoder()
-        label_vecs = encoder.encode([preprocess(x) for x in uniq])
-        kw_vecs = encoder.encode([preprocess(k) for k in seed["keyword"].astype(str)])
-    except Exception:  # pragma: no cover - network/model fetch failure
-        return None
 
-    sim = cosine_similarity(label_vecs, kw_vecs)
-    records: list[dict] = []
-    for i, label in enumerate(uniq):
-        j = int(sim[i].argmax())
-        score = float(sim[i, j])
-        if score >= threshold:
-            row = seed.iloc[j]
-            records.append(
-                {
-                    "product_label": label,
-                    "category": str(row["category"]),
-                    "subcategory": str(row["subcategory"]),
-                    "match_confidence": score,
-                }
-            )
-        else:
-            records.append(
-                {
-                    "product_label": label,
-                    "category": None,
-                    "subcategory": None,
-                    "match_confidence": score,
-                }
-            )
+# --- Local decisions ----------------------------------------------------------
+def read_decisions(path: Path) -> dict[str, dict[str, str]]:
+    """Rows of the local decisions file, by label (empty when there is no file)."""
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8", newline="") as file:
+        return {row["product_label"]: row for row in csv.DictReader(file)}
 
-    return pd.DataFrame(records, columns=_OUTPUT_COLUMNS)
+
+# --- Pack size ---------------------------------------------------------------
+_NUMBER = r"(\d+(?:[.,]\d+)?)"
+# "125GX16": an x may follow the unit; "1.5K", "2KGF": kilograms cut or glued to a word.
+_UNIT = r"(kg|(?:k|gr|g|cl|ml|dl|l)(?![a-wyz]))"
+_FACTORS = {"kg": 1000, "k": 1000, "gr": 1, "g": 1, "l": 1000, "dl": 100, "cl": 10, "ml": 1}
+_MULTIPACK = re.compile(rf"(\d+)\s*x\s*{_NUMBER}\s*{_UNIT}")
+_MULTIPACK_REVERSED = re.compile(rf"{_NUMBER}\s*{_UNIT}\s*x\s*(\d+)")
+_MULTIPACK_WORDS = re.compile(rf"\b(\d+)\s+\D{{3,25}}?(?:d'|de\s+){_NUMBER}\s*{_UNIT}")
+_MULTIPACK_NO_UNIT = re.compile(r"(?<![\d.,])(\d{1,2})\s*x\s*(\d{2,3})(?![\da-z.,])")
+_SUM = re.compile(rf"(\d+)\s*\+\s*(\d+)\s*{_UNIT}")  # "175+20G": 20 g offered
+_SINGLE = re.compile(rf"(?<!\d)(?<!\d[.,]){_NUMBER}\s*{_UNIT}")  # "SCH.500G" is 500 g
+_PIECES = re.compile(r"(?:^|\s)x?(\d{1,3})(?:x)?(?=\s+[a-z])|(?<![\da-z])x\s?(\d{1,3})\b")
+
+
+@dataclass(frozen=True)
+class PackSize:
+    """What one unit sold contains: ``grams`` or ``milliliters``, and ``pieces``."""
+
+    grams: float | None = None
+    milliliters: float | None = None
+    pieces: int | None = None
+
+
+def parse_pack_size(text: str) -> PackSize:
+    """Read the net content out of a label: "6X1.5L EAU" is 9 L in 6 pieces."""
+    text = _unglue(unicodedata.normalize("NFKD", text.lower()))
+    amount: float | None = None
+    unit = "g"
+    pieces: int | None = None
+    if match := _MULTIPACK.search(text):
+        pieces, amount, unit = int(match[1]), int(match[1]) * _number(match[2]), match[3]
+    elif match := _MULTIPACK_REVERSED.search(text):
+        pieces, unit = int(match[3]), match[2]
+        amount = _pack_total(pieces, _number(match[1]), unit)
+    elif match := _MULTIPACK_WORDS.search(text):
+        pieces, unit = int(match[1]), match[3]
+        amount = _pack_total(pieces, _number(match[2]), unit)
+    elif match := _SUM.search(text):
+        amount, unit = float(int(match[1]) + int(match[2])), match[3]
+    elif match := _SINGLE.search(text):
+        amount, unit = _number(match[1]), match[2]
+    elif (match := _MULTIPACK_NO_UNIT.search(text)) and int(match[2]) >= 50:
+        pieces, amount = int(match[1]), float(int(match[1]) * int(match[2]))  # "16X125 YAOURT"
+    elif re.match(r"kg\s", text):
+        amount, unit = 1.0, "kg"
+    if pieces is None and (match := _PIECES.search(text)):
+        pieces = int(match[1] or match[2])
+    if not amount:
+        return PackSize(pieces=pieces)
+    content = round(amount * _FACTORS[unit], 3)
+    if unit in ("kg", "k", "gr", "g"):
+        return PackSize(grams=content, pieces=pieces)
+    return PackSize(milliliters=content, pieces=pieces)
+
+
+def _pack_total(pieces: int, amount: float, unit: str) -> float:
+    """Content of "125GX16" (125 g each) or "800G X100" (800 g for all 100 pieces)."""
+    is_whole_pack = pieces >= 8 and unit in ("gr", "g") and amount >= 200
+    return amount if is_whole_pack else pieces * amount
+
+
+def _number(text: str) -> float:
+    return float(text.replace(",", "."))

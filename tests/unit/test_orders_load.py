@@ -132,3 +132,45 @@ def test_iter_order_files_dedups_by_order_number(tmp_path):
 def test_iter_order_files_missing_directory_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         list(iter_order_files(tmp_path / "nope"))
+
+
+def _attributes(doc):
+    return doc["attributes"]["productList"]["categories"][0]["products"][0]["attributes"]
+
+
+def test_multi_buy_units_come_back_to_their_line():
+    """ "Second one at -40%": the product list says 0, the units sit in allowanceCharges."""
+    doc = _order(lines=[{"ean": "1", "title": "A", "qty": 0, "unit": 2.5, "total": 0}])
+    total = {"requested": 5.0, "delivered": 5.0}
+    doc["attributes"]["allowanceCharges"] = [
+        {
+            "amount": 1.0,
+            "items": [
+                {
+                    "gtin": "1",
+                    "quantity": {"requested": 2, "delivered": 2},
+                    "price": {"totalPrice": total},
+                }
+            ],
+        }
+    ]
+    [line] = _flatten_order(doc)["lines"]
+    assert (line["qty_delivered"], line["delivered_total"], line["immediate_discount"]) == (2, 5, 1)
+
+
+def test_substitutes_are_kept_once_even_when_repeated():
+    """The same replacement list is repeated under every line asking for the article."""
+    missing = {"ean": "1", "title": "MISSING", "qty": 1, "unit": 3.0, "total": 3.0}
+    doc = _order(lines=[missing, missing])
+    [substitute] = _order(lines=[{**missing, "ean": "2", "title": "SUB"}])["attributes"][
+        "productList"
+    ]["categories"][0]["products"]
+    for product in doc["attributes"]["productList"]["categories"][0]["products"]:
+        product["attributes"]["quantity"]["delivered"] = 0
+        product["relationships"] = {"substitution": [substitute]}
+    lines = _flatten_order(doc)["lines"]
+    assert [(line["title"], line["is_substitution"]) for line in lines] == [
+        ("MISSING", False),
+        ("MISSING", False),
+        ("SUB", True),
+    ]

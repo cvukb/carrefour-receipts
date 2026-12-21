@@ -36,6 +36,10 @@ services:
       LOYALTY_SOURCE_DIR: /data/sources
       ORDERS_SOURCE_DIR: /data/sources
       DLT_PIPELINES_DIR: /state/.dlt
+      # Your own decisions and settings, from ./data and ./.env.
+      PRODUCT_LABELS_FILE: /data/sources/product_labels.csv
+      GIFT_VOUCHER_DISCOUNT_PERCENT: ${GIFT_VOUCHER_DISCOUNT_PERCENT:-0}
+      HOUSEHOLD_SIZE: ${HOUSEHOLD_SIZE:-1}
 
   dashboard:
     # Reuses the existing minimal dashboard image (Dockerfile), but reads the marts

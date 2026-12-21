@@ -14,8 +14,11 @@ without the optional ``scraping`` extra installed.
 
 from __future__ import annotations
 
+import asyncio
+import json
+from http.cookiejar import MozillaCookieJar
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from carrefour_receipts_api import config
 from carrefour_receipts_api.auth_service.cookies import (
@@ -60,8 +63,7 @@ def _import_backend() -> tuple[Any, str]:
     except ImportError as exc:  # pragma: no cover - depends on optional extra
         raise RuntimeError(
             "A browser backend is required for the browser login flow. Install one with: "
-            "uv sync --extra api --extra scraping && uv run patchright install chrome "
-            "(or 'uv run playwright install chromium')."
+            "uv sync --extra api --extra scraping"
         ) from exc
 
 
@@ -77,7 +79,7 @@ async def _launch_context(p: Playwright, profile_dir: str, *, patched: bool) -> 
     are the stealthiest, and extra args/UA overrides would re-introduce detectable signals.
     """
     Path(profile_dir).mkdir(parents=True, exist_ok=True)
-    kwargs: dict[str, Any] = {"headless": False}
+    kwargs: dict[str, Any] = {"headless": False, "chromium_sandbox": True}
     if not patched:
         kwargs["args"] = _STEALTH_ARGS
         kwargs["user_agent"] = _USER_AGENT
@@ -99,8 +101,8 @@ async def _launch_context(p: Playwright, profile_dir: str, *, patched: bool) -> 
             )
     if context is None:
         raise RuntimeError(
-            "Could not launch any browser. Install Chrome/Edge, or run "
-            "'uv run playwright install chromium'."
+            "Could not launch any browser. Install Google Chrome or Microsoft Edge "
+            "(Brave and Safari are not supported)."
         )
     if not patched:
         await context.add_init_script(_STEALTH_INIT)
@@ -163,13 +165,75 @@ def parse_card_numbers(payload: Any) -> dict[str, str | None]:
     return result
 
 
-async def fetch_card_numbers(context: BrowserContext) -> dict[str, str | None]:
+def fetch_card_numbers(cookies_file: str) -> dict[str, str | None]:
     """Query the authenticated my-cards endpoint and parse the card numbers.
 
-    Uses the browser context's request API so the session cookies are sent.
+    Sent like the extractor's own requests, with the cookies just saved: the browser
+    context's request API failed here where this one gets its answer.
     """
-    response = await context.request.get(config.CARREFOUR_CARDS_URL)
-    return parse_card_numbers(await response.json())
+    from curl_cffi import requests as cffi_requests
+
+    jar = MozillaCookieJar(cookies_file)
+    jar.load(ignore_discard=True, ignore_expires=True)
+    response = cffi_requests.get(
+        config.CARREFOUR_CARDS_URL,
+        cookies={c.name: c.value for c in jar if c.value is not None},
+        headers={
+            "accept": "application/json",
+            "referer": config.CARREFOUR_ACCOUNT_URL,
+            "x-requested-with": "XMLHttpRequest",
+        },
+        impersonate=cast(Any, config.CARREFOUR_TLS_IMPERSONATE),
+        timeout=30,
+    )
+    if response.status_code != 200:
+        raise RuntimeError(f"my-cards answered {response.status_code}")
+    return parse_card_numbers(json.loads(response.text))
+
+
+def _save_card_numbers(cookies_file: str) -> None:
+    """Best-effort: a failure here must never break cookie capture (the primary job)."""
+    try:
+        cards = fetch_card_numbers(cookies_file)
+    except Exception as exc:  # noqa: BLE001 - capture is best-effort
+        logger.warning("loyalty_capture_failed", error=str(exc))
+        return
+    if any(cards.values()):
+        write_secrets(config.SECRETS_FILE, **cards)
+    logger.info(
+        "loyalty_cards_captured",
+        loyalty_present=bool(cards["loyaltyCardNumber"]),
+        pass_present=bool(cards["passCardNumber"]),
+    )
+
+
+# Signing in leaves the shop for the SSO host, then comes back through a callback. The full
+# addresses carry per-session parameters: only their prefixes are stable.
+_SSO_PREFIX = "https://moncompte.carrefour.fr/"
+_SITE_PREFIX = "https://www.carrefour.fr/"
+_CALLBACK_PREFIX = "https://www.carrefour.fr/login/check"
+_ALREADY_SIGNED_IN_S = 10.0  # the account page holds this long without asking to sign in
+
+
+async def _wait_for_login(
+    context: BrowserContext, success_url: str, timeout_s: float, poll_s: float = 1.0
+) -> None:
+    """Return once the user is back from the SSO, or stays on the account page."""
+    through_sso, on_account, waited = False, 0.0, 0.0
+    while waited < timeout_s:
+        urls = [page.url for page in context.pages]
+        if any(url.startswith(_SSO_PREFIX) for url in urls):
+            through_sso = True
+        elif through_sso and any(
+            url.startswith(_SITE_PREFIX) and not url.startswith(_CALLBACK_PREFIX) for url in urls
+        ):
+            return
+        on_account = on_account + poll_s if any(u.startswith(success_url) for u in urls) else 0.0
+        if on_account >= _ALREADY_SIGNED_IN_S:
+            return
+        await asyncio.sleep(poll_s)
+        waited += poll_s
+    raise TimeoutError("Login was not completed in time.")
 
 
 async def capture_cookies_via_browser(
@@ -182,8 +246,8 @@ async def capture_cookies_via_browser(
 
     Args:
         login_url: Carrefour login page (default ``config.CARREFOUR_LOGIN_URL``).
-        success_url: URL prefix that signals a completed login — when the browser
-            reaches it we capture (default ``config.CARREFOUR_ACCOUNT_URL``).
+        success_url: account page; also signals an already signed-in session (default
+            ``config.CARREFOUR_ACCOUNT_URL``).
         cookies_file: where to write the Netscape cookie file (default
             ``config.COOKIES_FILE``).
         timeout_s: how long to wait for the user to finish logging in.
@@ -208,32 +272,11 @@ async def capture_cookies_via_browser(
         await page.goto(login_url)
 
         try:
-            # Wait until the user lands on the account area (login complete).
-            await page.wait_for_url(f"{success_url}**", timeout=timeout_s * 1000)
-        except Exception as exc:  # noqa: BLE001 - surface as a clean timeout
+            await _wait_for_login(context, success_url, timeout_s)
+        except TimeoutError:
             await context.close()
-            logger.error("browser_login_timeout", error=str(exc))
-            raise TimeoutError(
-                "Login was not completed in time (never reached the account page)."
-            ) from exc
-
-        # Best-effort: harvest the loyalty / Pass card numbers from the my-cards endpoint.
-        # A failure here must never break cookie capture (the primary job).
-        try:
-            cards = await fetch_card_numbers(context)
-            write_secrets(
-                config.SECRETS_FILE,
-                loyaltyCardNumber=cards.get("loyaltyCardNumber"),
-                passCardNumber=cards.get("passCardNumber"),
-            )
-            logger.info(
-                "loyalty_cards_captured",
-                loyalty_present=bool(cards.get("loyaltyCardNumber")),
-                pass_present=bool(cards.get("passCardNumber")),
-                secrets_file=config.SECRETS_FILE,
-            )
-        except Exception as exc:  # noqa: BLE001 - capture is best-effort
-            logger.warning("loyalty_capture_failed", error=str(exc))
+            logger.error("browser_login_timeout")
+            raise
 
         cookies = await context.cookies()
         await context.close()
@@ -241,4 +284,5 @@ async def capture_cookies_via_browser(
     netscape = playwright_cookies_to_netscape([dict(c) for c in cookies])
     count = write_cookies_file(netscape, cookies_file)
     logger.info("browser_login_captured", cookie_count=count, cookies_file=cookies_file)
+    await asyncio.to_thread(_save_card_numbers, cookies_file)
     return count

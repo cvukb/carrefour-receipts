@@ -1,6 +1,55 @@
 version: 2
 
 models:
+  - name: stg_receipts
+    description: "Receipt headers, one row per in-store receipt or refund slip."
+    columns:
+      - name: receipt_id
+        description: "Natural key (gln_dateKey_receiptNumber)."
+        tests: [not_null, unique]
+      - name: is_return
+        description: "Refund slip (negative total)."
+        tests: [not_null]
+
+  - name: stg_receipt_lines
+    description: "Receipt product lines. `immediate_discount` is a positive amount saved."
+    columns:
+      - name: receipt_id
+        tests: [not_null]
+
+  - name: stg_receipt_coupons
+    description: "Checkout coupons, positive amounts, one row per coupon."
+
+  - name: stg_receipt_rewards
+    description: "Cagnotte earned per programme and receipt (recent receipts only)."
+
+  - name: stg_payments
+    description: "Payment splits per receipt, with a normalized `payment_method`."
+    columns:
+      - name: payment_method
+        tests: [not_null]
+
+  - name: stg_orders
+    description: "Drive order headers, one row per order, cancelled ones flagged."
+    columns:
+      - name: order_number
+        description: "Natural key."
+        tests: [not_null, unique]
+      - name: is_cancelled
+        tests: [not_null]
+
+  - name: stg_order_lines
+    description: "Drive order lines, with delivered quantities and amounts."
+    columns:
+      - name: order_line_id
+        tests: [not_null, unique]
+
+  - name: stg_order_payments
+    description: "Payment splits per Drive order, with a normalized `payment_method`."
+    columns:
+      - name: payment_method
+        tests: [not_null]
+
   - name: stg_loyalty
     description: "Cleaned loyalty (fidélité) operations, one row per operation."
     columns:
@@ -8,5 +57,11 @@ models:
         description: "{{ doc('loyalty_operation_id') }}"
         tests: [not_null, unique]
       - name: loyalty_date
-        description: "Date the loyalty operation was recorded."
+        description: "Date the loyalty operation was recorded (French time)."
         tests: [not_null]
+
+  - name: stg_loyalty_months
+    description: "Months whose loyalty history was extracted, even when it was empty."
+    columns:
+      - name: year_month
+        tests: [not_null, unique]

@@ -49,3 +49,67 @@ def test_index_shows_loyalty_card(client):
     html = client.get("/").text
     assert "Loyalty / fidélité card" in html
     assert "64070450001234" in html
+
+
+@pytest.fixture
+def my_cards(monkeypatch, tmp_path):
+    """``my_cards(status, text)`` makes the my-cards endpoint answer that; returns cookies."""
+    import sys
+    from types import ModuleType, SimpleNamespace
+
+    from carrefour_receipts_api.auth_service.cookies import (
+        cookie_header_to_netscape,
+        write_cookies_file,
+    )
+
+    cookies = str(tmp_path / "cookies.txt")
+    write_cookies_file(cookie_header_to_netscape("cookie: session=abc"), cookies)
+
+    def answer(status: int, text: str) -> str:
+        def get(url, *, cookies, **kwargs):
+            assert cookies == {"session": "abc"}
+            return SimpleNamespace(status_code=status, text=text)
+
+        fake = ModuleType("curl_cffi")
+        fake.requests = SimpleNamespace(get=get)
+        monkeypatch.setitem(sys.modules, "curl_cffi", fake)
+        return cookies
+
+    return answer
+
+
+def test_card_numbers_are_saved_after_login(client, my_cards):
+    from carrefour_receipts_api.auth_service.browser import _save_card_numbers
+
+    _save_card_numbers(
+        my_cards(
+            200,
+            '{"attributes": [{"loyaltyCardNumber": "0000001234567", "loyaltyCardType": "LOYALTY"}]}',
+        )
+    )
+    assert read_secrets(config.SECRETS_FILE) == {"loyaltyCardNumber": "9135720000001234567"}
+
+
+@pytest.mark.parametrize("status, text", [(403, "<html>"), (200, "<html>"), (200, "{}")])
+def test_failed_card_capture_neither_raises_nor_writes(client, my_cards, status, text):
+    from pathlib import Path
+
+    from carrefour_receipts_api.auth_service.browser import _save_card_numbers
+
+    _save_card_numbers(my_cards(status, text))
+    assert not Path(config.SECRETS_FILE).exists()
+
+
+@pytest.mark.parametrize("captured", [True, False])
+def test_success_page_says_what_was_really_captured(client, monkeypatch, captured):
+    from carrefour_receipts_api.auth_service import browser
+
+    async def login() -> int:
+        if captured:
+            browser.write_secrets(config.SECRETS_FILE, loyaltyCardNumber="9135720000001234567")
+        return 3
+
+    monkeypatch.setattr(browser, "capture_cookies_via_browser", login)
+    html = client.post("/login/browser").text
+    assert ("run the extractor" in html) is captured
+    assert ("Enter your loyalty number" in html) is not captured

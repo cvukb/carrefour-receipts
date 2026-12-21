@@ -74,22 +74,21 @@ def test_fetch_receipts_list_one_scroll(
     assert "scrollHash" in data["meta"]
 
 
-# scrollPaging is a point-in-time pagination cursor (an internal account/page id, distinct
-# from the loyalty card). It's a stale magic value tied to a past page snapshot.
+# scrollPaging is a cursor made of the Pass card number and a past page snapshot (stale).
 @pytest.mark.parametrize(
     "scroll_paging, scroll_hash, expected",
     [
         (
-            "9999990000007654321%239223370342573875807",
+            f"{config.PASS_CARD_NUMBER}%239223370342573875807",
             "06b66bb0d75c0e377a9d6e995b0d07814615ec3d",
             True,
         ),
         (
-            "9999990000007654321%239223370382245035807",
+            f"{config.PASS_CARD_NUMBER}%239223370382245035807",
             "8c620011e2b74cd88cc8caf46f21c8e0c4344d97",
             True,
         ),
-        ("9999990000007654321%239223370382245035807", "invalid_hash", False),
+        (f"{config.PASS_CARD_NUMBER}%239223370382245035807", "invalid_hash", False),
     ],
 )
 def test_fetch_receipts_list_second_scroll(

@@ -33,7 +33,6 @@ cookies, which is why we capture from the browser instead of a redirect callback
 
 ```bash
 uv sync --extra api --extra scraping
-uv run playwright install chromium     # once, for the browser flow
 make auth-service                      # serves http://127.0.0.1:8000
 ```
 
@@ -41,15 +40,17 @@ Open <http://127.0.0.1:8000> and pick:
 
 | Endpoint | Flow |
 | --- | --- |
-| `POST /login/browser` | Pops a real browser at the login portal; when you reach your account page it captures the cookies (writes `COOKIES_FILE`) **and reads your loyalty / Pass card numbers** from the my-cards JSON into `SECRETS_FILE`. Needs the `scraping` extra (Playwright). |
+| `POST /login/browser` | Pops a real browser (Chrome or Edge must be installed) on the shop; once you have signed in it captures the cookies (writes `COOKIES_FILE`) **and reads your loyalty / Pass card numbers** from the my-cards JSON into `SECRETS_FILE`. Needs the `scraping` extra (Playwright). |
 | `GET /login/redirect` | Redirects your current tab to the Carrefour login portal (manual path). |
 | `POST /cookies` | Manual fallback: paste a `cookie:` header (from DevTools → Network) to save it. |
 | `POST /account` | Manual fallback: enter the loyalty / Pass card numbers in the UI form to save them to `SECRETS_FILE`. |
 | `GET /status` | JSON — whether valid cookies are present. |
 
-Cookies are written in the **Netscape format** that the extractor's `curl -b` calls
-expect, at `config.COOKIES_FILE` (default `data/cookies.txt`). Configure the portal URLs
-with `CARREFOUR_LOGIN_URL` / `CARREFOUR_ACCOUNT_URL`.
+Cookies are written in the **Netscape format** that the extractor
+reads, at `config.COOKIES_FILE` (default `data/cookies.txt`). Configure the portal URLs
+with `CARREFOUR_LOGIN_URL` / `CARREFOUR_ACCOUNT_URL`. The window opens on the shop's home
+page: click the account icon and sign in. The capture starts when you come back from
+`moncompte.carrefour.fr` (or stay ten seconds on your account page if already signed in).
 
 **Loyalty / Pass card numbers.** These are the API query params for the receipt and loyalty
 endpoints. After login the browser flow queries the authenticated `CARREFOUR_CARDS_URL`
@@ -104,10 +105,11 @@ extractor from the **same IP** used to load the site.
 > loader flattens each order in Python first (one record per line); see the loyalty/orders
 > merge keys in [processing.md](processing.md).
 
-> **Loyalty's rolling 1-year window.** The loyalty endpoint only returns roughly the last
-> year, so each extract is a moving snapshot, not the full history. The loader absorbs this by
-> merging into DuckDB rather than replacing — see the loyalty merge key in
-> [processing.md](processing.md).
+> **Loyalty's rolling window.** The loyalty endpoint only returns the most recent months
+> (seven in the last extract, a year at most), so each extract is a moving snapshot, not the
+> full history. The loader merges into DuckDB rather than replacing, and the marts complete
+> the missing months from the receipts: see [processing.md](processing.md). A month that
+> comes back empty is not saved, because nothing tells "no operation" from "too old".
 
 ## Running it
 
@@ -128,8 +130,8 @@ The receipt, loyalty and order JSON files are the input to the ELT loader. See
 
 - **Receipts**: `id` (`gln_dateKey_receiptNumber`), `dateKey`, store, totals, plus nested
   arrays — products, VATs, payment splits, coupons — which dlt unnests into child tables.
-- **Loyalty**: one document per month (`_id` = `YYYYMM`) with a `history` array; each line
-  has `date`, `itemLabel`, `earned`, `burned`, `itemRd` (item discount), `loyaltyOperation`.
+- **Loyalty**: one document per month (`_id` = `YYYYMM`) with a `history` array; each entry
+  is one operation: `operationId`, `date`, `store`, `earned`, `burned` (negative), `canceled`.
   dlt unnests `history` into the `loyalty__history` child table.
 - **Orders (Drive)**: one document per order (`orderNumber`), with header (date, totals,
   slot, `paymentInfos`) and `productList.categories[].products[]` lines; the price sits under

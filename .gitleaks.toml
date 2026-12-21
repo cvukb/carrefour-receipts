@@ -1,0 +1,31 @@
+# Secret scanning: gitleaks' own rules (keys, tokens...) plus what they would not know about,
+# Carrefour card numbers. The fictional numbers of the tests and docs are allowed one by one:
+# real numbers can hold long runs of zeros too.
+title = "carrefour_receipts"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "carrefour-card-19-digits"
+description = "19-digit card number (Carte Carrefour, Pass)"
+regex = '''(?:^|[^0-9a-fA-F])(\d{19})(?:[^0-9a-fA-F]|%2[0-9]|$)'''
+secretGroup = 1
+    [[rules.allowlists]]
+    description = "fictional numbers, and the pagination timestamps of the API (near 2^63)"
+    regexes = [
+        '''^(?:0{19}|9135720000001234567|9135720000007654321|9135720000000000111|9999990000007654321)$''',
+        '''^922337\d{13}$''',
+    ]
+
+[[rules]]
+id = "carrefour-card-named"
+description = "number given as a loyalty or Pass card number"
+regex = '''(?i)(?:loyalty|pass)_?card_?number["']?\s*[:=,]\s*["']?(\d{9,19})'''
+secretGroup = 1
+    [[rules.allowlists]]
+    description = "fictional numbers"
+    regexes = [
+        '''^(?:0000001234567|64070450001234|9135720000001234567|9135720000000000111|9999990000007654321)$''',
+        '''^(?:0{19}|9999990000007654321|0000000000111|0000000000222)$''',
+    ]

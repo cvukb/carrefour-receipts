@@ -1,17 +1,18 @@
--- Payment splits per Drive order (card, loyalty wallet, PayPal...). Mirrors
--- `stg_payments`; `payment_choice` values are e.g. CB, CBPASS, eLOYALTY, CARREFOUR_EPAY.
+-- Payment splits per Drive order (card, loyalty wallet, PayPal...). Mirrors stg_payments.
 with payments as (
-    select * from {{ source('raw', 'orders__payments') }}
-),
-
-orders as (
-    select * from {{ source('raw', 'orders') }}
+    {{ raw_table('orders__payments', {
+        '_dlt_parent_id': 'varchar',
+        'choice': 'varchar',
+        'amount': 'double',
+    }) }}
 )
 
 select
-    o.order_number    as order_number,
-    p.choice          as payment_choice,
-    p.amount          as payment_amount
+    o.order_number,
+    o.order_date,
+    p.choice                            as payment_choice,
+    {{ payment_method('p.choice') }}    as payment_method,
+    p.amount                            as payment_amount
 from payments p
-inner join orders o
-    on p._dlt_parent_id = o._dlt_id
+inner join {{ ref('stg_orders') }} o
+    on p._dlt_parent_id = o.order_dlt_key

@@ -2,23 +2,98 @@ version: 2
 
 models:
   - name: dim_date
-    description: "Date dimension derived from observed receipt dates."
+    description: "Date dimension derived from the observed purchase dates."
     columns:
       - name: date_day
         tests: [not_null, unique]
 
+  - name: dim_settings
+    description: "One row: what the receipts cannot tell and the reader declared in `.env`."
+    columns:
+      - name: gift_voucher_discount
+        description: "Discount on the face value of gift vouchers when bought: 0.05 = 5%."
+        tests: [not_null]
+      - name: household_size
+        description: "People fed by these purchases."
+        tests: [not_null]
+
+  - name: dim_products
+    description: '{{ doc("product_classification") }}'
+    columns:
+      - name: product_label
+        description: "Distinct product label (store + Drive), the join key of the line facts."
+        tests: [not_null, unique]
+      - name: category
+        description: "Coarse category; follows the VAT rate when the label is not classified."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["food", "hygiene_beauty", "household", "other"]
+      - name: subcategory
+        description: "Finer classification (dim_subcategories); NULL when nothing matched."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_subcategories')
+                field: subcategory
+      - name: classified_by
+        description: "Where the decision comes from: local file, keyword, or VAT rate only."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["local", "keyword", "vat"]
+      - name: food
+        description: "Nutrition profile (seed_foods); NULL for products that have none."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('seed_foods')
+                field: food
+      - name: pack_grams
+        description: "Net weight of one article read in the label, in grams."
+      - name: pack_ml
+        description: "Net volume of one article read in the label, in milliliters."
+      - name: pack_pieces
+        description: "Number of pieces in one article (20 for '20 OEUFS')."
+
+  - name: dim_subcategories
+    description: "The product taxonomy: French names, coarse category, plant/animal origin."
+    columns:
+      - name: subcategory
+        tests: [not_null, unique]
+
+  - name: dim_nutrition_targets
+    description: "Nutrition benchmarks with their source, on a per-day basis."
+    columns:
+      - name: target_key
+        description: "What is measured; unique within a system."
+        tests: [not_null]
+      - name: direction
+        description: "min: at least this much; max: no more than this."
+      - name: target_per_day
+        tests: [not_null]
+      - name: is_measurable
+        description: "False for what a receipt cannot show: spices used, tap water, exercise."
+
   - name: fct_receipts
-    description: "One row per receipt with totals and payment-method breakdown."
+    description: "One row per receipt with totals and the main payment methods."
     columns:
       - name: receipt_id
         tests: [not_null, unique]
       - name: receipt_date
         tests: [not_null]
+      - name: is_return
+        description: "Refund slip: its negative total counts in the spending, not as a trip."
       - name: total_paid
+        description: "Amount paid, net of immediate discounts (cagnotte included as a payment)."
         tests: [not_null]
+      - name: total_deferred_discount
+        description: "Cagnotte earned on this receipt; not a reduction of it."
 
   - name: fct_receipt_lines
-    description: "One row per receipt line item, with net price and product categorization."
+    description: "One row per receipt line item, with net price and product classification."
     columns:
       - name: receipt_id
         description: "FK to fct_receipts."
@@ -28,43 +103,35 @@ models:
               arguments:
                 to: ref('fct_receipts')
                 field: receipt_id
-      - name: vat_category
-        description: "Binary VAT heuristic (food when VAT 5.5/10, else other) — always populated; the fallback for `category`."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ["food", "other"]
       - name: category
-        description: "Keyword-classified category (int_product_categorized), falling back to vat_category below the similarity threshold."
+        description: "Coarse category (dim_products)."
         tests:
           - not_null
           - accepted_values:
               arguments:
                 values: ["food", "hygiene_beauty", "household", "other"]
       - name: subcategory
-        description: "Finer classification (e.g. fruit, dairy, dishwashing); NULL when the label was not confidently matched."
-      - name: category_confidence
-        description: "Similarity [0, 1] of the keyword match behind `category` (0 when it fell back to vat_category)."
-        tests: [not_null]
+        description: "Finer classification (dim_products); NULL when nothing matched."
       - name: total_price
         tests: [not_null]
 
   - name: fct_orders
-    description: "One row per Drive order with totals and payment-method breakdown (the Drive equivalent of fct_receipts)."
+    description: "One row per Drive order with totals and the main payment methods."
     columns:
       - name: order_number
         tests: [not_null, unique]
       - name: order_date
         tests: [not_null]
+      - name: is_cancelled
+        description: "Cancelled order: kept here, excluded from every spending mart."
       - name: total_paid
         tests: [not_null]
 
   - name: fct_order_lines
-    description: "One row per Drive order line item, with net price and product categorization (the Drive equivalent of fct_receipt_lines)."
+    description: "One row per Drive order line, as delivered, with product classification."
     columns:
       - name: order_line_id
-        description: "Unique line key (order_number + order_line_index)."
+        description: "Unique line key (order_number + position)."
         tests: [not_null, unique]
       - name: order_number
         description: "FK to fct_orders."
@@ -75,17 +142,28 @@ models:
                 to: ref('fct_orders')
                 field: order_number
       - name: category
-        description: "Keyword-classified category; falls back to 'other' (orders have no per-line VAT)."
+        description: "Coarse category (dim_products)."
         tests:
           - not_null
           - accepted_values:
               arguments:
                 values: ["food", "hygiene_beauty", "household", "other"]
+      - name: quantity
+        description: "Delivered quantity (0 when the article was missing)."
       - name: total_price
         tests: [not_null]
 
+  - name: fct_payments
+    description: "One row per payment of a receipt or an order."
+    columns:
+      - name: payment_method
+        description: >
+          loyalty_wallet (cagnotte), pass_card, bank_card, gift_voucher (bons d'achat),
+          discount_voucher, meal_voucher, cash, carrefour_epay, refund or other.
+        tests: [not_null]
+
   - name: fct_loyalty
-    description: "One row per fidélité operation, with cagnotte earned and burned (store programme)."
+    description: "One row per fidélité operation, positive amounts, extracted months only."
     columns:
       - name: loyalty_operation_id
         description: "Operation natural key."
@@ -94,6 +172,9 @@ models:
         tests: [not_null]
       - name: earned_amount
         description: "Cagnotte earned by the operation."
+        tests: [not_null]
+      - name: burned_amount
+        description: "Cagnotte spent by the operation (positive)."
         tests: [not_null]
       - name: is_canceled
         description: "Whether the operation was canceled."

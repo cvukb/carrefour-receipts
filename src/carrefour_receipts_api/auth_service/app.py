@@ -143,7 +143,7 @@ _SUCCESS_PAGE = """\
   </tr>
  </table>
  <p style="margin:.75rem 0 0;font-size:.85rem;color:#555">
-  Saved to <code>{secrets_file}</code>. You can now close this tab and run the extractor.
+  {next_step}
  </p>
 </div>
 
@@ -207,11 +207,16 @@ async def login_browser() -> HTMLResponse:
             style=_STYLE,
             count=count,
             cookies_file=cookie_status["cookies_file"],
-            secrets_file=account["secrets_file"],
+            next_step=(
+                "You can now close this tab and run the extractor."
+                if account["loyalty_present"]
+                else "Enter your loyalty number on the main page before extracting receipts and "
+                "loyalty. Drive orders do not need it."
+            ),
             loyalty_cls="ok" if account["loyalty_present"] else "no",
-            loyalty_text=(account["loyalty_card_number"] or "not captured — enter below"),
+            loyalty_text=(account["loyalty_card_number"] or "not captured"),
             pass_cls="ok" if account["pass_present"] else "no",
-            pass_text=(account["pass_card_number"] or "not captured — enter below"),
+            pass_text=(account["pass_card_number"] or "not captured"),
         )
     )
 

@@ -13,8 +13,9 @@ your data up to date over time. For the "why" behind each step see
 git clone <repo>
 cd carrefour_receipts
 
-# Install all extras needed for extraction + ELT + dbt + dashboard
-uv sync --extra elt --extra analysis --extra dashboard --extra scraping --extra api
+# The whole stack and the extraction libraries. Google Chrome or Microsoft Edge must be
+# installed for the login (Brave and Safari are not supported).
+uv sync --extra all --extra scraping
 
 cp .env.example .env
 ```
@@ -30,6 +31,9 @@ PASS_CARD_NUMBER=<your Pass Mastercard number, if any>
 my-cards JSON on login, or entered in its form) and stores them in `data/secrets.yml`.
 `.env` always overrides that file if both are set.
 
+Two settings describe what no receipt says: `GIFT_VOUCHER_DISCOUNT_PERCENT` (vouchers you buy
+below their value) and `HOUSEHOLD_SIZE` (for the per-person nutrition view).
+
 Everything else has sensible defaults (see [development.md](development.md#environment-variables)).
 The `data/` directory is git-ignored; all personal data stays there.
 
@@ -44,16 +48,16 @@ once. The **auth service** automates this:
 make auth-service   # starts FastAPI on http://localhost:8000
 ```
 
-Open `http://localhost:8000` and click **Open browser & capture cookies**. The service
-launches a Playwright/patchright browser; you log in (clearing Turnstile), and once you
-reach your account page it:
+Open `http://localhost:8000` and click **Open browser & capture cookies**. A browser opens on
+the shop's home page: click the account icon and sign in. When you come back from the login
+page (or stay ten seconds on your account page if already signed in), the service:
 
 1. writes `data/cookies.txt`
-2. reads your **loyalty / Pass card numbers** from the my-cards endpoint and saves them to `data/secrets.yml`
-3. redirects your tab to a **confirmation page** showing both card numbers and the cookie count
+2. reads your **loyalty / Pass card numbers** and saves them to `data/secrets.yml`
+3. shows a **confirmation page** with both card numbers and the cookie count
 
-If a number is missing on the confirmation page, click *Back* and fill in the
-*Loyalty / fidélité card* form manually.
+If a number is missing, enter it in the *Loyalty / fidélité card* form of the main page. The
+loyalty number is the full one, starting with `913572`.
 
 > The service keeps running after a successful login — stop it with `Ctrl+C`.
 
@@ -79,7 +83,10 @@ This writes JSON under a **dated folder per extraction run**:
   carrying a `history` array of loyalty line items
 - `data/{YYYYMMDD}/…_order_{id}_details.json` — individual Drive order details
 
-All three record types are plain JSON — there is no CSV intermediate.
+All three record types are plain JSON.
+
+The extractor logs the addresses it calls, **card numbers included**: mask them before
+sharing its output.
 
 ### Pointing the loader at your files
 
@@ -116,7 +123,7 @@ make dbt    # dbt only  →  star schema + analytics marts
 ```
 
 The first full build takes ~10 s on the fixtures; real data takes longer depending on
-receipt count (categorization fuzzy-matches every distinct product label).
+receipt count.
 
 ---
 
@@ -146,11 +153,9 @@ print(con.execute('select year_month, total_paid from main.mart_monthly_spend or
 make dashboard   # →  http://localhost:8501
 ```
 
-Sections: headline KPIs, monthly spend + rolling average, category breakdown,
-product price trends, quantity series. All filterable by year / month / category /
-**channel** (All / store / Drive — "All" sums the two).
-
-See [dashboard.md](dashboard.md) for the Docker variant.
+Seven pages: overview, financial analysis, prices and inflation, loyalty and savings,
+nutrition, data quality, assistant (`make assistant`). The period and channel chosen in the
+sidebar apply to all of them. See [dashboard.md](dashboard.md), also for the Docker variant.
 
 ---
 
@@ -161,10 +166,12 @@ Run steps **2 → 3 → 4** again. Key points:
 | Data | Behaviour on re-run |
 |---|---|
 | **Receipts** | Merged on `id` — updated in place, new ones added. Running twice = same result. |
-| **Loyalty** | Merged on a synthetic key — DuckDB accumulates across loads. **Don't delete `carrefour.duckdb` between runs** (except a deliberate full rebuild). |
+| **Loyalty** | Merged on the month — DuckDB accumulates across loads. **Don't delete `carrefour.duckdb` between runs** (except a deliberate full rebuild). |
 
-> Loyalty's API only returns the past ~12 months, so **re-extract at least once a year** to
-> keep the history continuous; older months already in DuckDB are preserved either way.
+> Loyalty's API only returns the most recent months (seven in the last extract, a year at
+> most), so **re-extract every six months** to keep the history continuous; older months
+> already in DuckDB are preserved either way, and months never extracted are completed from
+> the receipts ([how](processing.md#loyalty-over-the-whole-period)).
 > Receipts are unaffected (they accumulate regardless).
 
 Typical refresh:
@@ -205,6 +212,6 @@ month `_id`) deduplicate overlapping documents automatically.
 |---|---|---|
 | Extractor returns 403 | Cookies expired | Re-run `make auth-service` → click *Open browser & capture cookies* |
 | `dbt build` fails on `stg_loyalty` | No loyalty JSON loaded (`raw.loyalty` absent) | Run the loyalty extraction (`--type loyalty_operation`), check `LOYALTY_SOURCE_DIR`, then `make elt` |
-| Dashboard shows "marts not found" | `dbt build` not run yet | `make build` |
+| Dashboard says "Aucune donnée" | `dbt build` not run yet | `make build` |
 | Duplicate loyalty rows in DuckDB | Unlikely; if seen after a schema change to `loyalty_operation_id` | `make clean && make build` with all archived files |
 | `make elt` fails with `Catalog Error: Table … does not exist! Did you mean raw_staging.…?` | A previous dlt load was interrupted, leaving its schema out of sync with DuckDB | `make clean && make build` (clears the dlt pipeline state too) |

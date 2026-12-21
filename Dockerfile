@@ -17,6 +17,7 @@ ENV UV_COMPILE_BYTECODE=1 \
 
 # Install dependencies first (better layer caching), then the package.
 COPY pyproject.toml uv.lock README.md ./
+COPY .streamlit ./.streamlit
 COPY src ./src
 RUN uv sync --no-dev --extra dashboard --frozen
 
@@ -24,5 +25,5 @@ EXPOSE 8501
 
 # Streamlit needs to bind to all interfaces inside the container.
 CMD ["uv", "run", "--no-dev", "--extra", "dashboard", \
-     "streamlit", "run", "src/carrefour_receipts_api/dashboard/dashboard.py", \
+     "streamlit", "run", "src/carrefour_receipts_api/dashboard/Dashboard.py", \
      "--server.address=0.0.0.0", "--server.port=8501"]

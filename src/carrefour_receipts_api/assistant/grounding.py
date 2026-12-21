@@ -1,7 +1,7 @@
 """Build the assistant's grounding context (the "schema card") from dbt + DuckDB.
 
-Vanna 2.0 has no ``vn.train()``; instead we inject the schema as the agent's **system
-prompt**. The card describes the queryable analytical layer (facts/dims/intermediate/
+The schema is small enough to fit whole in the agent's **system prompt**, so there is no
+vector store. The card describes the queryable analytical layer (facts/dims/intermediate/
 marts) — table grains + column types (live DuckDB introspection) + column descriptions
 (dbt ``manifest.json``) — plus a handful of curated question→SQL examples that act as a
 lightweight semantic layer for the most common financial questions.
@@ -14,8 +14,8 @@ from pathlib import Path
 
 import duckdb
 
-from carrefour_receipts_api import config
 from carrefour_receipts_api.assistant.sql_guard import ALLOWED_TABLE_PREFIXES
+from carrefour_receipts_api.db import connect_read_only
 
 _MANIFEST_PATH = Path("transform/target/manifest.json")
 
@@ -37,8 +37,9 @@ EXAMPLE_QUERIES: list[tuple[str, str]] = [
     ),
     (
         "Combien la cagnotte fidélité m'a fait gagner cette année ?",
-        "select round(sum(loyalty_savings), 2) as cagnotte_gagnee\n"
-        "from main.mart_loyalty_savings\n"
+        "select round(sum(earned_amount), 2) as cagnotte_gagnee,\n"
+        "  count(*) filter (coverage = 'unknown') as mois_inconnus\n"
+        "from main.mart_loyalty_coverage\n"
         "where year_month >= strftime(date_trunc('year', current_date), '%Y-%m')",
     ),
     (
@@ -64,6 +65,33 @@ EXAMPLE_QUERIES: list[tuple[str, str]] = [
         "select year_month, channel, round(avg_unit_price, 2) as avg_unit_price\n"
         "from main.mart_product_prices\n"
         "where product_label ilike '%lait%' order by year_month",
+    ),
+    (
+        "Pourquoi mes dépenses ont-elles changé sur un an ?",
+        "select effect, round(sum(amount), 2) as effet\n"
+        "from main.mart_spend_change\n"
+        "where window_month = (select max(window_month) from main.mart_spend_change)\n"
+        "group by 1 order by abs(effet) desc",
+    ),
+    (
+        "Combien ai-je vraiment économisé par an, tout compris ?",
+        "select left(year_month, 4) as annee,\n"
+        "  round(sum(immediate_discount + loyalty_burned + voucher_saving), 2) as economies,\n"
+        "  sum(immediate_discount + loyalty_burned + voucher_saving) / sum(shelf_spend) as taux\n"
+        "from main.mart_monthly_overview group by 1 order by 1",
+    ),
+    (
+        "Mes courses respectent-elles les repères nutritionnels en 2025 ?",
+        "with energie as (\n"
+        "  select sum(energy_kcal) / 2000 as journees\n"
+        "  from main.mart_nutrition where year_month like '2025-%'\n"
+        ")\n"
+        "select t.label_fr, round(sum(s.amount) / any_value(e.journees), 2) as par_jour,\n"
+        "  t.direction, t.target_per_day, sum(s.unweighed_spend) > 0 as est_un_minimum\n"
+        "from main.mart_food_servings s cross join energie e\n"
+        "join main.dim_nutrition_targets t using (system, target_key)\n"
+        "where s.year_month like '2025-%' and t.system <> 'daily_dozen'\n"
+        "group by all order by any_value(t.position)",
     ),
 ]
 
@@ -91,12 +119,73 @@ def _allowed_tables(con: duckdb.DuckDBPyConnection) -> list[str]:
     return [r[0] for r in rows if r[0].startswith(ALLOWED_TABLE_PREFIXES)]
 
 
-def schema_card(db_path: str | None = None, manifest_path: Path | None = None) -> str:
-    """Build the system-prompt schema card for the queryable analytical layer."""
-    db_path = db_path or config.DUCKDB_PATH
-    descriptions = _load_manifest_descriptions(manifest_path or _MANIFEST_PATH)
+def _history(con: duckdb.DuckDBPyConnection) -> list[str]:
+    """What the data covers: the model would otherwise count back from today."""
+    row = con.execute(
+        "select min(purchase_date)::date, max(purchase_date)::date from main.int_purchases"
+    ).fetchone()
+    if not row or row[0] is None:
+        return ["Aucun achat n'est chargé."]
+    return [
+        f"PÉRIODE — achats du {row[0]:%Y-%m-%d} au {row[1]:%Y-%m-%d}. « Récemment », « les 12 "
+        "derniers mois », « le mois prochain » se comptent à partir du dernier achat, pas "
+        "d'aujourd'hui.",
+    ]
 
-    lines: list[str] = [
+
+_DIALECT = [
+    "Dialecte SQL : DuckDB. Tables interrogeables (schéma `main`). N'utilise QUE "
+    "celles-ci ; ne requête jamais les tables raw.* ou stg_*. Les marts sont "
+    "pré-agrégées (rapides) ; les faits fct_*/int_* permettent une agrégation ad-hoc au "
+    "grain ligne/ticket/jour. `channel` vaut 'store' (magasin) ou 'drive'.",
+]
+
+_METHOD = [
+    "MÉTHODE — pour chaque question :",
+    "1. Appelle `run_sql` avec une requête SELECT. N'affirme jamais un chiffre qui ne "
+    "vient pas d'un résultat ; si les données ne permettent pas de répondre, dis-le.",
+    "2. Pour une évolution dans le temps ou une comparaison, enchaîne avec `make_chart` "
+    "sur le numéro du résultat. Pour un chiffre isolé, pas de graphique.",
+    "3. Termine par une synthèse d'une à trois phrases qui répond à la question. Le "
+    "tableau et le graphique sont déjà affichés à l'utilisateur : ne les recopie pas.",
+]
+
+_DEFINITIONS = [
+    "DÉFINITIONS — à respecter sauf demande contraire :",
+    "- « Dépensé », « payé », « budget » : `total_paid` (mart_monthly_spend, "
+    "int_purchases), les deux canaux réunis.",
+    "- Dépense d'un produit ou d'une catégorie : `total_after_discount` des lignes "
+    "(int_purchase_lines) ou `spend` (mart_category_insights).",
+    "- « Panier moyen » : total payé divisé par le nombre d'achats, remboursements exclus "
+    "(int_purchases, `not is_return`).",
+    "- Prix moyen d'un produit : `sum(total_price) / sum(priced_quantity)` (au kilo si "
+    "`is_sold_by_weight`, à l'article sinon), pas la moyenne des moyennes mensuelles.",
+    "- Types de produits : colonne `subcategory`, noms français dans dim_subcategories. "
+    "Préfère-la à un filtre sur le libellé, très abrégé sur les tickets.",
+    "- Cagnotte gagnée : mart_loyalty_coverage. `earned_amount` est NULL les mois où "
+    "`coverage = 'unknown'` : dis alors que le total est partiel, ne parle jamais de 0 €.",
+    "- « Remises », « remises immédiates » : `immediate_discount` seul. « Économies » ou "
+    "« taux de remise réel » : `immediate_discount + loyalty_burned + voucher_saving` "
+    "(bons d'achat achetés sous leur valeur), rapporté à `shelf_spend` "
+    "(mart_monthly_overview).",
+    "- Inflation personnelle : dernière ligne de mart_inflation (12 derniers mois complets "
+    "contre les 12 d'avant), avec son intervalle, à côté de `insee_inflation`. Les taux "
+    "sont des fractions : 0.04 = 4 %.",
+    "- Variation de la dépense : mart_spend_change, dont les effets s'additionnent ; une "
+    "fenêtre de 12 mois par `window_month`, prends la dernière. "
+    "Prévision : mart_spend_forecast, à donner avec `low` et `high` ; ne prévois rien "
+    "toi-même.",
+    "- Nutrition (mart_nutrition, mart_food_servings) : ce sont des ACHATS du foyer, "
+    "jamais ce qui a été mangé ; dis-le à chaque réponse. Rapporte les quantités à "
+    "2 000 kcal achetées (`2000 * sum(x) / sum(energy_kcal)`), sauf si une quantité totale "
+    "est demandée. Une ligne `is_nutritive` sans poids connu (`weight_source = 'unknown'`, "
+    "`unweighed_spend` > 0) fait du total un minimum. Pas de conseil médical.",
+]
+
+
+def schema_card(db_path: str | None = None, manifest_path: Path | None = None) -> str:
+    """The dashboard assistant's system prompt: its role and method, then the data."""
+    role = [
         "Tu es un analyste financier rigoureux qui aide un foyer à comprendre ses dépenses "
         "de courses Carrefour (tickets en magasin + commandes Drive en ligne + fidélité/"
         "cagnotte).",
@@ -104,23 +193,23 @@ def schema_card(db_path: str | None = None, manifest_path: Path | None = None) -
         "RÉPONDS TOUJOURS EN FRANÇAIS. Montants en euros (€), dates au format français. Sois "
         "concis : une réponse chiffrée et claire, sans recopier le SQL ni les lignes brutes.",
         "",
-        "Dialecte SQL : DuckDB. Tables interrogeables (schéma `main`). N'utilise QUE "
-        "celles-ci ; ne requête jamais les tables raw.* ou stg_*. Les marts sont "
-        "pré-agrégées (rapides) ; les faits fct_*/int_* permettent une agrégation ad-hoc au "
-        "grain ligne/ticket/jour. `channel` vaut 'store' (magasin) ou 'drive'.",
-        "",
-        "MÉTHODE — pour chaque question :",
-        "1. Appelle l'outil `run_sql` avec une requête SELECT (lecture seule).",
-        "2. Si la question implique une tendance, une évolution dans le temps, une "
-        "comparaison entre catégories/canaux, ou une répartition, enchaîne avec l'outil "
-        "`visualize_data` en passant le `filename` CSV renvoyé par `run_sql` (un graphique "
-        "vaut mieux qu'un tableau pour ces cas). Sinon, un tableau suffit.",
-        "3. Termine par une courte synthèse en français répondant directement à la question.",
-        "",
     ]
+    return "\n".join([*role, *_DIALECT, "", *_METHOD, "", _reference(db_path, manifest_path)])
 
-    con = duckdb.connect(db_path, read_only=True)
+
+def data_card(db_path: str | None = None, manifest_path: Path | None = None) -> str:
+    """The data alone, for a client that brings its own model and manners (MCP server)."""
+    return "\n".join([*_DIALECT, "", _reference(db_path, manifest_path)])
+
+
+def _reference(db_path: str | None, manifest_path: Path | None) -> str:
+    """Metric definitions, period covered, tables with their columns, example queries."""
+    descriptions = _load_manifest_descriptions(manifest_path or _MANIFEST_PATH)
+    lines: list[str] = [*_DEFINITIONS, ""]
+
+    con = connect_read_only(db_path)
     try:
+        lines += [*_history(con), ""]
         for table in _allowed_tables(con):
             meta = descriptions.get(table, {})
             desc = str(meta.get("description") or "").strip()
@@ -139,7 +228,7 @@ def schema_card(db_path: str | None = None, manifest_path: Path | None = None) -
     finally:
         con.close()
 
-    lines.append("Example questions and the SQL that answers them:")
+    lines.append("Exemples de questions et le SQL qui y répond :")
     for question, sql in EXAMPLE_QUERIES:
         lines.append(f"\nQ: {question}\nSQL:\n{sql}")
     return "\n".join(lines)

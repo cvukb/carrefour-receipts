@@ -6,7 +6,7 @@ dlt → DuckDB → dbt pipeline · Streamlit dashboard · natural-language SQL a
 </p>
 
 <p align="center">
-<a href="https://github.com/ChristopheVuong/carrefour_receipts/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ChristopheVuong/carrefour_receipts/actions/workflows/ci.yml/badge.svg"></a>
+<a href="https://github.com/cvukb/carrefour-receipts/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/cvukb/carrefour-receipts/actions/workflows/ci.yml/badge.svg"></a>
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
 <img alt="Python 3.13" src="https://img.shields.io/badge/python-3.13-aff.svg">
 <img alt="Linux, Win, Mac" src="https://img.shields.io/badge/os-linux%2C%20win%2C%20mac-pink.svg">
@@ -18,11 +18,13 @@ dlt → DuckDB → dbt pipeline · Streamlit dashboard · natural-language SQL a
 
 End-to-end personal grocery analytics — from browser login to conversational insights.
 
-**🔐 Browser authentication** — Playwright opens a real Chrome/Edge browser, solves Cloudflare Turnstile, and auto-captures the loyalty and Pass card numbers used to query the Carrefour API. Single-tenant today; card number is the natural key for a multi-user extension.
+**🔐 Browser authentication** — a real Chrome/Edge window opens, you sign in (Cloudflare Turnstile included), and the session cookies and the loyalty and Pass card numbers are saved locally.
 
 **📥 Extraction pipeline** — pulls in-store receipts, Drive orders and fidélité operations from the authenticated API, loads them into DuckDB via dlt, and transforms them into analytics-ready marts with dbt.
 
-**📊 Dashboard + NL assistant** — a Streamlit dashboard (KPIs, spend trends, category breakdown, price evolution) paired with a conversational assistant: ask in French, get read-only SQL, a result table and a Plotly chart — powered by Vanna 2.0 + LLM provider (either Openai API or Ollama as of now).
+**📊 Dashboard + NL assistant** — a Streamlit dashboard (spending, personal inflation, real savings, forecast, nutrition) paired with a conversational assistant: ask in French, get read-only SQL, a result table and a Plotly chart — runs on your Claude subscription, a paid API (Anthropic, OpenAI) or a local Ollama model.
+
+**🔌 MCP server** — ask about your groceries from Claude Code or Claude Desktop, read-only ([setup](docs/assistant.md#from-claude-code-or-claude-desktop-mcp)).
 
 ## Prerequisites
 
@@ -38,20 +40,30 @@ End-to-end personal grocery analytics — from browser login to conversational i
 The quickstart uses bundled test fixtures — no Carrefour account required.
 
 ```bash
-uv sync --extra elt --extra analysis   # install dependencies
+make install                           # install dependencies
 cp .env.example .env                   # configure paths and keys (.env is git-ignored)
 make build                             # load fixtures into DuckDB + dbt build + tests
 make dashboard                         # analytics dashboard  →  http://localhost:8501
-make assistant                         # dashboard + NL assistant (requires ASSISTANT_LLM_API_KEY in .env)
+make assistant                         # dashboard + NL assistant (Claude subscription by default)
+make demo                              # same, on three fictional years: more to see than the fixtures
 ```
 
 ### Live data extraction (Carrefour account required)
 
 ```bash
-make auth-service   # opens a browser (Chrome/Edge via Playwright) to log in
-make elt            # extract receipts + loyalty data, load into DuckDB
-make build          # rebuild dbt models on real data
+uv sync --extra all --extra scraping
+make auth-service   # http://localhost:8000, then sign in in the Chrome/Edge window
+uv run python -m carrefour_receipts_api.user_api_extractor --type receipt
+uv run python -m carrefour_receipts_api.user_api_extractor --type loyalty_operation
+uv run python -m carrefour_receipts_api.user_api_extractor --type order   # Drive
+# in .env: RECEIPTS_SOURCE_DIR=data, LOYALTY_SOURCE_DIR=data, ORDERS_SOURCE_DIR=data
+make clean          # only once, if you ran the quickstart: drops the fixture rows
+make build          # load the JSON into DuckDB + rebuild the dbt models
 ```
+
+> `make elt` only *loads* files already on disk; the extractor is what calls Carrefour.
+> Do not run `make clean` once real history has accumulated: loyalty older than a few
+> months cannot be fetched again (rebuild only from archived extracts).
 
 > The browser login uses Playwright with a persistent profile to pass Cloudflare Turnstile.
 > Set `BROWSER_CHANNEL=chrome` (or `msedge`) in `.env` to force a specific browser.
@@ -68,9 +80,11 @@ places:
 | [docs/usage.md](docs/usage.md) | **Start here** — full walkthrough: auth → extract → build → dashboard → refresh |
 | [docs/architecture.md](docs/architecture.md) | End-to-end data flow and how the pieces fit |
 | [docs/api-extraction.md](docs/api-extraction.md) | Scraping & authentication (cookies, Cloudflare), extractors |
-| [docs/processing.md](docs/processing.md) | Matching, embeddings, categorization, loyalty merge key |
+| [docs/processing.md](docs/processing.md) | Product classification, loading rules, loyalty coverage, reconciliation |
+| [docs/analysis.md](docs/analysis.md) | Inflation, spending breakdown, forecast: methods and limits |
+| [docs/nutrition.md](docs/nutrition.md) | Servings and nutrients: sources, conventions, limits |
 | [docs/dashboard.md](docs/dashboard.md) | Running the Streamlit dashboard (local + Docker) |
-| [docs/assistant.md](docs/assistant.md) | Natural-language SQL assistant (Vanna 2.0 + OpenAI, architecture + setup) |
+| [docs/assistant.md](docs/assistant.md) | Natural-language SQL assistant (subscription, API or local; setup, architecture) and MCP server |
 | [docs/deployment.md](docs/deployment.md) | Containerized batch ingestion (`make build` as a re-runnable job) |
 | [docs/development.md](docs/development.md) | Setup, extras, Make targets, tests/CI, env vars |
 

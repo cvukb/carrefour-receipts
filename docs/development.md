@@ -10,9 +10,8 @@ cp .env.example .env
 uv run pre-commit install                # wire the git hooks (lint/type on commit, tests on push)
 ```
 
-> Add `--extra scraping` when you need browser extraction / the auth service, and
-> `--extra ml` for the optional semantic embeddings — both are kept out of `all` because
-> they are heavy (selenium/playwright, ONNX). `make install-ml` = `all` + `ml`.
+> Add `--extra scraping` when you need browser extraction / the auth service: it is kept
+> out of `all` because it is heavy (playwright).
 
 > If a stray `VIRTUAL_ENV` (e.g. a conda env) is active, prefix uv commands with
 > `env -u VIRTUAL_ENV` so uv uses the project venv.
@@ -21,18 +20,17 @@ uv run pre-commit install                # wire the git hooks (lint/type on comm
 
 | Extra | Brings | Needed for |
 | --- | --- | --- |
-| `all` | `elt` + `analysis` + `dashboard` + `api` | the full local stack (one flag; what `make install` uses) |
+| `all` | `elt` + `analysis` + `dashboard` + `assistant` + `api` + `mcp` | the full local stack (one flag; what `make install` uses) |
 | `elt` | dlt, duckdb, dbt-duckdb | the ELT + dbt pipeline |
-| `analysis` | scikit-learn, scipy, rapidfuzz, matplotlib, seaborn | matching, categorization, plots |
-| `dashboard` | streamlit, altair, duckdb | the analytics dashboard |
+| `analysis` | scikit-learn, scipy, matplotlib, seaborn | legacy helpers of the extractor (`utils.py`) |
+| `dashboard` | streamlit, plotly, duckdb | the analytics dashboard |
 | `api` | fastapi, uvicorn | the auth service (browser login → cookies) |
-| `ml` | fastembed (ONNX, no torch) | semantic embeddings (optional, heavy — not in `all`) |
-| `assistant` | vanna[openai,duckdb,chromadb], sqlglot | NL financial assistant page ([assistant.md](assistant.md)) — not in `all` |
-| `scraping` | selenium, seleniumbase, playwright, patchright, curl_cffi | browser extraction + auth-service login (heavy — not in `all`) |
+| `assistant` | pydantic-ai-slim, plotly, sqlglot | NL financial assistant page ([assistant.md](assistant.md)) |
+| `mcp` | mcp, duckdb, sqlglot | MCP server ([assistant.md](assistant.md#from-claude-code-or-claude-desktop-mcp)) |
+| `scraping` | playwright, patchright, curl_cffi | browser extraction + auth-service login (heavy — not in `all`) |
 
-The granular extras still exist so the **Docker image** (`--extra dashboard` only) and **CI**
-(`elt`/`analysis`, plus `dashboard`/`api` in the quality job) stay lean; `all` is a
-convenience aggregate for local dev and does not change those.
+The granular extras keep the **Docker images** lean (`dashboard` or `elt` only); local
+development and CI use `all`.
 
 `structlog` ships in the core dependencies (structured logging).
 
@@ -40,28 +38,33 @@ convenience aggregate for local dev and does not change those.
 
 | Target | Does |
 | --- | --- |
-| `make install` / `make install-ml` | sync the full local stack (`all`) / also the `ml` extra |
+| `make install` | sync the full local stack (`all`) |
 | `make lint` / `make format` / `make format-check` / `make typecheck` | ruff check / ruff format (write) / ruff format (check only) / mypy on the modern stack |
 | `make test` | offline tests with coverage (`-m "not integration"`) |
 | `make elt` | dlt-load receipts + loyalty into DuckDB |
 | `make dbt` | `dbt build` (models + tests) |
 | `make build` | `elt` then `dbt` — the full pipeline |
+| `make classify` | ask the configured model to classify the product labels ([how](processing.md)) |
+| `make refresh-cpi` / `make refresh-ciqual` | update the reference data: INSEE food prices / nutrients of the foods in `seed_foods.csv` |
 | `make docs-dbt` | generate + serve the dbt documentation site |
 | `make dashboard` | run the Streamlit dashboard |
+| `make assistant` | dashboard + assistant page ([assistant.md](assistant.md)) |
+| `make eval-assistant` | score the assistant on reference questions (uses your quota) |
+| `make demo` | dashboard on a fictional 3-year dataset, in its own database |
 | `make auth-service` | run the FastAPI auth service (browser login → cookies) |
+| `make audit` | known vulnerabilities in the locked dependencies ([below](#secrets-and-dependencies)) |
 | `make docker-build` / `make docker-run` | build / run the dashboard container |
 | `make clean` | remove the DuckDB file, dbt artifacts and the dlt pipeline state (full reset) |
 
 ## Pre-commit hooks
 
-[.pre-commit-config.yaml](../.pre-commit-config.yaml) mirrors the CI **quality** job using
-the same tools and the same modern-stack scope. The hooks delegate to the Make targets, so
-the scope is single-sourced (Makefile `STACK` ↔ CI ↔ pre-commit) and never drifts.
+[.pre-commit-config.yaml](../.pre-commit-config.yaml) mirrors the CI. The hooks call
+`uv run` directly, so they also work without `make`.
 
 | Stage | Hooks |
 | --- | --- |
-| **commit** | `make lint` (ruff check), `make format-check` (ruff format --check), `make typecheck` (mypy), plus a large-file guard (PII) and merge-conflict check |
-| **push** | `make test` (offline pytest, `-m "not integration"`) — keeps commits fast, blocks pushes that break tests |
+| **commit** | gitleaks, ruff format and `ruff check --fix` (both rewrite files: stage again), mypy, large-file and merge-conflict guards |
+| **push** | offline tests (`-m "not integration"`) |
 
 ```bash
 uv run pre-commit install                 # one-time: wire commit + push hooks
@@ -69,8 +72,17 @@ uv run pre-commit run --all-files         # run the commit-stage hooks on demand
 uv run pre-commit run --all-files --hook-stage pre-push   # also run the test hook
 ```
 
-The push hook needs the `elt`/`analysis` extras installed (`make install`). To bypass in a
-pinch: `git commit --no-verify` / `git push --no-verify`.
+The push hook needs the full stack installed (`make install`).
+
+## Secrets and dependencies
+
+[.gitleaks.toml](../.gitleaks.toml) adds Carrefour card numbers to gitleaks' own rules. The
+commit hook scans what is staged, CI scans the committed files. A new fictional card number
+in a test has to be added to the allowlist there.
+
+Dependabot ([dependabot.yml](../.github/dependabot.yml)) opens the update pull requests.
+`make audit` lists the known vulnerabilities of the lock file at any time; it does not block
+the CI, since a fix may not exist yet or be capped by another library.
 
 ## Loading your real data
 
@@ -91,9 +103,10 @@ location). Used by the containerized batch to keep state on a persistent volume 
 
 ## Tests
 
-`pytest` markers (see `pyproject.toml`): `fast`, `slow` (embeddings; needs the `ml`
-extra), `integration` (hits the live API; needs local cookies/secrets). CI runs
-`-m "not integration"`. Coverage: `make test` adds `--cov=carrefour_receipts_api
+`pytest` markers (see `pyproject.toml`): `fast`, and `integration` (hits the live API;
+needs local cookies/secrets). CI runs `-m "not integration"`. `tests/conftest.py` builds
+real databases (loader + dbt) on fictional data with known answers: see
+`tests/integration/test_marts.py`. Coverage: `make test` adds `--cov=carrefour_receipts_api
 --cov-report=term-missing`.
 
 ## CI
@@ -101,10 +114,9 @@ extra), `integration` (hits the live API; needs local cookies/secrets). CI runs
 [.github/workflows/ci.yml](../.github/workflows/ci.yml) has two jobs, neither touching the
 live API:
 
-- **quality** — ruff lint + format check + mypy on the modern stack, then pytest with
-  coverage.
-- **data** — dlt-load the fixtures into DuckDB, then `dbt build` (the seed loads
-  automatically; the `analysis` extra supplies rapidfuzz/scipy for the Python models).
+- **secrets** — gitleaks over the committed files.
+- **quality** — ruff, mypy, pytest with coverage (it builds every dbt model on fictional
+  data), then `make build` on the fixtures, as in the README quickstart.
 
 ## Environment variables
 
@@ -121,13 +133,14 @@ defaults in [.env.example](../.env.example):
 | `DUCKDB_PATH` | `carrefour.duckdb` | DuckDB file (also read by the dbt profile) |
 | `DUCKDB_DATASET` | `raw` | dlt target schema |
 | `RECEIPTS_SOURCE_DIR`, `LOYALTY_SOURCE_DIR`, `ORDERS_SOURCE_DIR` | fixtures | ELT inputs (dirs of JSON) |
-| `CATEGORY_MATCH_THRESHOLD` | `0.80` | categorization cutoff |
-| `CATEGORY_USE_EMBEDDINGS` | `false` | use fastembed for categorization |
+| `PRODUCT_LABELS_FILE` | `data/product_labels.csv` | your label → subcategory decisions ([how](processing.md)) |
+| `GIFT_VOUCHER_DISCOUNT_PERCENT` | `0` | discount at which you buy gift vouchers ([how](analysis.md#savings--mart_monthly_overview)) |
+| `HOUSEHOLD_SIZE` | `1` | people fed by the purchases, for the per-person nutrition view ([how](nutrition.md)) |
+| `ASSISTANT_MODEL` | `claude-agent:claude-opus-5-5` | assistant backend, `provider:model` ([assistant.md](assistant.md)) |
 | `LOG_LEVEL`, `LOG_JSON` | `INFO`, `false` | logging level / JSON output |
 
 ## Conventions
 
 - Secrets and PII live in `.env` and `data/` — both git-ignored. Never commit them.
-- dbt thresholds are env-driven (Python models can't read dbt `vars:`).
-- Ruff/mypy are gated on the modern surface (config, embeddings, matching,
-  categorization, logging, elt, dashboard, tests); legacy modules carry style debt.
+- Mypy is gated on the modern surface (`STACK` in the [Makefile](../Makefile)); legacy
+  modules carry typing debt.

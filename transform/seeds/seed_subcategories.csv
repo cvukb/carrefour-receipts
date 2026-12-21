@@ -1,0 +1,66 @@
+subcategory,category,label_fr,diet,vat_rates
+fruit_berry,food,Baies et fruits rouges,plant,5.5
+fruit,food,Fruits,plant,5.5
+fruit_dried,food,Fruits secs sucrés,plant,5.5
+fruit_processed,food,Compotes et fruits en conserve,plant,5.5
+vegetable_cruciferous,food,Choux et crucifères,plant,5.5
+vegetable_leafy,food,Légumes à feuilles,plant,5.5
+vegetable,food,Autres légumes,plant,5.5
+potato,food,Pommes de terre,plant,5.5
+legume,food,Légumes secs et soja,plant,5.5
+nuts_seeds,food,Noix et graines,plant,5.5|20.0
+flaxseed,food,Graines de lin,plant,5.5
+herb_spice,food,Herbes et épices,plant,5.5
+grain_whole,food,Céréales complètes,plant,5.5
+grain_refined,food,"Pâtes, riz et farines",plant,5.5
+bread_whole,food,Pains complets et aux céréales,plant,5.5
+bread,food,Pains,plant,5.5
+breakfast_cereal,food,Céréales du petit-déjeuner,plant,5.5
+pastry,food,"Biscuits, gâteaux et viennoiseries",mixed,5.5|20.0
+meat_red,food,"Bœuf, porc, veau et agneau",animal,5.5
+poultry,food,Volaille,animal,5.5
+processed_meat,food,Charcuterie,animal,5.5
+fish,food,Poissons et fruits de mer,animal,5.5
+egg,food,Œufs,animal,5.5
+milk,food,Lait,animal,5.5
+yogurt,food,Yaourts et fromages blancs,animal,5.5
+cheese,food,Fromages,animal,5.5
+dairy_dessert,food,Crèmes dessert et entremets,animal,5.5
+plant_milk,food,Boissons et desserts végétaux,plant,5.5
+butter_cream,food,Beurre et crème,animal,5.5
+oil_fat,food,Huiles et margarines,plant,5.5|20.0
+sauce_condiment,food,Sauces et condiments,mixed,5.5
+sugar_spread,food,"Sucre, miel et pâtes à tartiner",plant,5.5|20.0
+sweets,food,Chocolat et confiseries,mixed,5.5|20.0
+ice_cream,food,Glaces,mixed,5.5
+savory_snack,food,Chips et apéritif,mixed,5.5|20.0
+prepared_meal,food,Plats préparés,mixed,5.5|10.0
+water,food,Eaux,plant,5.5
+soft_drink,food,Sodas et sirops,plant,5.5|20.0
+juice,food,Jus de fruits,plant,5.5
+coffee_tea,food,"Cafés, thés et infusions",plant,5.5
+alcohol,food,Alcools,plant,20.0
+baby_food,food,Alimentation bébé,mixed,5.5
+grocery_other,food,"Sel, levure et aides culinaires",plant,5.5
+oral_care,hygiene_beauty,Hygiène dentaire,,20.0
+body_care,hygiene_beauty,Hygiène du corps,,20.0
+hair_care,hygiene_beauty,Soins des cheveux,,20.0
+beauty,hygiene_beauty,Soins du visage et maquillage,,20.0
+feminine_hygiene,hygiene_beauty,Protections féminines,,5.5|20.0
+baby_care,hygiene_beauty,Soins bébé,,20.0
+health,hygiene_beauty,Santé et premiers soins,,5.5|10.0|20.0
+laundry,household,Lessive,,20.0
+dishwashing,household,Vaisselle (produits),,20.0
+cleaning,household,Entretien de la maison,,20.0
+paper,household,"Papier toilette, mouchoirs, essuie-tout",,20.0
+kitchen_supplies,household,"Sacs, films et jetables",,20.0
+home_goods,household,"Maison, cuisine et bricolage",,20.0
+plants_garden,household,"Plantes, fleurs et jardin",,10.0|20.0
+pet_care,other,Animaux,,20.0
+electronics,other,"High-tech, électroménager et piles",,20.0
+clothing,other,Vêtements et accessoires,,20.0
+stationery_books,other,"Papeterie, livres et presse",,2.1|5.5|20.0
+toys_leisure,other,"Jouets, jeux et fêtes",,20.0
+fuel,other,Carburant,,20.0
+deposit,other,Sacs de caisse et consignes,,20.0
+adjustment,other,Corrections de prix en caisse,,5.5|10.0|20.0

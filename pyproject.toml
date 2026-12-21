@@ -24,22 +24,16 @@ dependencies = [
 [project.optional-dependencies]
 # Modern data stack: extract-load (dlt) -> DuckDB -> transform (dbt).
 elt = [
-    "dlt[duckdb]>=1.5",
+    "dlt[duckdb]>=1.27.2",  # 1.27.0 could truncate merged tables
     "duckdb>=1.1",
     "dbt-duckdb>=1.9",
 ]
-# Pandas/sklearn analysis + the fidélité one-to-one match (rapidfuzz + scipy).
+# Pandas/sklearn analysis helpers.
 analysis = [
     "scikit-learn>=1.4",
     "scipy>=1.11",
-    "rapidfuzz>=3.0",
     "matplotlib>=3.8",
     "seaborn>=0.13",
-]
-# Semantic label matching via fastembed (ONNX Runtime — no torch, so it installs
-# on macOS x86_64/Intel where recent torch has no wheels).
-ml = [
-    "fastembed>=0.4",
 ]
 # Browser-driven authentication (auth service) + browser-impersonating fetch.
 # patchright is a drop-in Playwright fork that hides the CDP Runtime.enable leak
@@ -49,10 +43,10 @@ scraping = [
     "patchright>=1.44",
     "curl-cffi>=0.7",
 ]
-# Interactive analytics dashboard over the DuckDB marts (Streamlit + Altair).
+# Interactive analytics dashboard over the DuckDB marts (Streamlit + Plotly).
 dashboard = [
-    "streamlit>=1.38",
-    "altair>=5.3",
+    "streamlit>=1.50",
+    "plotly>=6.0",
     "duckdb>=1.1",
 ]
 # FastAPI auth service: opens the Carrefour login portal in a browser and
@@ -63,19 +57,26 @@ api = [
     "uvicorn[standard]>=0.30",
     "python-multipart>=0.0.9",
 ]
-# Natural-language financial assistant (text-to-SQL + Plotly) over the DuckDB marts.
-# Vanna 2.0 agent (LLM via OpenAI-compatible endpoint: OpenAI or local Ollama);
-# sqlglot guards generated SQL to read-only SELECTs on the analytical layer.
+# Natural-language assistant (text-to-SQL + Plotly) over the DuckDB marts. One Pydantic AI
+# agent, any backend: `claude-agent:` (your own Claude subscription, through the official
+# Claude Code executable), `anthropic:` / `openai:` (API keys) or `ollama:` (local).
+# sqlglot guards the generated SQL.
 assistant = [
-    "vanna[openai,duckdb,chromadb]>=2.0,<3",
-    "sqlglot>=25",
+    "pydantic-ai-slim[claude-agent,anthropic,openai]>=2.83,<3",
+    "plotly>=6.0",
+    "sqlglot>=29",
+]
+# MCP server: the same guarded data for Claude Code, Claude Desktop or any MCP client.
+mcp = [
+    "mcp>=2.3,<3",
+    "duckdb>=1.1",
+    "sqlglot>=29",
 ]
 # Convenience aggregate for local development: the full runnable stack (pipeline +
-# dashboard + auth service). The heavy/optional extras `scraping` (selenium/
-# playwright) and `ml` (fastembed/ONNX) stay opt-in. `make install` uses this; the
-# Docker image and CI keep their own lean subsets, so this never bloats them.
+# dashboard + assistant + auth service). The heavy `scraping` extra (playwright) stays opt-in.
+# `make install` uses this; the Docker image and CI keep their own lean subsets.
 all = [
-    "carrefour_receipts_api[elt,analysis,dashboard,api]",
+    "carrefour_receipts_api[elt,analysis,dashboard,assistant,api,mcp]",
 ]
 
 [dependency-groups]
@@ -92,18 +93,9 @@ dev = [
 ]
 
 [project.urls]
-Repository = "https://github.com/ChristopheVuong/carrefour_receipts"
-Documentation = "https://github.com/ChristopheVuong/carrefour_receipts/blob/main/README.md"
-"Bug Tracker" = "https://github.com/ChristopheVuong/carrefour_receipts/issues"
-
-[tool.uv]
-# onnxruntime (pulled by fastembed, the `ml` extra) only ships macOS x86_64/Intel
-# wheels up to 1.23.x; 1.24+ is arm64/Linux/Windows only. Constrain it *just* on
-# Intel Macs so the `ml` extra stays installable there — Linux/Apple-Silicon keep
-# the latest. fastembed needs onnxruntime>1.21, so this resolves to 1.23.2.
-constraint-dependencies = [
-    "onnxruntime<1.24; sys_platform == 'darwin' and platform_machine == 'x86_64'",
-]
+Repository = "https://github.com/cvukb/carrefour-receipts"
+Documentation = "https://github.com/cvukb/carrefour-receipts/blob/main/README.md"
+"Bug Tracker" = "https://github.com/cvukb/carrefour-receipts/issues"
 
 [build-system]
 requires = ["hatchling"]
@@ -116,7 +108,6 @@ packages = ["src/carrefour_receipts_api"]
 testpaths = ["tests/unit", "tests/integration"]
 markers = [
     "fast: quick tests safe to run everywhere",
-    "slow: heavy tests (embeddings, models) — opt in",
     "integration: hits the live Carrefour API; requires local credentials",
 ]
 

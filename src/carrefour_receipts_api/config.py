@@ -11,7 +11,9 @@ See ``.env.example`` for the full list of supported variables.
 
 from __future__ import annotations
 
+import math
 import os
+from pathlib import Path
 
 from dotenv import find_dotenv, load_dotenv
 
@@ -23,6 +25,18 @@ load_dotenv(find_dotenv(usecwd=True))
 
 def _get(name: str, default: str) -> str:
     return os.getenv(name, default)
+
+
+def _number(name: str, default: float, *, low: float, high: float) -> float:
+    """Numeric variable; a typo stops here instead of ending up in the figures."""
+    text = os.getenv(name) or str(default)
+    try:
+        value = float(text.replace(",", "."))
+    except ValueError:
+        value = math.nan
+    if not low <= value <= high:
+        raise ValueError(f"{name}={text!r} in .env: expected a number from {low:g} to {high:g}")
+    return value
 
 
 # --- Filesystem / extraction ------------------------------------------------
@@ -42,7 +56,7 @@ PASS_CARD_NUMBER: str = os.getenv("PASS_CARD_NUMBER") or _secrets.get("passCardN
 # --- Carrefour auth portal (used by the FastAPI auth service) ---------------
 # Where to send the user to authenticate, and the account area we expect after a
 # successful login (used to detect completion and harvest the session cookies).
-CARREFOUR_LOGIN_URL: str = _get("CARREFOUR_LOGIN_URL", "https://www.carrefour.fr/login")
+CARREFOUR_LOGIN_URL: str = _get("CARREFOUR_LOGIN_URL", "https://www.carrefour.fr/")
 CARREFOUR_ACCOUNT_URL: str = _get("CARREFOUR_ACCOUNT_URL", "https://www.carrefour.fr/mon-compte")
 # Authenticated JSON endpoint listing the account's loyalty / Pass cards (each with its
 # loyaltyCardNumber + loyaltyCardType); queried after login to capture them.
@@ -73,21 +87,53 @@ RECEIPTS_SOURCE_DIR: str = _get("RECEIPTS_SOURCE_DIR", "tests/fixtures/receipts"
 LOYALTY_SOURCE_DIR: str = _get("LOYALTY_SOURCE_DIR", "tests/fixtures/loyalty")
 ORDERS_SOURCE_DIR: str = _get("ORDERS_SOURCE_DIR", "tests/fixtures/orders")
 
-# --- Product categorization (dbt Python model int_product_categorized) ------
-# Minimum similarity (0..1) for a seed keyword to classify a product label; below
-# it the label falls back to the VAT-based category. Env-driven (dbt vars aren't
-# visible to Python models).
-CATEGORY_MATCH_THRESHOLD: float = float(_get("CATEGORY_MATCH_THRESHOLD", "0.80"))
-# Opt-in to the fastembed (ONNX) semantic categorizer instead of rapidfuzz. Off by
-# default so CI (which installs only elt + analysis, not the ml extra) stays fast
-# and deterministic.
-CATEGORY_USE_EMBEDDINGS: bool = _get("CATEGORY_USE_EMBEDDINGS", "false").lower() == "true"
+# --- Product classification (dbt Python model dim_products) -------------------
+# Your own label -> subcategory decisions, written by `make classify` and meant to be
+# corrected by hand. They win over the generic keywords. Contains your real purchases:
+# keep it out of git. Relative paths start from the folder of `.env`, not from wherever
+# dbt happens to run.
+_env_file = find_dotenv(usecwd=True)
+PRODUCT_LABELS_FILE: Path = (Path(_env_file).parent if _env_file else Path.cwd()) / _get(
+    "PRODUCT_LABELS_FILE", f"{DATA_DIRECTORY}/product_labels.csv"
+)
 
-# --- Financial assistant (Vanna 2.0 text-to-SQL over the DuckDB marts) -------
-# LLM via an OpenAI-compatible endpoint: OpenAI (default) or a local Ollama
-# (ASSISTANT_LLM_BASE_URL=http://localhost:11434/v1, any dummy key). No Claude.
-ASSISTANT_LLM_BASE_URL: str = _get("ASSISTANT_LLM_BASE_URL", "https://api.openai.com/v1")
-ASSISTANT_LLM_API_KEY: str = _get("ASSISTANT_LLM_API_KEY", "") or os.getenv("OPENAI_API_KEY", "")
-ASSISTANT_MODEL: str = _get("ASSISTANT_MODEL", "gpt-4o-mini")
-# Optional ChromaDB vector store for learned examples (git-ignored under data/).
-ASSISTANT_VECTOR_DIR: str = _get("ASSISTANT_VECTOR_DIR", "data/vanna_chroma")
+# --- What the receipts do not say (dbt model dim_settings) ---------------------
+# Gift vouchers bought below their face value (works council, insurer...): 5 = 100 EUR of
+# vouchers paid 95. The till only shows the face value, so the saving is declared here.
+GIFT_VOUCHER_DISCOUNT_PERCENT: float = _number("GIFT_VOUCHER_DISCOUNT_PERCENT", 0, low=0, high=99)
+# People fed by these purchases, for the nutrition figures per person. 1.5 is accepted.
+HOUSEHOLD_SIZE: float = _number("HOUSEHOLD_SIZE", 1, low=0.5, high=20)
+
+# --- Assistant (Pydantic AI text-to-SQL over the DuckDB marts) ---------------
+# "provider:model". The provider decides who pays:
+#   claude-agent:  your own Claude subscription, through your logged-in Claude Code
+#   anthropic: / openai:  paid API (ANTHROPIC_API_KEY / OPENAI_API_KEY)
+#   ollama:        local model (OLLAMA_BASE_URL), nothing leaves the machine
+ASSISTANT_MODEL: str = _get("ASSISTANT_MODEL", "claude-agent:claude-opus-5-5")
+ASSISTANT_PROVIDERS: dict[str, str | None] = {  # provider -> required variable
+    "claude-agent": None,
+    "anthropic": "ANTHROPIC_API_KEY",
+    "openai": "OPENAI_API_KEY",
+    "ollama": "OLLAMA_BASE_URL",
+}
+
+
+def assistant_problem() -> str | None:
+    """What is wrong with the assistant configuration, in French, or ``None`` if fine."""
+    provider, _, model = ASSISTANT_MODEL.partition(":")
+    if provider not in ASSISTANT_PROVIDERS or not model:
+        known = ", ".join(f"`{p}:`" for p in ASSISTANT_PROVIDERS)
+        legacy = (
+            " Les variables `ASSISTANT_LLM_BASE_URL` et `ASSISTANT_LLM_API_KEY` de l'ancienne "
+            "version ne sont plus lues."
+            if os.getenv("ASSISTANT_LLM_BASE_URL") or os.getenv("ASSISTANT_LLM_API_KEY")
+            else ""
+        )
+        return (
+            f"`ASSISTANT_MODEL={ASSISTANT_MODEL}` doit être de la forme `fournisseur:modèle`, "
+            f"avec un fournisseur parmi {known}.{legacy}"
+        )
+    required = ASSISTANT_PROVIDERS[provider]
+    if required and not os.getenv(required):
+        return f"`{required}` est absente de `.env`, or `{provider}:` en a besoin."
+    return None

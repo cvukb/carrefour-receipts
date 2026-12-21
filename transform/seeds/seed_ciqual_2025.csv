@@ -1,0 +1,254 @@
+ciqual_code,ciqual_name,energy_kcal,protein,fibre,sugars,saturated_fat,salt,alcohol
+1005,Whisky,252.0,0.0,0.0,0.096,0.0,0.0,36.0
+1007,Apéritif à base de vin ou vermouth,137.0,0.054,0.0,11.1,0.0,0.038,13.1
+1017,"Sangria, faite maison",88.7,0.0,0.0,9.5,0.0,0.0075,6.32
+2004,Jus de fruits (aliment moyen),46.8,0.53,0.28,9.98,0.04,0.012,0.0
+4004,Chips de pommes de terre nature ou aromatisées,532.0,6.0,4.7,1.49,2.92,1.35,0.0
+4008,"Pomme de terre, sans peau, crue",80.0,2.02,2.2,0.78,0.026,0.0,0.0
+4049,"Croquette de pomme de terre, surgelée, à cuire",164.0,2.52,2.43,0.59,0.87,0.8,0.0
+4101,"Patate douce, crue",81.2,1.57,3.0,4.18,0.018,0.14,0.0
+5001,"Bière ""coeur de marché"" (4-5° alcool)",39.0,0.39,0.0,0.05,0.0,0.0047,3.57
+5003,Cidre (aliment moyen),36.5,0.075,0.0,3.23,0.0,0.01,3.18
+5030,"Bière sans alcool (<1,2° alcool) et sans sucres ajoutés, aromatisée ou non",29.4,0.2,0.0,3.27,0.0078,0.0053,0.62
+5207,Champagne,76.1,0.3,0.0,1.4,0.0,0.0048,9.9
+5210,Vin (aliment moyen),76.7,0.16,0.0,0.83,0.0,0.61,10.4
+6201,"Boeuf, steak ou bifteck cru",229.0,18.7,0.0,0.0,6.91,0.15,0.0
+6231,"Boeuf, à bourguignon ou pot-au-feu, cru",164.0,24.0,0.0,0.0,2.7,0.1,0.0
+6250,"Boeuf, steak haché 5% MG cru",130.0,21.9,0.0,0.0,1.64,0.097,0.0
+6252,"Boeuf, steak haché 10% MG cru",170.0,20.0,0.0,0.0,3.93,0.17,0.0
+6254,"Boeuf, steak haché 15% MG cru",215.0,20.2,0.0,0.0,6.86,0.1,0.0
+6550,"Veau, rôti cru",145.0,27.3,0.0,0.0,2.27,0.2,0.0
+7000,Pain (aliment moyen),273.0,8.97,3.86,2.38,0.34,1.25,0.012
+7110,Pain complet ou intégral (à la farine T150),231.0,9.5,7.3,2.41,0.56,1.17,0.0
+7200,"Pain de mie blanc, préemballé",276.0,7.74,2.83,6.14,0.54,1.07,0.2
+7255,Pain aux céréales et/ou graines,265.0,10.5,5.2,2.2,0.45,1.13,0.0
+7300,Biscotte classique,390.0,11.0,4.32,6.92,1.29,1.36,0.0
+7525,"Gressin, nature (sans sésame)",424.0,12.5,4.25,1.93,3.21,1.94,0.0
+7600,Viennoiserie (aliment moyen),385.0,7.88,2.43,12.9,8.33,1.03,0.025
+7603,"Croissant, sans précision (aliment moyen)",415.0,7.19,2.41,7.49,14.0,1.19,0.0
+7746,"Brioche, sans précision (aliment moyen)",363.0,8.41,1.94,13.9,5.09,1.04,0.0
+7815,"Tortilla souple (à garnir), à base de blé",317.0,8.79,2.89,2.12,1.39,1.41,0.0
+8331,"Foie gras, canard, bloc (aliment moyen)",488.0,6.88,0.0,1.41,21.6,1.29,0.0
+8332,Pâté (aliment moyen),325.0,14.6,0.12,0.81,10.6,1.58,0.0
+9085,"Nouilles asiatiques cuisinées (boeuf, poulet, légumes…) non instantanées",139.0,5.12,2.8,2.0,0.5,1.2,0.0
+9100,"Riz blanc, cru",348.0,7.38,1.53,0.12,0.16,0.0079,0.0
+9102,"Riz complet, cru",349.0,7.38,5.0,0.0,0.56,0.01,0.0
+9410,Farine de blé tendre ou froment T110,340.0,10.3,6.8,1.6,0.27,0.0,0.0
+9436,Farine de blé tendre ou froment T55 (pour pains),346.0,9.9,3.2,1.5,0.19,0.0,0.0
+9610,"Semoule de blé dur, crue",345.0,13.0,3.7,1.0,0.23,0.0025,0.0
+9690,"Boulgour de blé, cru",344.0,12.6,10.5,0.41,0.23,0.043,0.0
+9810,"Pâtes sèches, standard, crues",359.0,13.1,2.91,2.58,0.33,0.016,0.0
+9870,"Pâtes sèches, au blé complet, crues",350.0,12.6,6.1,1.8,0.36,0.016,0.0
+10021,"Crevette, crue",99.0,19.7,0.0,0.0,0.22,0.45,0.0
+11000,"Ail, cru",109.0,5.31,5.8,1.2,0.0,0.023,0.0
+11004,"Cornichon, au vinaigre",16.0,1.06,1.5,0.6,0.0,1.72,0.0
+11008,"Ketchup, préemballé",108.0,1.23,1.77,21.1,0.035,2.35,0.0
+11013,Moutarde,151.0,6.92,0.0,1.73,1.1,6.3,0.0
+11018,Vinaigre,22.5,0.04,0.0,0.04,0.0,0.013,0.0
+11054,"Mayonnaise (70% MG min.), préemballée",692.0,1.33,0.26,1.2,6.76,1.4,0.0
+11080,Herbes aromatiques fraîches (aliment moyen),51.2,3.26,5.53,1.89,0.25,0.28,0.0
+11081,Epice (aliment moyen),327.0,12.6,27.7,2.09,2.56,0.059,0.0
+11104,"Sauce soja, préemballée",39.9,7.25,0.9,0.0,0.0,13.1,0.0
+11107,"Sauce tomate aux oignons, préemballée",78.8,1.52,2.17,5.44,0.49,1.17,0.0
+11110,"Sauce vinaigrette (50 à 75% d'huile), préemballée",475.0,0.55,0.75,2.11,5.52,2.2,0.0
+11179,"Sauce pesto, préemballée",370.0,3.94,2.5,3.2,4.39,2.64,0.0
+11184,Sauce (aliment moyen),246.0,1.51,1.18,4.64,2.79,1.81,0.003
+11194,"Sauce nuoc mâm ou sauce au poisson, préemballée",81.2,9.3,0.2,8.34,0.0,22.2,0.0
+12001,"Camembert, sans précision sur le type de lait (pasteurisé ou cru)",281.0,19.1,0.0,0.0,15.8,1.45,0.0
+12066,"Feta, au lait de brebis 70% minimum et lait de chèvre 30% maximum",285.0,14.8,0.2,0.0,16.8,2.27,0.0
+12068,"Fromage frais ou spécialité fromagère non affinée, nature, à tartiner, en barquette, non allégée en matière grasse",226.0,6.13,0.0,3.31,13.0,0.9,0.0
+12100,Fromage à pâte pressée cuite (aliment moyen),399.0,27.3,0.0045,0.0031,20.7,0.91,0.0
+12300,Fromage fondu en tranchettes,247.0,13.8,0.0,4.95,12.3,2.46,0.0
+12999,Fromage (aliment moyen),326.0,20.6,0.015,0.42,18.0,1.44,0.0
+13000,"Abricot, dénoyauté, cru",44.1,0.81,1.7,6.7,0.0,0.0,0.0
+13002,"Ananas, chair sans peau, cru",51.6,0.25,1.2,10.5,0.0,0.0,0.0
+13004,"Avocat, chair sans peau, sans noyau, cru",203.0,1.56,3.6,0.4,4.51,0.015,0.0
+13005,"Banane, chair sans peau, crue",87.6,1.06,2.7,15.6,0.0,0.0,0.0
+13008,"Ceriser, chair et peau, sans noyau, crue",53.7,0.81,1.6,10.0,0.0,0.0,0.0
+13009,"Citron, chair sans peau, sans pépins, cru",24.3,0.25,0.0,0.8,0.0,0.0,0.0
+13012,"Figue, crue",67.6,1.19,4.1,12.2,0.0,0.013,0.0
+13014,"Fraise, crue",35.1,0.63,3.8,5.6,0.0,0.0,0.0
+13015,"Framboise, crue",47.9,1.19,4.3,5.4,0.13,0.0,0.0
+13018,"Grenade, chair sans peau, avec pépins, crue",81.0,1.44,2.3,13.3,0.07,0.0,0.0
+13019,"Groseille, crue",67.2,1.56,4.6,6.63,0.21,0.0,0.0
+13021,"Kiwi, chair sans peau, avec pépins, cru",60.9,0.88,2.4,8.9,0.13,0.0,0.0
+13024,"Clémentine ou mandarine, chair sans peau, sans pépins, crue",45.5,0.81,1.7,8.6,0.0,0.0,0.0
+13025,"Mangue, chair sans peau, sans noyau, crue",71.1,0.63,1.6,12.9,0.0,0.0,0.0
+13026,"Melon cantaloup (par ex.: Charentais), chair sans peau, sans pépins, cru",59.8,1.13,1.3,10.6,0.0,0.06,0.0
+13028,"Myrtille, crue",57.7,0.87,2.4,9.96,0.028,0.0025,0.0
+13034,"Orange, chair sans peau, sans pépins, crue",42.0,0.75,2.7,7.6,0.0,0.0,0.0
+13035,"Papaye, chair sans peau, crue",39.6,0.75,1.8,8.1,0.0,0.0,0.0
+13036,"Pastèque, chair sans peau, sans pépins, crue",35.4,0.69,0.5,7.9,0.0,0.0,0.0
+13037,"Poire, chair et peau, crue",56.6,0.36,2.9,9.75,0.067,0.0045,0.0
+13039,"Pomme, chair et peau, crue",54.0,0.25,1.4,10.6,0.052,0.0037,0.0
+13040,"Pomelo (dit Pamplemousse), chair sans peau, sans pépins, cru",33.5,0.84,1.1,5.87,0.0,0.0,0.0
+13066,"Kaki, chair et peau, cru",66.0,0.88,3.4,13.9,0.0,0.0,0.0
+13067,"Citron vert ou lime, chair sans peau, sans pépins, cru",39.3,1.13,4.3,2.1,0.0,0.015,0.0
+13100,"Prune, sans noyau, crue",51.6,0.7,1.4,9.92,0.017,0.0,0.0
+13184,Olive (aliment moyen),165.0,1.29,3.83,0.029,2.29,2.83,0.0
+13185,"Compote ou assimilé, tout type de fruits, sans précision sur la teneur en sucres (allégée en sucres ou non, sans sucres ajoutés…) ni sur le rayon (aliment moyen)",80.2,0.26,1.65,17.2,0.02,0.013,0.0
+13395,Raisin cru (aliment moyen),71.0,0.7,1.11,15.4,0.025,0.0,0.0
+13398,"Pêche, chair sans peau, sans noyau, crue (aliment moyen)",44.4,0.67,1.03,7.66,0.0,0.0,0.0
+13399,"Nectarine ou brugnon, chair et peau, sans noyau, crue (aliment moyen)",49.5,0.74,0.47,8.84,0.0,0.0,0.0
+13719,"Ananas au sirop léger, appertisé, non égoutté",66.5,0.25,1.01,15.6,0.009,0.0047,0.0
+13996,Fruit séché (aliment moyen),267.0,2.13,6.43,52.1,0.21,0.068,0.0
+13999,Fruit cru (aliment moyen),56.6,0.69,1.98,10.4,0.02,0.0088,0.0
+15007,"Noix de coco, chair, sèche",687.0,8.06,13.7,6.93,60.6,0.076,0.0
+15011,"Tournesol, graine",637.0,25.1,6.4,2.62,6.23,0.023,0.0
+15034,"Lin, graine",515.0,22.4,24.4,1.64,4.26,0.1,0.0
+15039,"Châtaigne ou marron, appertisé",144.0,2.31,4.0,3.9,0.4,0.13,0.0
+15065,"Fruits à coques et cacahuète, salé (aliment moyen)",616.0,23.6,7.13,5.15,8.28,1.35,0.0
+15066,"Fruits à coques et cacahuète, sans sel ajouté (aliment moyen)",621.0,18.2,10.7,5.55,5.89,0.0085,0.0
+15202,Beurre de cacahuète ou pâte d'arachide,630.0,25.4,5.0,10.5,10.1,1.07,0.0
+16413,"Beurre sans précision sur la teneur en matière grasse (allégé ou non), demi-sel (aliment moyen)",712.0,0.75,0.0,0.51,55.3,1.85,0.0
+16414,"Beurre ou assimilé sans précision sur la teneur en matière grasse, doux (aliment moyen)",731.0,0.61,0.0,0.73,58.0,0.056,0.0
+16415,"Beurre à 39-41% MG, léger, doux",390.0,0.25,0.0,1.26,26.2,0.45,0.0
+16601,"Matière grasse tartinable, sans précision sur la teneur en matière grasse, doux, standard (aliment moyen)",557.0,0.31,0.042,0.26,21.8,0.45,0.0
+17001,Huile végétale (aliment moyen),899.0,0.18,0.0,0.0,12.9,0.01,0.0
+18017,"Sirop à diluer, sucré",252.0,0.25,0.0,58.8,0.0,0.017,0.0
+18029,Boisson rafraîchissante sans alcool (aliment moyen),27.9,0.059,0.06,6.64,0.0082,0.013,0.0
+18060,"Cola, sans sucres ajoutés, avec édulcorants",1.04,1.9e-05,3.8e-05,0.04,1.5e-05,0.013,0.0
+18062,"Boisson au thé, aromatisée, sans précision sur la teneur en sucres et édulcorants (aliment moyen)",21.1,0.017,0.12,5.13,0.00029,0.023,0.0
+18112,"Boisson végétale, préemballée (aliment moyen)",42.6,2.91,0.63,1.32,0.29,0.064,0.0
+18324,"Boisson énergisante, sans précision sur la teneur en sucres et édulcorants (aliment moyen)",35.2,0.097,0.11,8.69,1e-05,0.093,0.0
+19016,Lait entier (aliment moyen),64.2,3.35,0.0,4.29,2.12,0.12,0.0
+19026,"Lait concentré sans sucres ajoutés, entier",120.0,6.31,0.0,9.47,3.96,0.24,0.0
+19033,Lait demi-écrémé (aliment moyen),47.8,3.38,0.0,4.91,0.98,0.087,0.0
+19050,"Lait écrémé, UHT",34.7,3.53,0.0,4.68,0.0,0.085,0.0
+19054,"Lait en poudre, écrémé",364.0,34.6,0.0,53.1,0.48,1.32,0.0
+19120,"Boisson lactée aromatisée (sans précision sur l'arôme), sucrée, au lait partiellement écrémé, enrichie et/ou restaurée en vitamine(s) et/ou minéraux (aliment moyen)",61.2,2.59,0.2,10.4,0.56,0.11,0.0
+19402,"Crème ou spécialité à base de crème légère, sans précision sur la teneur en matière grasse (aliment moyen)",248.0,2.4,0.93,2.36,16.1,0.077,0.0
+19501,"Fromage blanc, nature ou aux fruits (aliment moyen)",80.6,6.87,0.02,6.05,1.83,0.09,0.0
+19590,Mozzarella au lait de vache,228.0,16.1,0.0,0.7,11.7,0.6,0.0
+19600,"Yaourt ou lait fermenté, nature, sans précision sur teneur en matière grasse et sucre (aliment moyen)",62.6,3.85,0.029,5.5,1.49,0.093,0.0
+19624,"Yaourt ou lait fermenté, nature ou aux fruits (aliment moyen)",73.1,3.62,0.18,7.51,1.69,0.097,0.0
+19664,"Fromage frais type petit suisse, nature, 4% MG environ",88.8,9.52,0.0,3.11,2.66,0.095,0.0
+20003,"Betterave rouge, cuite",41.5,1.44,2.5,6.7,0.15,0.23,0.0
+20009,"Carotte, crue",30.2,0.78,2.9,4.85,0.0,0.12,0.0
+20010,"Champignon, tout type, cru",24.3,2.42,1.63,1.74,0.05,0.012,0.0
+20014,"Chou rouge, cru",26.4,1.13,2.8,3.9,0.0,0.035,0.0
+20016,"Chou-fleur, cru",24.9,1.81,2.2,1.7,0.24,0.015,0.0
+20019,"Concombre, chair et peau, cru",16.8,0.65,0.5,1.67,0.037,0.012,0.0
+20020,"Courgette, chair et peau, crue",16.7,1.21,1.0,1.74,0.084,0.02,0.0
+20022,"Cresson de fontaine, cru",15.5,2.3,0.5,0.2,0.027,0.1,0.0
+20023,"Céleri branche, cru",15.4,0.63,2.2,1.3,0.0,0.2,0.0
+20026,"Endive, crue",16.6,1.19,1.1,2.4,0.0,0.0,0.0
+20028,"Fenouil, cru",18.2,1.0,2.6,2.2,0.0,0.055,0.0
+20034,"Oignon, cru",39.0,1.1,1.7,4.8,0.2,0.098,0.0
+20039,"Poireau, cru",30.4,1.5,1.8,3.9,0.04,0.05,0.0
+20041,"Poivron, vert, jaune ou rouge, cru",22.6,0.8,1.5,1.5,0.071,0.021,0.0
+20044,"Potiron, cru",20.1,1.05,0.5,1.93,0.051,0.0025,0.0
+20045,"Radis rouge, cru",11.0,0.94,1.4,1.1,0.0,0.04,0.0
+20052,"Artichaut, cru",45.4,3.27,5.4,0.99,0.036,0.24,0.0
+20053,"Aubergine, crue",22.9,0.98,3.0,2.7,0.034,0.005,0.0
+20055,"Céleri-rave, cru",26.3,1.38,4.5,1.6,0.0,0.085,0.0
+20057,"Brocoli, cru",31.9,2.9,2.6,1.7,0.047,0.075,0.0
+20058,"Chou de Bruxelles, cru",43.9,3.38,3.8,2.2,0.062,0.063,0.0
+20059,"Épinard, cru",33.3,2.68,2.6,0.46,0.063,0.2,0.0
+20060,"Épinard, appertisé, égoutté",24.5,2.81,2.4,0.4,0.081,0.81,0.0
+20061,"Haricot vert, cru",31.9,1.83,2.7,3.26,0.05,0.015,0.0
+20064,"Navet, pelé, cru",25.6,0.9,1.8,3.71,0.011,0.17,0.0
+20066,"Maïs doux, appertisé, égoutté",105.0,2.66,3.1,2.37,0.26,0.59,0.0
+20068,"Tomate, concentré, appertisé",99.2,4.4,4.2,13.3,0.1,0.27,0.0
+20069,"Chou vert, cru",24.4,1.43,2.55,2.74,0.023,0.051,0.0
+20084,"Petits pois, surgelés, crus",77.9,5.86,6.45,3.75,0.066,0.18,0.0
+20097,"Échalote, crue",61.7,1.81,2.6,3.3,0.0,0.013,0.0
+20099,"Mâche, crue",15.0,2.0,2.3,0.0,0.0,0.0,0.0
+20116,"Chou blanc, cru",35.2,1.38,3.5,4.2,0.27,0.033,0.0
+20132,"Potimarron, chair sans peau, cru",22.1,0.95,1.7,1.69,0.027,0.074,0.0
+20138,"Courge butternut (doubeurre), chair sans peau, crue",30.5,1.0,2.0,2.2,0.021,0.01,0.0
+20155,"Artichaut, coeur, appertisé, égoutté",24.2,1.8,3.2,1.2,0.0,0.78,0.0
+20167,"Chou chinois pé-tsaï, cru",16.4,1.25,0.73,0.82,0.042,0.023,0.0
+20169,"Tomate, chair, appertisée",22.6,1.2,1.8,3.2,0.0,0.068,0.0
+20171,"Laitue romaine, crue",17.2,1.23,2.1,1.19,0.039,0.02,0.0
+20172,"Tomate cerise, crue",31.8,1.31,1.2,4.8,0.0,0.0,0.0
+20200,"Laitue iceberg, crue",17.3,0.95,1.1,1.24,0.018,0.016,0.0
+20217,"Roquette, crue",27.9,2.58,1.6,2.05,0.086,0.068,0.0
+20270,"Épinard, jeunes pousses pour salades, cru",17.0,2.06,2.4,0.0,0.09,0.063,0.0
+20279,"Asperge, verte, crue",24.7,2.46,2.15,1.5,0.069,0.014,0.0
+20280,"Chou romanesco ou brocoli à pomme, cru",29.7,2.95,3.2,2.2,0.047,0.058,0.0
+20301,"Bette ou blette, côte et feuille, bouillie/cuite à l'eau",15.6,0.88,2.5,1.0,0.1,0.19,0.0
+20346,"Chou kale, cru",34.6,2.92,4.1,0.32,0.18,0.13,0.0
+20359,"Lentille, sèche (aliment moyen)",327.0,25.1,16.3,1.1,0.24,0.0,0.0
+20385,"Tomate sans précision, crue (aliment moyen)",19.2,0.6,1.02,3.22,0.0,0.0,0.0
+20516,"Pois chiche, sec",350.0,20.5,12.2,2.3,0.6,0.06,0.0
+20700,"Légume sec, cuit (aliment moyen)",113.0,8.22,9.52,0.24,0.15,0.16,0.0
+20904,"Tofu nature, préemballé",142.0,14.7,0.0,0.57,1.35,0.025,0.0
+20929,"Dessert au soja, rayon frais (aliment moyen)",66.0,3.71,0.93,7.13,0.33,0.082,0.0
+21504,"Agneau, épaule crue",170.0,18.3,0.0,0.0,3.87,0.2,0.0
+22000,Oeuf cru,140.0,12.8,0.0,0.06,2.64,0.31,0.0
+23000,Gâteau (aliment moyen),410.0,5.49,2.38,29.3,5.13,0.72,0.13
+23498,Tarte ou tartelette aux fruits (aliment moyen),245.0,3.18,2.4,21.6,5.52,0.26,0.0
+23684,"Galette des rois feuilletée, fourrée frangipane, et Pithiviers",438.0,7.6,2.0,12.3,14.0,0.7,0.0
+23799,"Crêpe, nature, préemballée, rayon frais",257.0,6.31,2.2,19.1,3.6,0.52,0.0
+23851,"Gaufre moelleuse (type bruxelloise ou liégeoise), nature ou sucrée, préemballée",455.0,6.19,2.4,26.9,10.5,0.75,0.0
+24000,"Biscuit sec, sans précision",433.0,7.83,3.0,25.0,3.46,1.02,0.0
+24632,"Madeleine ordinaire, préemballée",441.0,5.55,1.4,28.4,2.8,0.83,0.0
+24998,"Poisson blanc en sauce, préemballé (aliment moyen)",147.0,13.2,1.14,1.6,1.85,1.12,0.0
+25009,"Hachis parmentier à la viande, préemballé",138.0,5.99,1.43,1.47,4.7,0.83,0.0
+25038,"Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",117.0,6.69,0.7,1.6,4.82,0.92,0.0
+25081,"Lasagnes ou canellonis à la viande (bolognaise), préemballés",134.0,6.29,1.91,2.84,2.55,0.97,0.0
+25089,"Cordon bleu de volaille, préemballé",226.0,14.0,0.78,2.2,3.2,1.73,0.0
+25152,"Couscous à la viande, préemballé",128.0,7.59,2.53,1.97,1.24,0.78,0.0
+25162,"Gratin de légumes, préemballé",106.0,3.44,1.7,3.42,3.41,0.57,0.0
+25172,Viande en sauce (aliment moyen),109.0,11.7,1.22,1.9,1.82,0.92,0.0
+25216,"Pâtes fraîches farcies (ex : raviolis, tortellinis), cuites (aliment moyen)",198.0,7.97,2.49,2.78,2.88,0.7,0.0
+25410,"Crêpe ou galette béchamel, jambon et fromage, préemballée",179.0,9.83,1.77,1.01,4.48,1.13,0.0
+25512,"Nuggets ou croquette panée de volaille, préemballé",247.0,13.1,1.7,0.2,2.42,1.2,0.0
+25516,Pizza (aliment moyen),234.0,10.0,2.12,3.64,4.06,1.21,0.0
+25522,Sandwich (aliment moyen),280.0,12.4,2.08,2.03,5.34,1.56,0.0
+25547,"Croque-monsieur, préemballé",253.0,10.6,1.98,2.84,5.48,1.58,0.0
+25573,Tarte ou quiche salée (aliment moyen),268.0,8.04,1.55,3.05,7.87,1.13,0.0
+25578,Feuilleté ou friand salé (aliment moyen),311.0,8.43,1.63,2.86,10.1,1.4,0.0
+25604,"Salade verte, crue, sans assaisonnement",13.5,1.01,1.3,0.83,0.028,0.046,0.0
+25608,"Taboulé ou salade de semoule aux légumes, préemballé",179.0,4.88,2.5,4.9,0.67,1.0,0.0
+25616,"Crudité, sans assaisonnement (aliment moyen)",27.7,0.91,1.55,2.49,0.23,0.033,0.0
+25620,"Guacamole, préemballé",191.0,1.82,4.84,2.3,3.73,1.08,0.0
+25621,"Houmous, préemballé",258.0,8.06,5.18,1.66,2.02,1.08,0.0
+25674,"Nem ou pâté impérial, préemballé, cuit (aliment moyen)",216.0,7.45,2.8,2.07,1.83,1.18,0.0
+25969,Soupe (aliment moyen),39.5,1.42,0.94,1.61,0.6,0.71,0.0
+26029,"Poisson pané, surgelé, cru",163.0,11.0,0.9,2.2,1.3,0.69,0.0
+26034,"Sardine, à l'huile, appertisée, égouttée",217.0,23.3,0.0,0.0,3.06,0.88,0.0
+26036,"Saumon, élevage, cru",193.0,20.5,0.0,0.0,2.15,0.16,0.0
+26037,Saumon fumé,184.0,22.2,0.26,0.13,1.81,2.86,0.0
+26039,"Thon, au naturel, appertisé, égoutté",143.0,26.8,0.0,0.0,1.01,0.74,0.0
+26046,"Surimi, bâtonnets, tranche ou râpé saveur crabe",117.0,7.54,0.73,2.71,0.41,1.77,0.0
+26123,"Maquereau, filet (grillé ou non), au naturel, appertisé, égoutté",221.0,18.8,0.0,0.0,3.74,0.86,0.0
+26129,"Lieu jaune ou colin, cru",75.5,17.7,0.0,0.0,0.069,0.29,0.0
+26264,"Gnocchi à la pomme de terre, à cuire",176.0,4.66,2.2,3.18,0.3,1.18,0.0
+28100,"Porc, côte crue",164.0,19.8,0.0,0.0,3.75,0.12,0.0
+28300,"Porc, rôti cru",153.0,22.3,0.0,0.0,2.84,0.1,0.0
+28720,"Lardon fumé, cru",272.0,16.7,0.34,0.35,8.0,2.63,0.0
+28800,Jambon cru,239.0,25.9,0.0,0.75,5.09,5.67,0.0
+28900,"Jambon cuit, supérieur",113.0,21.0,0.0,0.69,1.1,1.87,0.0
+28963,Jambon de poulet ou blanc de poulet en tranche,105.0,20.7,0.53,1.13,0.54,1.86,0.0
+30309,Saucisse sèche,460.0,27.3,0.59,1.21,14.5,4.74,0.0
+30780,Saucisse (aliment moyen),286.0,17.4,0.24,0.81,9.62,2.06,0.0
+30900,Charcuterie (aliment moyen),241.0,18.6,0.27,0.73,6.73,2.22,0.0
+30999,"Confiture ou marmelade, tout type de fruits, sans précision sur la teneur en sucres (aliment moyen)",235.0,0.36,1.34,55.7,0.068,0.015,0.0
+31005,"Chocolat noir 50 % de cacao environ, tablette",521.0,5.98,8.31,46.3,19.0,0.035,0.0
+31008,Miel,331.0,0.65,0.0,81.1,0.0,0.01,0.0
+31016,Sucre blanc,399.0,0.0,0.0,99.7,0.0,0.0054,0.0
+31032,Pâte à tartiner chocolat et noisette,549.0,5.02,3.23,56.2,9.18,0.12,0.0
+31034,Sirop d'érable,269.0,0.04,0.0,60.2,0.007,0.026,0.0
+31060,Bonbon gélifié,339.0,4.88,1.5,58.4,0.25,0.02,0.0
+31082,Préparation de fruits divers (en taux de sucres : confitures allégées en sucres < préparations de fruits < confitures),195.0,0.48,1.94,46.2,0.036,0.032,0.0
+31113,Barre céréalière aux fruits,379.0,5.49,3.8,29.6,3.44,0.63,0.0
+31120,"Chocolat, tablette (aliment moyen)",552.0,7.57,5.96,45.2,20.3,0.13,0.0
+31121,"Chewing-gum, sans précision sur la teneur en sucres (aliment moyen)",263.0,0.23,2.71,25.4,0.22,0.022,0.0
+32003,Céréales pour petit déjeuner (aliment moyen),402.0,8.02,5.99,21.2,1.96,0.6,0.0
+32004,Muesli (aliment moyen),433.0,8.87,6.9,19.4,3.44,0.44,0.0
+32140,Flocons d'avoine,366.0,11.4,11.2,1.04,1.37,0.011,0.0
+36002,"Poulet, cuisse, viande et peau crue",192.0,17.3,0.0,0.0,3.85,0.22,0.0
+36016,"Poulet, viande et peau crues",173.0,21.5,0.0,0.0,2.46,0.15,0.0
+36017,"Poulet, filet sans peau cru",110.0,23.4,0.0,0.0,0.44,0.11,0.0
+36204,"Canard, viande et peau crues",273.0,17.4,0.0,0.0,7.47,0.14,0.0
+36304,"Dinde, escalope crue",108.0,23.7,0.0,0.0,0.29,0.28,0.0
+38105,"Chips de maïs ou tortilla chips, aromatisé",499.0,6.53,4.16,2.79,10.4,1.49,0.0
+38399,Biscuit ou cracker apéritif (aliment moyen),480.0,10.2,3.34,4.41,10.6,2.59,0.0
+38406,"Cacahuète enrobée d'un biscuit salé ou aromatisé, pour apéritif",518.0,15.8,3.18,4.51,7.8,2.82,0.0
+39206,"Mousse au chocolat (base laitière), rayon frais",155.0,4.95,1.82,19.3,3.59,0.18,0.0
+39212,"Riz au lait vanille, cannelle ou nature, rayon frais",121.0,2.94,1.2,10.8,2.07,0.11,0.0
+39230,"Crème dessert, rayon frais (aliment moyen)",138.0,3.43,0.77,14.9,3.74,0.14,0.0
+39527,"Glace ou crème glacée, bac ou pot (aliment moyen)",171.0,2.78,1.5,21.5,4.18,0.11,0.0
+53502,"Igname, pelée, crue",111.0,1.53,4.1,0.5,0.037,0.023,0.0

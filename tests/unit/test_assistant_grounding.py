@@ -20,6 +20,8 @@ def _make_db(path: Path) -> None:
     con.execute("create schema if not exists main")
     con.execute("create table main.fct_receipts(receipt_id varchar, total_paid double)")
     con.execute("create table main.mart_monthly_spend(year_month varchar, total_paid double)")
+    con.execute("create table main.int_purchases(purchase_date timestamp)")
+    con.execute("insert into main.int_purchases values ('2023-01-02 10:00'), ('2025-05-23 19:30')")
     con.execute("create table main.stg_receipts(loyalty_card_number varchar)")  # must be excluded
     con.close()
 
@@ -69,3 +71,10 @@ def test_schema_card_contains_curated_examples(tmp_path):
     card = schema_card(db_path=str(db), manifest_path=tmp_path / "missing.json")
     assert "SQL:" in card
     assert any(q in card for q, _ in EXAMPLE_QUERIES)
+
+
+def test_schema_card_says_what_period_is_covered(tmp_path):
+    db = tmp_path / "t.duckdb"
+    _make_db(db)
+    card = schema_card(db_path=str(db), manifest_path=tmp_path / "missing.json")
+    assert "achats du 2023-01-02 au 2025-05-23" in card
