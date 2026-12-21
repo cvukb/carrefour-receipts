@@ -3,7 +3,7 @@
 Reads the dbt-built marts from the DuckDB file and renders interactive spend,
 category, price and quantity views. Build the marts first (``make build``).
 
-Launch: ``streamlit run src/carrefour_receipts_api/dashboard/dashboard.py`` (or ``make dashboard``).
+Launch: ``streamlit run src/carrefour_receipts_api/dashboard/Dashboard.py`` (or ``make dashboard``).
 """
 
 from __future__ import annotations

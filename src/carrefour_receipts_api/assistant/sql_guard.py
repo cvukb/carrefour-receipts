@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import sqlglot
 from sqlglot import exp
+from sqlglot.optimizer.scope import traverse_scope
 
 # Tables the assistant may query: the modelled analytical layer (never raw/stg).
 ALLOWED_TABLE_PREFIXES: tuple[str, ...] = ("fct_", "dim_", "int_", "mart_")
@@ -85,19 +86,46 @@ def validate_read_only_sql(sql: str) -> str:
         if (func.name or "").lower() in _FORBIDDEN_FUNCTIONS:
             raise UnsafeSqlError(f"Fonction de lecture de fichier interdite : {func.name}.")
 
-    cte_names = {cte.alias_or_name.lower() for cte in stmt.find_all(exp.CTE)}
-    for table in stmt.find_all(exp.Table):
-        name = (table.name or "").lower()
-        schema = (table.db or "").lower() or None
-        if schema is None and name in cte_names:
-            continue  # reference to a CTE defined in the same query
-        if schema not in ALLOWED_SCHEMAS:
-            raise UnsafeSqlError(
-                f"Schéma non autorisé : '{schema}'. Seul le schéma 'main' (marts) est permis."
-            )
-        if not name.startswith(ALLOWED_TABLE_PREFIXES):
-            raise UnsafeSqlError(
-                f"Table non autorisée : '{table.sql(dialect='duckdb')}'. "
-                "Seules les tables main.{fct_,dim_,int_,mart_} sont interrogeables."
-            )
+    for table in _real_tables(stmt):
+        _check_table(table)
     return sql
+
+
+def _real_tables(stmt: exp.Expr) -> list[exp.Table]:
+    """Every table reference that reaches the database, i.e. that is not a CTE in scope.
+
+    A CTE may legally reuse the name of a real table (``with stg_receipts as (select *
+    from stg_receipts) ...``): the inner reference is the *real* table. Comparing names
+    against the set of CTE aliases misses that, so names are resolved scope by scope.
+    References outside any scope (e.g. inside PIVOT) are kept unless they match a CTE.
+    """
+    cte_names = {cte.alias_or_name.lower() for cte in stmt.find_all(exp.CTE)}
+    tables = [
+        source
+        for scope in traverse_scope(stmt)
+        for source in scope.sources.values()
+        if isinstance(source, exp.Table)
+    ]
+    tables += [
+        t for t in stmt.find_all(exp.Table) if t.db or (t.name or "").lower() not in cte_names
+    ]
+    return tables
+
+
+def is_allowed_table(schema: str | None, name: str) -> bool:
+    """Whether ``schema.name`` belongs to the analytical layer the assistant may read."""
+    return schema in ALLOWED_SCHEMAS and name.startswith(ALLOWED_TABLE_PREFIXES)
+
+
+def _check_table(table: exp.Table) -> None:
+    name = (table.name or "").lower()
+    schema = (table.db or "").lower() or None
+    if table.catalog or schema not in ALLOWED_SCHEMAS:
+        raise UnsafeSqlError(
+            f"Schéma non autorisé : '{schema}'. Seul le schéma 'main' (marts) est permis."
+        )
+    if not is_allowed_table(schema, name):
+        raise UnsafeSqlError(
+            f"Table non autorisée : '{table.sql(dialect='duckdb')}'. "
+            "Seules les tables main.{fct_,dim_,int_,mart_} sont interrogeables."
+        )

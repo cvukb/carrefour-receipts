@@ -49,9 +49,17 @@ make assistant                         # dashboard + NL assistant (requires ASSI
 
 ```bash
 make auth-service   # opens a browser (Chrome/Edge via Playwright) to log in
-make elt            # extract receipts + loyalty data, load into DuckDB
-make build          # rebuild dbt models on real data
+uv run python -m carrefour_receipts_api.user_api_extractor --type receipt
+uv run python -m carrefour_receipts_api.user_api_extractor --type loyalty_operation
+uv run python -m carrefour_receipts_api.user_api_extractor --type order   # Drive
+# in .env: RECEIPTS_SOURCE_DIR=data, LOYALTY_SOURCE_DIR=data, ORDERS_SOURCE_DIR=data
+make clean          # only once, if you ran the quickstart: drops the fixture rows
+make build          # load the JSON into DuckDB + rebuild the dbt models
 ```
+
+> `make elt` only *loads* files already on disk; the extractor is what calls Carrefour.
+> Do not run `make clean` once real history has accumulated: loyalty older than ~12
+> months cannot be fetched again (rebuild only from archived extracts).
 
 > The browser login uses Playwright with a persistent profile to pass Cloudflare Turnstile.
 > Set `BROWSER_CHANNEL=chrome` (or `msedge`) in `.env` to force a specific browser.

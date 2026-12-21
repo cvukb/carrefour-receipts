@@ -75,3 +75,34 @@ def test_rejects_tables_outside_allowlist(sql):
 def test_rejects_file_reading_functions(sql):
     with pytest.raises(UnsafeSqlError):
         validate_read_only_sql(sql)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        # A CTE named like a forbidden table: the inner reference is the real table.
+        "with stg_receipts as (select * from stg_receipts) select * from stg_receipts",
+        "with t as (select 1), stg_receipts as (from stg_receipts) select * from stg_receipts",
+        # A CTE that is only in scope of a sibling subquery.
+        "select (with stg_receipts as (select 1) select 1), s.* from stg_receipts s",
+        "with a as (with stg_receipts as (select 1) select 1) select * from stg_receipts",
+        "select * from main.fct_receipts, lateral (select * from stg_receipts)",
+        "select * from (pivot stg_receipts on loyalty_card_number using count(*))",
+        "select * from other_db.main.fct_receipts",
+    ],
+)
+def test_rejects_forbidden_tables_hidden_behind_ctes(sql):
+    with pytest.raises(UnsafeSqlError):
+        validate_read_only_sql(sql)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "with t as (select * from main.fct_receipts), u as (select * from t) select * from u",
+        "with recursive t as (select 1 as a union all select a + 1 from t where a < 3) "
+        "select * from t join main.dim_date on true",
+    ],
+)
+def test_accepts_chained_and_recursive_ctes(sql):
+    assert validate_read_only_sql(sql) == sql
