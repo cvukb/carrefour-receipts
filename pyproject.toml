@@ -93,9 +93,9 @@ dev = [
 ]
 
 [project.urls]
-Repository = "https://github.com/ChristopheVuong/carrefour_receipts"
-Documentation = "https://github.com/ChristopheVuong/carrefour_receipts/blob/main/README.md"
-"Bug Tracker" = "https://github.com/ChristopheVuong/carrefour_receipts/issues"
+Repository = "https://github.com/cvukb/carrefour-receipts"
+Documentation = "https://github.com/cvukb/carrefour-receipts/blob/main/README.md"
+"Bug Tracker" = "https://github.com/cvukb/carrefour-receipts/issues"
 
 [build-system]
 requires = ["hatchling"]

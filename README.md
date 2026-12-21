@@ -6,7 +6,7 @@ dlt → DuckDB → dbt pipeline · Streamlit dashboard · natural-language SQL a
 </p>
 
 <p align="center">
-<a href="https://github.com/ChristopheVuong/carrefour_receipts/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ChristopheVuong/carrefour_receipts/actions/workflows/ci.yml/badge.svg"></a>
+<a href="https://github.com/cvukb/carrefour-receipts/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/cvukb/carrefour-receipts/actions/workflows/ci.yml/badge.svg"></a>
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
 <img alt="Python 3.13" src="https://img.shields.io/badge/python-3.13-aff.svg">
 <img alt="Linux, Win, Mac" src="https://img.shields.io/badge/os-linux%2C%20win%2C%20mac-pink.svg">
