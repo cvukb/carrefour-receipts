@@ -66,6 +66,33 @@ EXAMPLE_QUERIES: list[tuple[str, str]] = [
         "from main.mart_product_prices\n"
         "where product_label ilike '%lait%' order by year_month",
     ),
+    (
+        "Pourquoi mes dépenses ont-elles changé sur un an ?",
+        "select effect, round(sum(amount), 2) as effet\n"
+        "from main.mart_spend_change\n"
+        "where window_month = (select max(window_month) from main.mart_spend_change)\n"
+        "group by 1 order by abs(effet) desc",
+    ),
+    (
+        "Combien ai-je vraiment économisé par an, tout compris ?",
+        "select left(year_month, 4) as annee,\n"
+        "  round(sum(immediate_discount + loyalty_burned + voucher_saving), 2) as economies,\n"
+        "  sum(immediate_discount + loyalty_burned + voucher_saving) / sum(shelf_spend) as taux\n"
+        "from main.mart_monthly_overview group by 1 order by 1",
+    ),
+    (
+        "Mes courses respectent-elles les repères nutritionnels en 2025 ?",
+        "with energie as (\n"
+        "  select sum(energy_kcal) / 2000 as journees\n"
+        "  from main.mart_nutrition where year_month like '2025-%'\n"
+        ")\n"
+        "select t.label_fr, round(sum(s.amount) / any_value(e.journees), 2) as par_jour,\n"
+        "  t.direction, t.target_per_day, sum(s.unweighed_spend) > 0 as est_un_minimum\n"
+        "from main.mart_food_servings s cross join energie e\n"
+        "join main.dim_nutrition_targets t using (system, target_key)\n"
+        "where s.year_month like '2025-%' and t.system <> 'daily_dozen'\n"
+        "group by all order by any_value(t.position)",
+    ),
 ]
 
 
@@ -90,6 +117,20 @@ def _allowed_tables(con: duckdb.DuckDBPyConnection) -> list[str]:
         "order by table_name"
     ).fetchall()
     return [r[0] for r in rows if r[0].startswith(ALLOWED_TABLE_PREFIXES)]
+
+
+def _history(con: duckdb.DuckDBPyConnection) -> list[str]:
+    """What the data covers: the model would otherwise count back from today."""
+    row = con.execute(
+        "select min(purchase_date)::date, max(purchase_date)::date from main.int_purchases"
+    ).fetchone()
+    if not row or row[0] is None:
+        return ["Aucun achat n'est chargé."]
+    return [
+        f"PÉRIODE — achats du {row[0]:%Y-%m-%d} au {row[1]:%Y-%m-%d}. « Récemment », « les 12 "
+        "derniers mois », « le mois prochain » se comptent à partir du dernier achat, pas "
+        "d'aujourd'hui.",
+    ]
 
 
 def schema_card(db_path: str | None = None, manifest_path: Path | None = None) -> str:
@@ -130,11 +171,28 @@ def schema_card(db_path: str | None = None, manifest_path: Path | None = None) -
         "Préfère-la à un filtre sur le libellé, très abrégé sur les tickets.",
         "- Cagnotte gagnée : mart_loyalty_coverage. `earned_amount` est NULL les mois où "
         "`coverage = 'unknown'` : dis alors que le total est partiel, ne parle jamais de 0 €.",
+        "- « Remises », « remises immédiates » : `immediate_discount` seul. « Économies » ou "
+        "« taux de remise réel » : `immediate_discount + loyalty_burned + voucher_saving` "
+        "(bons d'achat achetés sous leur valeur), rapporté à `shelf_spend` "
+        "(mart_monthly_overview).",
+        "- Inflation personnelle : dernière ligne de mart_inflation (12 derniers mois complets "
+        "contre les 12 d'avant), avec son intervalle, à côté de `insee_inflation`. Les taux "
+        "sont des fractions : 0.04 = 4 %.",
+        "- Variation de la dépense : mart_spend_change, dont les effets s'additionnent ; une "
+        "fenêtre de 12 mois par `window_month`, prends la dernière. "
+        "Prévision : mart_spend_forecast, à donner avec `low` et `high` ; ne prévois rien "
+        "toi-même.",
+        "- Nutrition (mart_nutrition, mart_food_servings) : ce sont des ACHATS du foyer, "
+        "jamais ce qui a été mangé ; dis-le à chaque réponse. Rapporte les quantités à "
+        "2 000 kcal achetées (`2000 * sum(x) / sum(energy_kcal)`), sauf si une quantité totale "
+        "est demandée. Une ligne `is_nutritive` sans poids connu (`weight_source = 'unknown'`, "
+        "`unweighed_spend` > 0) fait du total un minimum. Pas de conseil médical.",
         "",
     ]
 
     con = connect_read_only(db_path)
     try:
+        lines += [*_history(con), ""]
         for table in _allowed_tables(con):
             meta = descriptions.get(table, {})
             desc = str(meta.get("description") or "").strip()

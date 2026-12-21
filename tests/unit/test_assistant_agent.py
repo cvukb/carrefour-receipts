@@ -33,6 +33,7 @@ def db(tmp_path: Path) -> str:
     con = duckdb.connect(path)
     con.execute("create schema raw; create table raw.receipts as select 'CARD' as card")
     con.execute("create view stg_receipts as select * from raw.receipts")
+    con.execute("create table int_purchases as select timestamp '2024-02-10' as purchase_date")
     con.execute("create table mart_monthly_spend as select * from "
                 "(values ('2024-01', 10.5), ('2024-02', 20.0)) t(year_month, total_paid)")  # fmt: skip
     con.close()

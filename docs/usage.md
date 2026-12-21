@@ -13,8 +13,8 @@ your data up to date over time. For the "why" behind each step see
 git clone <repo>
 cd carrefour_receipts
 
-# Install all extras needed for extraction + ELT + dbt + dashboard
-uv sync --extra elt --extra dashboard --extra scraping --extra api
+# The whole stack, and the browser needed for extraction
+uv sync --extra all --extra scraping
 
 cp .env.example .env
 ```
@@ -29,6 +29,9 @@ PASS_CARD_NUMBER=<your Pass Mastercard number, if any>
 …but you don't have to — the **auth service (step 2)** captures them for you (read from the
 my-cards JSON on login, or entered in its form) and stores them in `data/secrets.yml`.
 `.env` always overrides that file if both are set.
+
+Two settings describe what no receipt says: `GIFT_VOUCHER_DISCOUNT_PERCENT` (vouchers you buy
+below their value) and `HOUSEHOLD_SIZE` (for the per-person nutrition view).
 
 Everything else has sensible defaults (see [development.md](development.md#environment-variables)).
 The `data/` directory is git-ignored; all personal data stays there.
@@ -116,7 +119,7 @@ make dbt    # dbt only  →  star schema + analytics marts
 ```
 
 The first full build takes ~10 s on the fixtures; real data takes longer depending on
-receipt count (categorization fuzzy-matches every distinct product label).
+receipt count.
 
 ---
 
@@ -146,11 +149,9 @@ print(con.execute('select year_month, total_paid from main.mart_monthly_spend or
 make dashboard   # →  http://localhost:8501
 ```
 
-Sections: headline KPIs, monthly spend + rolling average, category breakdown,
-product price trends, quantity series. All filterable by year / month / category /
-**channel** (All / store / Drive — "All" sums the two).
-
-See [dashboard.md](dashboard.md) for the Docker variant.
+Seven pages: overview, financial analysis, prices and inflation, loyalty and savings,
+nutrition, data quality, assistant (`make assistant`). The period and channel chosen in the
+sidebar apply to all of them. See [dashboard.md](dashboard.md), also for the Docker variant.
 
 ---
 
@@ -207,6 +208,6 @@ month `_id`) deduplicate overlapping documents automatically.
 |---|---|---|
 | Extractor returns 403 | Cookies expired | Re-run `make auth-service` → click *Open browser & capture cookies* |
 | `dbt build` fails on `stg_loyalty` | No loyalty JSON loaded (`raw.loyalty` absent) | Run the loyalty extraction (`--type loyalty_operation`), check `LOYALTY_SOURCE_DIR`, then `make elt` |
-| Dashboard shows "marts not found" | `dbt build` not run yet | `make build` |
+| Dashboard says "Aucune donnée" | `dbt build` not run yet | `make build` |
 | Duplicate loyalty rows in DuckDB | Unlikely; if seen after a schema change to `loyalty_operation_id` | `make clean && make build` with all archived files |
 | `make elt` fails with `Catalog Error: Table … does not exist! Did you mean raw_staging.…?` | A previous dlt load was interrupted, leaving its schema out of sync with DuckDB | `make clean && make build` (clears the dlt pipeline state too) |

@@ -20,13 +20,13 @@ uv run pre-commit install                # wire the git hooks (lint/type on comm
 
 | Extra | Brings | Needed for |
 | --- | --- | --- |
-| `all` | `elt` + `analysis` + `dashboard` + `api` | the full local stack (one flag; what `make install` uses) |
+| `all` | `elt` + `analysis` + `dashboard` + `assistant` + `api` | the full local stack (one flag; what `make install` uses) |
 | `elt` | dlt, duckdb, dbt-duckdb | the ELT + dbt pipeline |
 | `analysis` | scikit-learn, scipy, matplotlib, seaborn | legacy helpers of the extractor (`utils.py`) |
 | `dashboard` | streamlit, plotly, duckdb | the analytics dashboard |
 | `api` | fastapi, uvicorn | the auth service (browser login → cookies) |
-| `assistant` | pydantic-ai-slim, plotly, sqlglot | NL financial assistant page ([assistant.md](assistant.md)) — not in `all` |
-| `scraping` | selenium, seleniumbase, playwright, patchright, curl_cffi | browser extraction + auth-service login (heavy — not in `all`) |
+| `assistant` | pydantic-ai-slim, plotly, sqlglot | NL financial assistant page ([assistant.md](assistant.md)) |
+| `scraping` | playwright, patchright, curl_cffi | browser extraction + auth-service login (heavy — not in `all`) |
 
 The granular extras still exist so the **Docker image** (`--extra dashboard` only) and **CI**
 (`elt`, plus the others in the quality job) stay lean; `all` is a
@@ -45,6 +45,7 @@ convenience aggregate for local dev and does not change those.
 | `make dbt` | `dbt build` (models + tests) |
 | `make build` | `elt` then `dbt` — the full pipeline |
 | `make classify` | ask the configured model to classify the product labels ([how](processing.md)) |
+| `make refresh-cpi` / `make refresh-ciqual` | update the reference data: INSEE food prices / nutrients of the foods in `seed_foods.csv` |
 | `make docs-dbt` | generate + serve the dbt documentation site |
 | `make dashboard` | run the Streamlit dashboard |
 | `make assistant` | dashboard + assistant page ([assistant.md](assistant.md)) |
@@ -125,6 +126,8 @@ defaults in [.env.example](../.env.example):
 | `DUCKDB_DATASET` | `raw` | dlt target schema |
 | `RECEIPTS_SOURCE_DIR`, `LOYALTY_SOURCE_DIR`, `ORDERS_SOURCE_DIR` | fixtures | ELT inputs (dirs of JSON) |
 | `PRODUCT_LABELS_FILE` | `data/product_labels.csv` | your label → subcategory decisions ([how](processing.md)) |
+| `GIFT_VOUCHER_DISCOUNT_PERCENT` | `0` | discount at which you buy gift vouchers ([how](analysis.md#savings--mart_monthly_overview)) |
+| `HOUSEHOLD_SIZE` | `1` | people fed by the purchases, for the per-person nutrition view ([how](nutrition.md)) |
 | `ASSISTANT_MODEL` | `claude-agent:claude-opus-5-5` | assistant backend, `provider:model` ([assistant.md](assistant.md)) |
 | `LOG_LEVEL`, `LOG_JSON` | `INFO`, `false` | logging level / JSON output |
 

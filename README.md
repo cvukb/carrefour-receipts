@@ -38,11 +38,12 @@ End-to-end personal grocery analytics — from browser login to conversational i
 The quickstart uses bundled test fixtures — no Carrefour account required.
 
 ```bash
-uv sync --extra elt --extra analysis   # install dependencies
+make install                           # install dependencies
 cp .env.example .env                   # configure paths and keys (.env is git-ignored)
 make build                             # load fixtures into DuckDB + dbt build + tests
 make dashboard                         # analytics dashboard  →  http://localhost:8501
 make assistant                         # dashboard + NL assistant (Claude subscription by default)
+make demo                              # same, on three fictional years: more to see than the fixtures
 ```
 
 ### Live data extraction (Carrefour account required)

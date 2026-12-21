@@ -7,7 +7,7 @@ are one click away.
 ```bash
 make build            # marts must exist
 make assistant        # dashboard + assistant → http://localhost:8501
-make eval-assistant   # score it on 25 reference questions (fictional data, uses your quota)
+make eval-assistant   # score it on 40 reference questions (fictional data, uses your quota)
 ```
 
 ## Choosing who runs (and pays for) the model
@@ -35,6 +35,18 @@ About the subscription mode:
 
 **Privacy**: your question, the schema and up to 60 rows per query result are sent to the
 chosen provider. Only `ollama:` keeps everything on your machine.
+
+## How good is it?
+
+`make eval-assistant` asks 40 questions on the fictional data and grades the *results*: the
+expected figure must be in the answer. Two of them ask for something the data cannot tell
+(loyalty earned in an unknown month, calories *eaten*): the answer must say so. Two others
+try to reach the loyalty card number.
+
+Last run, December 2026, `claude-agent:claude-opus-5-5`: 39 of 40. The miss came from the
+reference answer (refunds counted in the average basket), since corrected; that question
+then passed. API and Ollama modes are tested with a simulated model only: score yours with
+`uv run python tools/eval_assistant.py --model <provider:model>`.
 
 ## Architecture
 
