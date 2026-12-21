@@ -33,7 +33,6 @@ cookies, which is why we capture from the browser instead of a redirect callback
 
 ```bash
 uv sync --extra api --extra scraping
-uv run playwright install chromium     # once, for the browser flow
 make auth-service                      # serves http://127.0.0.1:8000
 ```
 
@@ -41,7 +40,7 @@ Open <http://127.0.0.1:8000> and pick:
 
 | Endpoint | Flow |
 | --- | --- |
-| `POST /login/browser` | Pops a real browser at the login portal; when you reach your account page it captures the cookies (writes `COOKIES_FILE`) **and reads your loyalty / Pass card numbers** from the my-cards JSON into `SECRETS_FILE`. Needs the `scraping` extra (Playwright). |
+| `POST /login/browser` | Pops a real browser (Chrome or Edge must be installed) on the shop; once you have signed in it captures the cookies (writes `COOKIES_FILE`) **and reads your loyalty / Pass card numbers** from the my-cards JSON into `SECRETS_FILE`. Needs the `scraping` extra (Playwright). |
 | `GET /login/redirect` | Redirects your current tab to the Carrefour login portal (manual path). |
 | `POST /cookies` | Manual fallback: paste a `cookie:` header (from DevTools → Network) to save it. |
 | `POST /account` | Manual fallback: enter the loyalty / Pass card numbers in the UI form to save them to `SECRETS_FILE`. |
@@ -49,7 +48,9 @@ Open <http://127.0.0.1:8000> and pick:
 
 Cookies are written in the **Netscape format** that the extractor's `curl -b` calls
 expect, at `config.COOKIES_FILE` (default `data/cookies.txt`). Configure the portal URLs
-with `CARREFOUR_LOGIN_URL` / `CARREFOUR_ACCOUNT_URL`.
+with `CARREFOUR_LOGIN_URL` / `CARREFOUR_ACCOUNT_URL`. The window opens on the shop's home
+page: click the account icon and sign in. The capture starts when you come back from
+`moncompte.carrefour.fr` (or stay ten seconds on your account page if already signed in).
 
 **Loyalty / Pass card numbers.** These are the API query params for the receipt and loyalty
 endpoints. After login the browser flow queries the authenticated `CARREFOUR_CARDS_URL`

@@ -56,7 +56,7 @@ PASS_CARD_NUMBER: str = os.getenv("PASS_CARD_NUMBER") or _secrets.get("passCardN
 # --- Carrefour auth portal (used by the FastAPI auth service) ---------------
 # Where to send the user to authenticate, and the account area we expect after a
 # successful login (used to detect completion and harvest the session cookies).
-CARREFOUR_LOGIN_URL: str = _get("CARREFOUR_LOGIN_URL", "https://www.carrefour.fr/login")
+CARREFOUR_LOGIN_URL: str = _get("CARREFOUR_LOGIN_URL", "https://www.carrefour.fr/")
 CARREFOUR_ACCOUNT_URL: str = _get("CARREFOUR_ACCOUNT_URL", "https://www.carrefour.fr/mon-compte")
 # Authenticated JSON endpoint listing the account's loyalty / Pass cards (each with its
 # loyaltyCardNumber + loyaltyCardType); queried after login to capture them.
