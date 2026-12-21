@@ -17,6 +17,7 @@ ENV UV_COMPILE_BYTECODE=1 \
 
 # Install dependencies first (better layer caching), then the package.
 COPY pyproject.toml uv.lock README.md ./
+COPY .streamlit ./.streamlit
 COPY src ./src
 RUN uv sync --no-dev --extra dashboard --frozen
 

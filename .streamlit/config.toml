@@ -1,0 +1,26 @@
+# Colours come from the palette of dashboard/components.py, checked for contrast and
+# colour-blind readers in both modes. The app follows the system's light or dark setting.
+[browser]
+gatherUsageStats = false  # nothing about you or your data leaves the machine
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+font = "sans-serif"
+baseRadius = "medium"
+metricValueFontSize = "1.7rem"
+
+[theme.light]
+primaryColor = "#257de0"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f4f4"
+textColor = "#191919"
+borderColor = "#e7e7e7"
+
+[theme.dark]
+primaryColor = "#338ced"
+backgroundColor = "#191919"
+secondaryBackgroundColor = "#262626"
+textColor = "#efefef"
+borderColor = "#303030"

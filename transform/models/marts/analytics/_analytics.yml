@@ -169,6 +169,11 @@ models:
         description: "Checkout discount as a share of the shelf price."
       - name: loyalty_earned
         description: "Cagnotte earned; NULL when unknown (see loyalty_coverage)."
+      - name: voucher_payment
+        description: "Paid with gift vouchers, at face value (included in total_paid)."
+      - name: voucher_saving
+        description: "Saved by buying those vouchers below face value (dim_settings rate)."
+        tests: [not_null]
       - name: average_basket
         description: "Amount paid per trip, refund slips excluded."
 

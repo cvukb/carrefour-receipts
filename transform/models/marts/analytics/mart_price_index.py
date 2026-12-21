@@ -32,7 +32,7 @@ def model(dbt, session):
         result["quarter_start"] = [
             pd.Timestamp(year=p // 4, month=p % 4 * 3 + 1, day=1).date() for p in result["period"]
         ]
-        result["quarter_label"] = [f"{p // 4}-T{p % 4 + 1}" for p in result["period"]]
+        result["quarter_label"] = [f"T{p % 4 + 1} {p // 4}" for p in result["period"]]
     types = {
         "quarter_start": "datetime64[ns]",
         "quarter_label": "string",

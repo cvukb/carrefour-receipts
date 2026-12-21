@@ -23,7 +23,7 @@ uv run pre-commit install                # wire the git hooks (lint/type on comm
 | `all` | `elt` + `analysis` + `dashboard` + `api` | the full local stack (one flag; what `make install` uses) |
 | `elt` | dlt, duckdb, dbt-duckdb | the ELT + dbt pipeline |
 | `analysis` | scikit-learn, scipy, matplotlib, seaborn | legacy helpers of the extractor (`utils.py`) |
-| `dashboard` | streamlit, altair, duckdb | the analytics dashboard |
+| `dashboard` | streamlit, plotly, duckdb | the analytics dashboard |
 | `api` | fastapi, uvicorn | the auth service (browser login → cookies) |
 | `assistant` | pydantic-ai-slim, plotly, sqlglot | NL financial assistant page ([assistant.md](assistant.md)) — not in `all` |
 | `scraping` | selenium, seleniumbase, playwright, patchright, curl_cffi | browser extraction + auth-service login (heavy — not in `all`) |

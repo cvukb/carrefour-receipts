@@ -11,6 +11,7 @@ See ``.env.example`` for the full list of supported variables.
 
 from __future__ import annotations
 
+import math
 import os
 from pathlib import Path
 
@@ -24,6 +25,18 @@ load_dotenv(find_dotenv(usecwd=True))
 
 def _get(name: str, default: str) -> str:
     return os.getenv(name, default)
+
+
+def _number(name: str, default: float, *, low: float, high: float) -> float:
+    """Numeric variable; a typo stops here instead of ending up in the figures."""
+    text = os.getenv(name) or str(default)
+    try:
+        value = float(text.replace(",", "."))
+    except ValueError:
+        value = math.nan
+    if not low <= value <= high:
+        raise ValueError(f"{name}={text!r} in .env: expected a number from {low:g} to {high:g}")
+    return value
 
 
 # --- Filesystem / extraction ------------------------------------------------
@@ -83,6 +96,13 @@ _env_file = find_dotenv(usecwd=True)
 PRODUCT_LABELS_FILE: Path = (Path(_env_file).parent if _env_file else Path.cwd()) / _get(
     "PRODUCT_LABELS_FILE", f"{DATA_DIRECTORY}/product_labels.csv"
 )
+
+# --- What the receipts do not say (dbt model dim_settings) ---------------------
+# Gift vouchers bought below their face value (works council, insurer...): 5 = 100 EUR of
+# vouchers paid 95. The till only shows the face value, so the saving is declared here.
+GIFT_VOUCHER_DISCOUNT_PERCENT: float = _number("GIFT_VOUCHER_DISCOUNT_PERCENT", 0, low=0, high=99)
+# People fed by these purchases, for the nutrition figures per person. 1.5 is accepted.
+HOUSEHOLD_SIZE: float = _number("HOUSEHOLD_SIZE", 1, low=0.5, high=20)
 
 # --- Assistant (Pydantic AI text-to-SQL over the DuckDB marts) ---------------
 # "provider:model". The provider decides who pays:

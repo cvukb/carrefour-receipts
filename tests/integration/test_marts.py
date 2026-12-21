@@ -151,6 +151,14 @@ def test_overview_keeps_unknown_loyalty_unknown(demo):
     ).fetchone() == (1, "2025-12")
 
 
+def test_vouchers_bought_at_a_discount_are_a_saving(demo):
+    paid, saved = demo.execute(
+        "select sum(voucher_payment), sum(voucher_saving) from mart_monthly_overview"
+    ).fetchone()
+    assert paid > 0
+    assert saved == pytest.approx(0.05 * paid, abs=0.2)  # rounded to the cent every month
+
+
 def test_forecast_starts_from_what_is_already_spent(demo):
     rows = demo.execute(
         """select horizon, expected, low, high, spent_so_far from mart_spend_forecast

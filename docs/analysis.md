@@ -35,6 +35,19 @@ The joint effect of price and quantity is shared equally between them (Bennet).
 `price` needs the same product in both years; `price_coverage` gives that share. Outside it,
 a price rise on a renamed product counts as `assortment`.
 
+## Savings — `mart_monthly_overview`
+
+The real discount rate adds three things of different natures, over the shelf price:
+
+- `immediate_discount`: checkout discounts, coupons and promo codes, read on the receipts;
+- `loyalty_burned`: cagnotte spent, read in the payments. What is *earned* is shown apart,
+  because it is only a promise, and it is unknown for some months;
+- `voucher_saving`: gift vouchers bought below their face value. The till cannot know, so
+  the rate is yours to declare: `GIFT_VOUCHER_DISCOUNT_PERCENT` in `.env` (0 by default).
+  It applies to every voucher of the history, in the month it was spent.
+
+`total_paid` keeps the vouchers at face value, as on the receipt.
+
 ## Forecast — `mart_spend_forecast`
 
 - **End of the month**: spent so far, plus the median of what past months still spent after

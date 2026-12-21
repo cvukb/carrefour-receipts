@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 from collections.abc import Callable
@@ -36,8 +37,10 @@ def _build(workdir: Path, source: Path) -> Path:
         env={
             **os.environ,
             "DUCKDB_PATH": str(db),
-            # Never the developer's own decisions file.
+            # Never the developer's own decisions file or settings.
             "PRODUCT_LABELS_FILE": str(workdir / "labels.csv"),
+            "GIFT_VOUCHER_DISCOUNT_PERCENT": "5",
+            "HOUSEHOLD_SIZE": "2",
         },
         capture_output=True,
         text=True,
@@ -60,4 +63,12 @@ def demo_db(tmp_path_factory: pytest.TempPathFactory, build_marts) -> Path:
 
     source = tmp_path_factory.mktemp("demo")
     generate(source)
+    return build_marts(source)
+
+
+@pytest.fixture(scope="session")
+def fixtures_db(tmp_path_factory: pytest.TempPathFactory, build_marts) -> Path:
+    """The handful of anonymised documents of ``tests/fixtures``: too few for any trend."""
+    source = tmp_path_factory.mktemp("fixtures")
+    shutil.copytree(REPO_ROOT / "tests" / "fixtures", source, dirs_exist_ok=True)
     return build_marts(source)

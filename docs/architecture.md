@@ -27,7 +27,7 @@ Data flows left to right; each stage is independently runnable.
 | **Load (EL)** | [elt/load.py](../src/carrefour_receipts_api/elt/load.py) (dlt) | `raw.*` tables in DuckDB |
 | **Transform (T)** | [transform/](../transform/) (dbt) | star schema + analytics marts |
 | **Process (Python in dbt)** | [categorization.py](../src/carrefour_receipts_api/categorization.py) | imported by the dbt Python model `dim_products` |
-| **Serve** | [dashboard/Dashboard.py](../src/carrefour_receipts_api/dashboard/Dashboard.py) (Streamlit) | interactive dashboard + NL [assistant](assistant.md) (text-to-SQL) |
+| **Serve** | [dashboard/Dashboard.py](../src/carrefour_receipts_api/dashboard/Dashboard.py) (Streamlit) | multi-page [dashboard](dashboard.md) + NL [assistant](assistant.md) (text-to-SQL) |
 
 ## Design choices
 

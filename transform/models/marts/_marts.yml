@@ -7,6 +7,16 @@ models:
       - name: date_day
         tests: [not_null, unique]
 
+  - name: dim_settings
+    description: "One row: what the receipts cannot tell and the reader declared in `.env`."
+    columns:
+      - name: gift_voucher_discount
+        description: "Discount on the face value of gift vouchers when bought: 0.05 = 5%."
+        tests: [not_null]
+      - name: household_size
+        description: "People fed by these purchases."
+        tests: [not_null]
+
   - name: dim_products
     description: '{{ doc("product_classification") }}'
     columns:

@@ -14,7 +14,7 @@ import streamlit as st
 from carrefour_receipts_api import config
 
 if find_spec("pydantic_ai") is None:  # dashboard-only install (e.g. the Docker image)
-    st.info("L'assistant n'est pas installé ici. Lance `make assistant`.")
+    st.info("L'assistant n'est pas installé ici. Lancez `make assistant`.")
     st.stop()
 
 from carrefour_receipts_api.assistant.agent import (  # noqa: E402
@@ -50,12 +50,8 @@ def _render(reply: AssistantReply) -> None:
                 st.dataframe(df, width="stretch", hide_index=True)
 
 
-st.set_page_config(page_title="Assistant", page_icon="💬", layout="wide")
-st.title("💬 Assistant")
+st.title("Assistant")
 
-if not Path(config.DUCKDB_PATH).exists():
-    st.warning(f"Aucune base `{config.DUCKDB_PATH}`. Lance d'abord `make build`, puis recharge.")
-    st.stop()
 if problem := config.assistant_problem():
     st.warning(problem)
     st.stop()
@@ -76,7 +72,7 @@ for asked, reply in turns:
     with st.chat_message("assistant"):
         _render(reply)
 
-question = st.chat_input("Pose une question sur tes courses")
+question = st.chat_input("Posez une question sur vos courses")
 if not turns and not question:
     question = st.pills("Exemples", SUGGESTIONS, label_visibility="collapsed")
 
