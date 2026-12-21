@@ -84,7 +84,7 @@ def quarterly_index(lines: pd.DataFrame) -> pd.DataFrame:
     level = _time_product_level(products, time, logs, share)
     draws = [
         _time_product_level(products, time, logs, share * weights[products])
-        for weights in _resampling(products.max() + 1)
+        for weights in _resampling(int(products.max()) + 1)
     ]
     low, high = np.nanpercentile(draws, INTERVAL, axis=0)
     return pd.DataFrame(
