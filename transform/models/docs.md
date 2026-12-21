@@ -82,8 +82,8 @@ Why the last 12 months cost more or less than the 12 before: price, quantity, as
 
 
 {% docs loyalty_operation_id %}
-Natural key of a fidélité operation (the API's `operationId`) — one shopping trip's
-cagnotte movement. The `/loyalty/transactions` endpoint exposes loyalty only at operation
+Key of a fidélité operation: the API's `operationId`, or, for the operations it sends
+without one (cagnotte spends), a `no-id-…` key built from their content. The `/loyalty/transactions` endpoint exposes loyalty only at operation
 level (date, store, earned, burned, canceled), with no per-item breakdown. The `loyalty`
 source is merged on the month `_id`, so DuckDB accumulates history across loads even though
 the live API only returns a rolling ~1-year window.
