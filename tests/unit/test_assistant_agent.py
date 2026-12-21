@@ -117,7 +117,8 @@ def test_subscription_mode_never_receives_api_credentials(db, tmp_path, monkeypa
     with pytest.raises(Exception):  # noqa: B017 - the fake executable always fails
         answer(build_agent(model, db), "?", db_path=db)
     assert dump.exists()
-    assert "secret" not in dump.read_text()
+    received = dump.read_text()
+    assert "sk-secret" not in received and "tok-secret" not in received
 
 
 @pytest.mark.parametrize(

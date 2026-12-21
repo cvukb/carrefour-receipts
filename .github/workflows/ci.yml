@@ -58,8 +58,8 @@ jobs:
           python-version: "3.13"
           enable-cache: true
 
-      - name: Install ELT + analysis dependencies (analysis = rapidfuzz/scipy for the Python dbt model)
-        run: uv sync --extra elt --extra analysis
+      - name: Install ELT dependencies
+        run: uv sync --extra elt
 
       - name: Load fixtures into DuckDB (dlt) — receipts + loyalty
         run: uv run python -m carrefour_receipts_api.elt.load --source tests/fixtures/receipts --loyalty tests/fixtures/loyalty --orders tests/fixtures/orders --dataset raw

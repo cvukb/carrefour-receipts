@@ -1,18 +1,19 @@
--- Monthly quantity KPIs per channel: kilograms of fruit/veg, total items, and rolling
--- consumption of hygiene/household-detergent items. Built over dim_month_spine × channels
--- so empty months are 0 and the rolling windows are correct within each channel.
+-- Monthly quantity KPIs per channel, built over dim_month_spine × channels so empty months
+-- are 0 and the rolling windows are correct within each channel.
 -- One row per (year_month, channel).
 --
--- Note: detergent *volume* (liters) is not derivable yet — the unit/volume isn't
--- parsed from labels — so this tracks item counts; liters is a future enhancement.
+-- `fruit_veg_kg` adds the scale weights and the pack sizes read in the labels; articles
+-- sold by the piece have neither and are missing from it.
 with monthly as (
     select
-        strftime(purchase_date, '%Y-%m') as year_month,
+        year_month,
         channel,
-        sum(case when subcategory in ('fruit', 'vegetable') then coalesce(weight, 0) else 0 end) as fruit_veg_kg,
-        sum(quantity)                                                                            as total_items,
-        sum(case when category = 'hygiene_beauty' then quantity else 0 end)                      as hygiene_items,
-        sum(case when subcategory in ('laundry', 'dishwashing', 'cleaning') then quantity else 0 end) as detergent_items
+        sum(net_grams) filter (
+            where subcategory like 'fruit%' or subcategory like 'vegetable%'
+        ) / 1000                                                                        as fruit_veg_kg,
+        sum(quantity)                                                                   as total_items,
+        sum(quantity) filter (where category = 'hygiene_beauty')                        as hygiene_items,
+        sum(quantity) filter (where subcategory in ('laundry', 'dishwashing', 'cleaning')) as detergent_items
     from {{ ref('int_purchase_lines') }}
     group by 1, 2
 ),

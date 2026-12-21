@@ -14,7 +14,7 @@ git clone <repo>
 cd carrefour_receipts
 
 # Install all extras needed for extraction + ELT + dbt + dashboard
-uv sync --extra elt --extra analysis --extra dashboard --extra scraping --extra api
+uv sync --extra elt --extra dashboard --extra scraping --extra api
 
 cp .env.example .env
 ```
@@ -161,10 +161,12 @@ Run steps **2 → 3 → 4** again. Key points:
 | Data | Behaviour on re-run |
 |---|---|
 | **Receipts** | Merged on `id` — updated in place, new ones added. Running twice = same result. |
-| **Loyalty** | Merged on a synthetic key — DuckDB accumulates across loads. **Don't delete `carrefour.duckdb` between runs** (except a deliberate full rebuild). |
+| **Loyalty** | Merged on the month — DuckDB accumulates across loads. **Don't delete `carrefour.duckdb` between runs** (except a deliberate full rebuild). |
 
-> Loyalty's API only returns the past ~12 months, so **re-extract at least once a year** to
-> keep the history continuous; older months already in DuckDB are preserved either way.
+> Loyalty's API only returns the most recent months (seven in the last extract, a year at
+> most), so **re-extract every six months** to keep the history continuous; older months
+> already in DuckDB are preserved either way, and months never extracted are completed from
+> the receipts ([how](processing.md#loyalty-over-the-whole-period)).
 > Receipts are unaffected (they accumulate regardless).
 
 Typical refresh:

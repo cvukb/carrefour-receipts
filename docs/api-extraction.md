@@ -104,10 +104,11 @@ extractor from the **same IP** used to load the site.
 > loader flattens each order in Python first (one record per line); see the loyalty/orders
 > merge keys in [processing.md](processing.md).
 
-> **Loyalty's rolling 1-year window.** The loyalty endpoint only returns roughly the last
-> year, so each extract is a moving snapshot, not the full history. The loader absorbs this by
-> merging into DuckDB rather than replacing — see the loyalty merge key in
-> [processing.md](processing.md).
+> **Loyalty's rolling window.** The loyalty endpoint only returns the most recent months
+> (seven in the last extract, a year at most), so each extract is a moving snapshot, not the
+> full history. The loader merges into DuckDB rather than replacing, and the marts complete
+> the missing months from the receipts: see [processing.md](processing.md). A month that
+> comes back empty is not saved, because nothing tells "no operation" from "too old".
 
 ## Running it
 
@@ -128,8 +129,8 @@ The receipt, loyalty and order JSON files are the input to the ELT loader. See
 
 - **Receipts**: `id` (`gln_dateKey_receiptNumber`), `dateKey`, store, totals, plus nested
   arrays — products, VATs, payment splits, coupons — which dlt unnests into child tables.
-- **Loyalty**: one document per month (`_id` = `YYYYMM`) with a `history` array; each line
-  has `date`, `itemLabel`, `earned`, `burned`, `itemRd` (item discount), `loyaltyOperation`.
+- **Loyalty**: one document per month (`_id` = `YYYYMM`) with a `history` array; each entry
+  is one operation: `operationId`, `date`, `store`, `earned`, `burned` (negative), `canceled`.
   dlt unnests `history` into the `loyalty__history` child table.
 - **Orders (Drive)**: one document per order (`orderNumber`), with header (date, totals,
   slot, `paymentInfos`) and `productList.categories[].products[]` lines; the price sits under

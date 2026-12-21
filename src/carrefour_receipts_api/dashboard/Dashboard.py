@@ -57,7 +57,7 @@ MARTS = {
     "category_insights": "mart_category_insights",
     "product_prices": "mart_product_prices",
     "quantities": "mart_quantities",
-    "loyalty_savings": "mart_loyalty_savings",
+    "loyalty": "mart_loyalty_coverage",
 }
 
 
@@ -136,7 +136,7 @@ def main() -> None:
     categories = load_mart(MARTS["category_insights"], db_path)
     prices = load_mart(MARTS["product_prices"], db_path)
     quantities = load_mart(MARTS["quantities"], db_path)
-    loyalty = load_mart(MARTS["loyalty_savings"], db_path)
+    loyalty = load_mart(MARTS["loyalty"], db_path)
 
     # --- Filtres latéraux ---------------------------------------------------
     all_months = sorted(spend["year_month"].dropna().unique().tolist())
@@ -170,13 +170,10 @@ def main() -> None:
         sel_months,
     )
 
-    # Loyalty (fidélité) savings are the store programme only — no Drive, no channel.
+    # One cagnotte for both channels. Months without information are NULL: never shown as 0.
     loyalty_f = _filter_year_month(loyalty, sel_years, sel_months) if not loyalty.empty else loyalty
-    loyalty_earned = (
-        0.0
-        if sel_channel == "drive" or loyalty_f.empty
-        else float(loyalty_f["loyalty_savings"].sum())
-    )
+    unknown_months = 0 if loyalty_f.empty else int(loyalty_f["earned_amount"].isna().sum())
+    loyalty_earned = 0.0 if loyalty_f.empty else float(loyalty_f["earned_amount"].sum())
 
     # --- KPI headline -------------------------------------------------------
     gross = spend_f["total_before_immediate_discount"].sum()
@@ -207,17 +204,17 @@ def main() -> None:
     savings = spend_f.groupby("year_month", as_index=False)[["immediate_discount"]].sum()
     if not loyalty_f.empty:
         savings = savings.merge(
-            loyalty_f[["year_month", "loyalty_savings"]], on="year_month", how="outer"
+            loyalty_f[["year_month", "earned_amount"]], on="year_month", how="outer"
         )
-    savings = savings.fillna(0.0).sort_values("year_month")
-    value_vars = [c for c in ("immediate_discount", "loyalty_savings") if c in savings]
+    savings = savings.sort_values("year_month")
+    value_vars = [c for c in ("immediate_discount", "earned_amount") if c in savings]
     savings_long = savings.melt(
         id_vars="year_month", value_vars=value_vars, var_name="kind", value_name="amount"
     )
     st.bar_chart(savings_long, x="year_month", y="amount", color="kind")
     st.caption(
-        "La cagnotte fidélité correspond au programme en magasin (points + remises produits) ; "
-        "elle est indépendante du filtre canal."
+        "La cagnotte est commune au magasin et au Drive : le filtre canal ne s'y applique pas. "
+        f"Cagnotte gagnée inconnue pour {unknown_months} mois de la période (non comptés)."
     )
 
     # --- Répartition par catégorie ------------------------------------------

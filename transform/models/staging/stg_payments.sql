@@ -1,17 +1,20 @@
--- Payment splits per receipt (card, loyalty wallet, vouchers...).
+-- Payment splits per receipt (card, loyalty wallet, vouchers...). Negative on returns.
 with payments as (
-    select * from {{ source('raw', 'receipts__attributes__payment_info') }}
-),
-
-receipts as (
-    select * from {{ source('raw', 'receipts') }}
+    {{ raw_table('receipts__attributes__payment_info', {
+        '_dlt_parent_id': 'varchar',
+        'choice': 'varchar',
+        'type': 'varchar',
+        'amount': 'double',
+    }) }}
 )
 
 select
-    r.id          as receipt_id,
-    p.choice      as payment_choice,
-    p.type        as payment_type_code,
-    p.amount      as payment_amount
+    r.receipt_id,
+    r.receipt_date,
+    p.choice                            as payment_choice,
+    p.type                              as payment_type_code,
+    {{ payment_method('p.choice') }}    as payment_method,
+    p.amount                            as payment_amount
 from payments p
-inner join receipts r
-    on p._dlt_parent_id = r._dlt_id
+inner join {{ ref('stg_receipts') }} r
+    on p._dlt_parent_id = r.receipt_dlt_key

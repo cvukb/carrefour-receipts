@@ -1,0 +1,3706 @@
+keyword,subcategory,priority
+fraise,fruit_berry,0
+framboise,fruit_berry,0
+myrtille,fruit_berry,0
+mure,fruit_berry,0
+groseille,fruit_berry,0
+cranberry,fruit_berry,0
+fruit rouge,fruit_berry,0
+cerise,fruit_berry,0
+airelle,fruit_berry,0
+goji,fruit_berry,0
+pomme,fruit,0
+poire,fruit,0
+banane,fruit,0
+orange,fruit,0
+clementine,fruit,0
+mandarine,fruit,0
+citron,fruit,0
+pamplemousse,fruit,0
+pomelo,fruit,0
+kiwi,fruit,0
+ananas,fruit,0
+mangue,fruit,0
+melon,fruit,0
+pasteque,fruit,0
+peche,fruit,0
+nectarine,fruit,0
+abricot,fruit,0
+prune,fruit,0
+figue,fruit,0
+grenade,fruit,0
+litchi,fruit,0
+papaye,fruit,0
+passion,fruit,0
+kaki,fruit,0
+coing,fruit,0
+avocat,fruit,0
+nashi,fruit,0
+brugnon,fruit,0
+mirabelle,fruit,0
+rhubarbe,fruit,0
+physalis,fruit,0
+coco noix,fruit,0
+bico,fruit,0
+goldkiwi,fruit,0
+datte fraiche,fruit,0
+raisin sec,fruit_dried,0
+abricot sec,fruit_dried,0
+pruneau,fruit_dried,0
+datte,fruit_dried,0
+figue seche,fruit_dried,0
+fruit sec,fruit_dried,0
+banane sechee,fruit_dried,0
+cranberry sechee,fruit_dried,0
+mangue sechee,fruit_dried,0
+raisin blond,fruit_dried,1
+raisin golden,fruit_dried,0
+compote,fruit_processed,1
+compotee,fruit_processed,0
+fruit sirop,fruit_processed,1
+puree pomme,fruit_processed,0
+puree fruit,fruit_processed,0
+gourde,fruit_processed,0
+pom potes,fruit_processed,0
+andros,fruit_processed,-1
+materne,fruit_processed,-1
+saint mamet,fruit_processed,-1
+st mamet,fruit_processed,-1
+cocktail fruit,fruit_processed,0
+dessert fruit,fruit_processed,0
+ananas tranche,fruit_processed,0
+peche sirop,fruit_processed,0
+poire sirop,fruit_processed,0
+chou,vegetable_cruciferous,0
+brocoli,vegetable_cruciferous,0
+choux bruxelles,vegetable_cruciferous,0
+chou fleur,vegetable_cruciferous,0
+chou rouge,vegetable_cruciferous,0
+chou blanc,vegetable_cruciferous,0
+chou vert,vegetable_cruciferous,0
+chou kale,vegetable_cruciferous,0
+kale,vegetable_cruciferous,0
+pak choi,vegetable_cruciferous,0
+romanesco,vegetable_cruciferous,0
+navet,vegetable_cruciferous,0
+radis,vegetable_cruciferous,0
+roquette,vegetable_cruciferous,0
+cresson,vegetable_cruciferous,0
+rutabaga,vegetable_cruciferous,0
+choucroute crue,vegetable_cruciferous,0
+raifort,vegetable_cruciferous,0
+chou chinois,vegetable_cruciferous,0
+chou rave,vegetable_cruciferous,0
+coeur choux,vegetable_cruciferous,0
+salade,vegetable_leafy,0
+laitue,vegetable_leafy,0
+batavia,vegetable_leafy,0
+epinard,vegetable_leafy,0
+mache,vegetable_leafy,0
+feuille chene,vegetable_leafy,0
+iceberg,vegetable_leafy,0
+romaine,vegetable_leafy,0
+scarole,vegetable_leafy,0
+frisee,vegetable_leafy,0
+endive,vegetable_leafy,0
+blette,vegetable_leafy,0
+mesclun,vegetable_leafy,0
+jeune pousse,vegetable_leafy,0
+sucrine,vegetable_leafy,0
+oseille,vegetable_leafy,0
+pissenlit,vegetable_leafy,0
+trevise,vegetable_leafy,0
+lollo,vegetable_leafy,0
+chicoree frisee,vegetable_leafy,0
+legume,vegetable,0
+tomate,vegetable,0
+tomate cerise,vegetable,0
+tom cerise,vegetable,0
+tom grappe,vegetable,0
+tomate grappe,vegetable,0
+carotte,vegetable,0
+courgette,vegetable,0
+aubergine,vegetable,0
+poivron,vegetable,0
+concombre,vegetable,0
+oignon,vegetable,0
+oign,vegetable,0
+echalote,vegetable,0
+echalot,vegetable,0
+ail,vegetable,0
+poireau,vegetable,0
+champignon,vegetable,0
+champ,vegetable,0
+haricot vert,vegetable,0
+haricot beurre,vegetable,0
+har vert,vegetable,0
+petit pois,vegetable,0
+pois carotte,vegetable,0
+macedoine,vegetable,0
+ratatouille,vegetable,0
+poelee,vegetable,0
+betterave,vegetable,0
+celeri,vegetable,0
+fenouil,vegetable,0
+asperge,vegetable,0
+artichaut,vegetable,0
+potiron,vegetable,0
+potimarron,vegetable,0
+butternut,vegetable,0
+courge,vegetable,0
+citrouille,vegetable,0
+patate douce,vegetable,0
+manioc,vegetable,0
+mais,vegetable,0
+mais doux,vegetable,0
+panais,vegetable,0
+topinambour,vegetable,0
+salsifi,vegetable,0
+julienne legume,vegetable,0
+printaniere,vegetable,0
+jardiniere,vegetable,0
+coeur palmier,vegetable,0
+pousse bambou,vegetable,0
+germe soja,vegetable,0
+pousse soja,vegetable,0
+soja frais,vegetable,0
+gombo,vegetable,0
+chataigne,vegetable,0
+igname,vegetable,0
+bonduelle,vegetable,-1
+cassegrain,vegetable,-1
+daucy,vegetable,-1
+pickles,vegetable,0
+ciboule,vegetable,0
+cebette,vegetable,0
+champ paris,vegetable,0
+girolle,vegetable,0
+cepe,vegetable,0
+pleurote,vegetable,0
+shiitake,vegetable,0
+flageolet vert,vegetable,0
+pois gourmand,vegetable,0
+pomme terre,potato,0
+pdt,potato,0
+p terre,potato,0
+frite,potato,0
+rosti,potato,0
+roesti,potato,0
+pomme dauphine,potato,0
+pomme noisette,potato,0
+puree mousline,potato,0
+mousline,potato,0
+gnocchi,potato,0
+potatoe,potato,0
+grenaille,potato,0
+puree flocon,potato,0
+pomme duchesse,potato,0
+croquette pdt,potato,0
+allumette surgelee,potato,0
+pommes sautees,potato,0
+country potatoes,potato,0
+lentille,legume,0
+pois chiche,legume,0
+haricot rouge,legume,0
+haricot blanc,legume,0
+har rouge,legume,0
+har blanc,legume,0
+haricot sec,legume,0
+flageolet,legume,0
+feve,legume,0
+pois casse,legume,0
+houmous,legume,0
+houmou,legume,0
+hummus,legume,0
+tofu,legume,0
+tempeh,legume,0
+edamame,legume,0
+haricot mungo,legume,0
+haricot noir,legume,0
+soja texture,legume,0
+lupin,legume,0
+coco paimpol,legume,0
+mogette,legume,0
+falafel,legume,0
+proteine soja,legume,0
+amande,nuts_seeds,-1
+noisette,nuts_seeds,-1
+cajou,nuts_seeds,0
+pistache,nuts_seeds,0
+cacahuete,nuts_seeds,0
+cacahuette,nuts_seeds,0
+arachide,nuts_seeds,0
+pignon,nuts_seeds,0
+noix cajou,nuts_seeds,0
+noix pecan,nuts_seeds,0
+pecan,nuts_seeds,0
+macadamia,nuts_seeds,0
+graine,nuts_seeds,0
+graine tournesol,nuts_seeds,0
+graine courge,nuts_seeds,0
+chia,nuts_seeds,0
+sesame,nuts_seeds,0
+melange noix,nuts_seeds,0
+fruit coque,nuts_seeds,0
+cerneau,nuts_seeds,0
+puree amande,nuts_seeds,1
+beurre cacahuete,nuts_seeds,1
+beurre cacahuette,nuts_seeds,1
+melange exotique,nuts_seeds,0
+melange graine,nuts_seeds,0
+cocktail noix,nuts_seeds,0
+graine lin,flaxseed,0
+lin brun,flaxseed,0
+lin dore,flaxseed,0
+lin moulu,flaxseed,0
+persil,herb_spice,0
+coriandre,herb_spice,0
+basilic,herb_spice,0
+ciboulette,herb_spice,0
+aneth,herb_spice,0
+estragon,herb_spice,0
+thym,herb_spice,0
+laurier,herb_spice,0
+romarin,herb_spice,0
+origan,herb_spice,0
+herbe provence,herb_spice,0
+herbe,herb_spice,0
+curry,herb_spice,0
+curcuma,herb_spice,0
+cumin,herb_spice,0
+paprika,herb_spice,0
+cannelle,herb_spice,0
+muscade,herb_spice,0
+gingembre moulu,herb_spice,0
+poivre,herb_spice,0
+safran,herb_spice,0
+epice,herb_spice,0
+piment espelette,herb_spice,0
+piment cayenne,herb_spice,0
+cardamome,herb_spice,0
+girofle,herb_spice,0
+ras hanout,herb_spice,0
+quatre epices,herb_spice,0
+colombo,herb_spice,0
+ducros,herb_spice,-1
+melange epice,herb_spice,0
+ail semoule,herb_spice,0
+badiane,herb_spice,0
+anis,herb_spice,0
+sumac,herb_spice,0
+zaatar,herb_spice,0
+fenugrec,herb_spice,0
+vanille gousse,herb_spice,0
+gousse vanille,herb_spice,0
+citronnelle,herb_spice,0
+garam masala,herb_spice,0
+riz complet,grain_whole,1
+pate complete,grain_whole,1
+spaghetti complet,grain_whole,1
+farine complete,grain_whole,1
+semoule complete,grain_whole,1
+quinoa,grain_whole,0
+boulgour,grain_whole,0
+boulgo,grain_whole,0
+avoine,grain_whole,0
+flocon avoine,grain_whole,0
+sarrasin,grain_whole,0
+epeautre,grain_whole,0
+millet,grain_whole,0
+orge perle,grain_whole,0
+ble complet,grain_whole,0
+son avoine,grain_whole,0
+son ble,grain_whole,0
+riz sauvage,grain_whole,0
+fonio,grain_whole,0
+muesli sans sucre,grain_whole,0
+polenta complete,grain_whole,0
+pop corn mais,grain_whole,0
+penne complete,grain_whole,0
+riz,grain_refined,0
+pates,grain_refined,0
+spaghetti,grain_refined,0
+spaghettini,grain_refined,0
+coquillette,grain_refined,0
+penne,grain_refined,0
+fusilli,grain_refined,0
+farfalle,grain_refined,0
+tagliatelle,grain_refined,0
+macaroni,grain_refined,0
+linguine,grain_refined,0
+nouille,grain_refined,0
+vermicelle,grain_refined,0
+vermicel,grain_refined,0
+ravioli sec,grain_refined,0
+lasagne feuille,grain_refined,0
+lasagne sec,grain_refined,0
+semoule,grain_refined,0
+farine,grain_refined,0
+polenta,grain_refined,0
+maizena,grain_refined,0
+fecule,grain_refined,0
+ble tendre,grain_refined,0
+ebly,grain_refined,0
+ble precuit,grain_refined,0
+torti,grain_refined,0
+tortis,grain_refined,0
+cannelloni,grain_refined,0
+conchiglie,grain_refined,0
+rigatoni,grain_refined,0
+pates fraiche,grain_refined,0
+galette riz,grain_refined,0
+feuille riz,grain_refined,0
+panzani,grain_refined,-1
+barilla,grain_refined,-1
+lustucru,grain_refined,-1
+rummo,grain_refined,-1
+tilda,grain_refined,-1
+taureau aile,grain_refined,-1
+nouille chinoise,grain_refined,0
+udon,grain_refined,0
+soba,grain_refined,0
+ramen nature,grain_refined,0
+chapelure,grain_refined,0
+tapioca,grain_refined,0
+papillon,grain_refined,0
+mezze,grain_refined,0
+serpentini,grain_refined,0
+crozet,grain_refined,0
+vermicelle riz,grain_refined,0
+capellini,grain_refined,0
+orecchiette,grain_refined,0
+tortiglioni,grain_refined,0
+fettuccine,grain_refined,0
+alphabet,grain_refined,0
+pain complet,bread_whole,1
+pain cereale,bread_whole,1
+pain integral,bread_whole,1
+pain seigle,bread_whole,1
+pain mie complet,bread_whole,1
+mie complet,bread_whole,1
+pain graine,bread_whole,1
+pain lin,bread_whole,1
+wasa,bread_whole,1
+pain noir,bread_whole,1
+mie cereale,bread_whole,1
+pain son,bread_whole,1
+cracotte complet,bread_whole,1
+tartine complet,bread_whole,1
+pain suedois,bread_whole,1
+baguette cereale,bread_whole,1
+pain nordique,bread_whole,1
+pain avoine,bread_whole,1
+toast complet,bread_whole,1
+grillette complet,bread_whole,1
+pain,bread,0
+pain mie,bread,0
+mie,bread,0
+baguette,bread,0
+flute,bread,0
+ficelle,bread,0
+boule pain,bread,0
+pain campagne,bread,0
+campagne,bread,0
+burger,bread,0
+pain burger,bread,0
+pain hot dog,bread,0
+brioche burger,bread,0
+wrap,bread,0
+tortilla,bread,0
+pita,bread,0
+naan,bread,0
+blini,bread,0
+biscotte,bread,0
+toast,bread,0
+cracotte,bread,0
+pain grille,bread,0
+sandwich pain,bread,0
+bagel,bread,0
+ciabatta,bread,0
+focaccia,bread,0
+fougasse,bread,0
+crouton,bread,0
+american sandwich,bread,0
+ameri sandw,bread,0
+harrys,bread,-1
+jacquet,bread,-1
+heudebert,bread,-1
+pain chapelure,bread,0
+petit pain,bread,0
+pave campagne,bread,0
+pain blanc,bread,0
+faluche,bread,0
+muffin anglais,bread,0
+galette mais,bread,0
+pains precuit,bread,0
+grissini,bread,0
+batard,bread,0
+extra moelleux,bread,0
+grand toast,bread,0
+muesli,breakfast_cereal,0
+granola,breakfast_cereal,0
+corn flakes,breakfast_cereal,0
+cornflakes,breakfast_cereal,0
+special k,breakfast_cereal,0
+chocapic,breakfast_cereal,0
+cheerios,breakfast_cereal,0
+frosties,breakfast_cereal,0
+kelloggs,breakfast_cereal,-1
+kellogg,breakfast_cereal,-1
+nesquik cereal,breakfast_cereal,-1
+lion cereal,breakfast_cereal,0
+country crisp,breakfast_cereal,0
+tresor,breakfast_cereal,0
+smacks,breakfast_cereal,0
+golden graham,breakfast_cereal,0
+crunch cereal,breakfast_cereal,0
+petales,breakfast_cereal,0
+ble souffle,breakfast_cereal,0
+riz souffle,breakfast_cereal,0
+fitness,breakfast_cereal,0
+cruesli,breakfast_cereal,0
+jordans,breakfast_cereal,0
+weetabix,breakfast_cereal,0
+miel pops,breakfast_cereal,0
+cookie crisp,breakfast_cereal,0
+biscuit,pastry,0
+gateau,pastry,0
+madeleine,pastry,0
+cookie,pastry,0
+brioche,pastry,0
+tresse,pastry,0
+croissant,pastry,0
+pain chocolat,pastry,0
+pain choco,pastry,0
+chocolatine,pastry,0
+pain raisin,pastry,0
+pain lait,pastry,0
+viennoiserie,pastry,0
+chausson pomme,pastry,0
+tarte,pastry,0
+tartelette,pastry,0
+quatre quart,pastry,0
+4 quart,pastry,0
+cake,pastry,0
+muffin,pastry,0
+brownie,pastry,0
+donut,pastry,0
+beignet,pastry,0
+beigne,pastry,0
+gaufre,pastry,0
+gaufrette,pastry,0
+crepe,pastry,0
+crepe sucree,pastry,0
+pancake,pastry,0
+speculoos,pastry,0
+sable,pastry,0
+palmier,pastry,0
+palet,pastry,0
+petit beurre,pastry,0
+galette bretonne,pastry,0
+galette roi,pastry,0
+galette frangipane,pastry,0
+frangipane,pastry,0
+galette pur beurre,pastry,0
+buche,pastry,0
+eclair,pastry,0
+choux creme,pastry,0
+chouquette,pastry,0
+macaron,pastry,0
+meringue,pastry,0
+financier,pastry,0
+boudoir,pastry,0
+langue chat,pastry,0
+cigarette russe,pastry,0
+congolais,pastry,0
+rocher coco,pastry,0
+panettone,pastry,0
+pain epice,pastry,0
+napolitain,pastry,0
+savane,pastry,0
+oreo,pastry,0
+barquette,pastry,0
+barq fraise,pastry,0
+lu,pastry,-1
+bn,pastry,-1
+st michel,pastry,-1
+saint michel,pastry,-1
+bonne maman gateau,pastry,-1
+pepito,pastry,-1
+granola lu,pastry,-1
+prince,pastry,-1
+delichoc,pastry,-1
+milka biscuit,pastry,-1
+flan patissier,pastry,0
+flan nature,pastry,0
+millefeuille,pastry,0
+paris brest,pastry,0
+far breton,pastry,0
+kouign,pastry,0
+cannele,pastry,0
+barre cereale,pastry,0
+barre,pastry,0
+pate brisee,pastry,0
+pate feuilletee,pastry,0
+pate sablee,pastry,0
+pate pizza,pastry,0
+patisserie,pastry,0
+pitch,pastry,-1
+pasquier,pastry,-1
+doowap,pastry,0
+marbre,pastry,0
+charlotte,pastry,0
+tiramisu gateau,pastry,0
+opera,pastry,0
+royal chocolat,pastry,0
+entremet,pastry,0
+fondant,pastry,0
+moelleux,pastry,0
+sprits,pastry,0
+petit ecolier,pastry,0
+petit dejeuner belvita,pastry,-1
+belvita,pastry,0
+oursons,pastry,0
+craquant,pastry,0
+finger,pastry,0
+mikado,pastry,0
+dejeunette,pastry,0
+croustade,pastry,0
+fraisier,pastry,0
+trianon,pastry,0
+savarin,pastry,0
+churros,pastry,0
+nonnette,pastry,0
+croustillant,pastry,0
+bonne maman madeleine,pastry,-1
+feuillete sucre,pastry,0
+rose sable,pastry,0
+tuile,pastry,0
+bugne,pastry,0
+oreillette,pastry,0
+barre minceur,pastry,0
+biscotti,pastry,0
+quatre-quarts,pastry,0
+boeuf,meat_red,0
+bf,meat_red,0
+vbf,meat_red,0
+veau,meat_red,0
+porc,meat_red,0
+agneau,meat_red,0
+steak,meat_red,0
+steack,meat_red,0
+stk,meat_red,0
+steak hache,meat_red,0
+stk hach,meat_red,0
+steak hach,meat_red,0
+haches,meat_red,0
+bavette,meat_red,0
+entrecote,meat_red,0
+faux filet,meat_red,0
+rumsteck,meat_red,0
+roti boeuf,meat_red,0
+roti porc,meat_red,0
+roti veau,meat_red,0
+cote porc,meat_red,0
+cote agneau,meat_red,0
+gigot,meat_red,0
+escalope veau,meat_red,0
+bourguignon,meat_red,0
+pot feu,meat_red,0
+blanquette,meat_red,0
+osso,meat_red,0
+echine,meat_red,0
+travers,meat_red,0
+ribs,meat_red,0
+palette,meat_red,0
+filet mignon,meat_red,0
+epaule agneau,meat_red,0
+foie veau,meat_red,0
+foie genisse,meat_red,0
+langue boeuf,meat_red,0
+joue boeuf,meat_red,0
+paleron,meat_red,0
+gite,meat_red,0
+araignee,meat_red,0
+onglet,meat_red,0
+viande,meat_red,0
+viande hachee,meat_red,0
+charal,meat_red,-1
+bigard,meat_red,-1
+souris agneau,meat_red,0
+collier agneau,meat_red,0
+brochette boeuf,meat_red,0
+brochette agneau,meat_red,0
+tournedos,meat_red,0
+cheval,meat_red,0
+lapin,meat_red,0
+saute porc,meat_red,0
+saute veau,meat_red,0
+saute agneau,meat_red,0
+jarret,meat_red,0
+carpaccio,meat_red,0
+boulette boeuf,meat_red,0
+fondue bourguignonne,meat_red,0
+chevreau,meat_red,0
+biche,meat_red,0
+sanglier,meat_red,0
+cotelette,meat_red,0
+plat cote,meat_red,0
+macreuse,meat_red,0
+rognon,meat_red,0
+tripes,meat_red,0
+poitrine porc,meat_red,0
+poulet,poultry,0
+plt,poultry,0
+dinde,poultry,0
+volaille,poultry,0
+canard,poultry,0
+magret,poultry,0
+pintade,poultry,0
+chapon,poultry,0
+cuisse poulet,poultry,0
+filet poulet,poultry,0
+escalope dinde,poultry,0
+aiguillette poulet,poultry,0
+aiguillette,poultry,0
+poule,poultry,0
+caille,poultry,0
+coquelet,poultry,0
+manchon,poultry,0
+aile poulet,poultry,0
+cuisse canard,poultry,0
+pilon,poultry,0
+roti dinde,poultry,0
+oie,poultry,0
+poularde,poultry,0
+gesier,poultry,0
+loue,poultry,-1
+maitre coq,poultry,-1
+le gaulois,poultry,-1
+foie volaille,poultry,0
+haut cuisse,poultry,0
+ht cuisse,poultry,0
+jambon,processed_meat,0
+jamb,processed_meat,0
+saucisson,processed_meat,0
+sauciss,processed_meat,0
+saucisse,processed_meat,0
+chipolata,processed_meat,0
+merguez,processed_meat,0
+knack,processed_meat,0
+francfort,processed_meat,0
+strasbourg,processed_meat,0
+lardon,processed_meat,0
+lard,processed_meat,0
+bacon,processed_meat,0
+pate campagne,processed_meat,0
+pate foie,processed_meat,0
+rillette,processed_meat,0
+rillet,processed_meat,0
+terrine,processed_meat,0
+mousse canard,processed_meat,0
+mouss canard,processed_meat,0
+foie gras,processed_meat,0
+boudin,processed_meat,0
+andouille,processed_meat,0
+andouillette,processed_meat,0
+chorizo,processed_meat,0
+salami,processed_meat,0
+mortadelle,processed_meat,0
+rosette,processed_meat,0
+coppa,processed_meat,0
+pancetta,processed_meat,0
+bresaola,processed_meat,0
+viande grison,processed_meat,0
+cervelas,processed_meat,0
+blanc poulet,processed_meat,0
+bl poulet,processed_meat,0
+blanc dinde,processed_meat,0
+bl dinde,processed_meat,0
+filet dinde fume,processed_meat,0
+poitrine fumee,processed_meat,0
+cordon bleu,processed_meat,0
+nugget,processed_meat,0
+croq jambon,processed_meat,0
+fleury michon,processed_meat,-1
+herta,processed_meat,-1
+madrange,processed_meat,-1
+cochonou,processed_meat,-1
+justin bridou,processed_meat,-1
+henaff,processed_meat,-1
+jambonneau,processed_meat,0
+museau,processed_meat,0
+fromage tete,processed_meat,0
+saucisse toulouse,processed_meat,0
+toulouse,processed_meat,0
+grillad,processed_meat,0
+crepinette,processed_meat,0
+confit canard,processed_meat,0
+confit foie,processed_meat,0
+charcuterie,processed_meat,0
+speck,processed_meat,0
+serrano,processed_meat,0
+parme,processed_meat,0
+galantine,processed_meat,0
+quenelle volaille,processed_meat,0
+quenelle,processed_meat,0
+aiguillette panee,processed_meat,0
+poulet pane,processed_meat,0
+pane poulet,processed_meat,0
+escalope panee,processed_meat,0
+pane dinde,processed_meat,0
+cot fume,processed_meat,0
+saucisse seche,processed_meat,0
+fuet,processed_meat,0
+chiffonnade,processed_meat,0
+all pork,processed_meat,0
+pepperoni,processed_meat,0
+poulet roti tranche,processed_meat,0
+dinde fumee,processed_meat,0
+allumette fumee,processed_meat,0
+allumette lardon,processed_meat,0
+allum lardon,processed_meat,0
+tranche jambon,processed_meat,0
+poisson,fish,0
+saumon,fish,0
+thon,fish,0
+cabillaud,fish,0
+cabil,fish,0
+colin,fish,0
+merlu,fish,0
+lieu,fish,0
+sole,fish,0
+truite,fish,0
+sardine,fish,0
+maquereau,fish,0
+hareng,fish,0
+anchois,fish,0
+dorade,fish,0
+daurade,fish,0
+bar,fish,0
+lotte,fish,0
+limande,fish,0
+eglefin,fish,0
+merlan,fish,0
+sar,fish,0
+raie,fish,0
+rouget,fish,0
+fletan,fish,0
+turbot,fish,0
+crevette,fish,0
+crev,fish,0
+huitre,fish,0
+coquille st jacques,fish,0
+st jacques,fish,0
+saint jacques,fish,0
+noix st jacques,fish,0
+calamar,fish,0
+encornet,fish,0
+seiche,fish,0
+poulpe,fish,0
+crabe,fish,0
+homard,fish,0
+langoustine,fish,0
+gambas,fish,0
+bulot,fish,0
+surimi,fish,0
+tarama,fish,0
+oeuf lump,fish,0
+oeuf saumon,fish,0
+oeuf truite,fish,0
+caviar,fish,0
+morue,fish,0
+panga,fish,0
+tilapia,fish,0
+espadon,fish,0
+fruit mer,fish,0
+filet poisson,fish,0
+poisson pane,fish,0
+batonnet poisson,fish,0
+petit navire,fish,-1
+saupiquet,fish,-1
+connetable,fish,-1
+labeyrie saumon,fish,-1
+findus poisson,fish,-1
+palourde,fish,0
+bigorneau,fish,0
+escargot,fish,0
+soupe poisson,fish,0
+perche,fish,0
+sandre,fish,0
+carpe,fish,0
+bouquet,fish,0
+roussette,fish,0
+bloc surimi,fish,0
+coraya,fish,0
+filet sole,fish,0
+rillette thon,fish,0
+rillette saumon,fish,0
+surim,fish,0
+emiette thon,fish,0
+miette thon,fish,0
+oeuf,egg,0
+oeuf plein air,egg,0
+oeuf sol,egg,1
+oeuf bio,egg,1
+oeuf frais,egg,1
+oeuf djp,egg,1
+oeuf moyen,egg,1
+oeuf gros,egg,1
+lait,milk,0
+lt demi ecreme,milk,0
+lait demi,milk,0
+lactel,milk,-1
+candia,milk,-1
+lait ecreme,milk,0
+lait entier,milk,0
+lait concentre,milk,0
+lait poudre,milk,0
+lait fermente,milk,0
+lait ribot,milk,0
+matin leger,milk,0
+ml lactel,milk,0
+gloria,milk,0
+grandlait,milk,-1
+viva,milk,-1
+yaourt,yogurt,0
+yaourt nature,yogurt,0
+yog,yogurt,0
+yag,yogurt,0
+yt,yogurt,0
+skyr,yogurt,0
+fromage blanc,yogurt,0
+petit suisse,yogurt,0
+ptit suisse,yogurt,0
+faisselle,yogurt,0
+fage,yogurt,0
+danone,yogurt,0
+activia,yogurt,0
+yoplait,yogurt,-1
+perle lait,yogurt,1
+danette yaourt,yogurt,-1
+velout nature,yogurt,0
+veloute nature,yogurt,0
+veloute fruit,yogurt,0
+veloute fruix,yogurt,0
+kefir,yogurt,0
+actimel,yogurt,0
+yop,yogurt,0
+vrai yaourt,yogurt,-1
+brasse nature,yogurt,0
+brasse fruit,yogurt,0
+panier yoplait,yogurt,0
+petit filous,yogurt,0
+calin,yogurt,-1
+taillefine,yogurt,0
+pdl,yogurt,0
+perle,yogurt,0
+oikos,yogurt,-1
+grec,yogurt,0
+danio,yogurt,-1
+fjord,yogurt,0
+laban,yogurt,0
+gervais,yogurt,-1
+0 pan,yogurt,0
+la laitiere yaourt,yogurt,-1
+velout,yogurt,-1
+fromage,cheese,0
+from,cheese,0
+comte,cheese,0
+emmental,cheese,0
+emment,cheese,0
+gruyere,cheese,0
+gruy,cheese,0
+camembert,cheese,0
+brie,cheese,0
+roquefort,cheese,0
+chevre,cheese,0
+buche chevre,cheese,0
+buche chev,cheese,0
+mozzarella,cheese,0
+mozza,cheese,0
+mozzare,cheese,0
+parmesan,cheese,0
+parmig,cheese,0
+parmigiano,cheese,0
+grana,cheese,0
+feta,cheese,0
+reblochon,cheese,0
+raclette,cheese,0
+raclet,cheese,0
+cantal,cheese,0
+cheddar,cheese,0
+gouda,cheese,0
+edam,cheese,0
+maasdam,cheese,0
+mimolette,cheese,0
+tomme,cheese,0
+saint nectaire,cheese,0
+st nectaire,cheese,0
+morbier,cheese,0
+munster,cheese,0
+bleu,cheese,0
+bleu auvergne,cheese,0
+fourme,cheese,0
+coulommiers,cheese,0
+ricotta,cheese,0
+mascarpone,cheese,0
+burrata,cheese,0
+boursin,cheese,0
+kiri,cheese,0
+vache qui rit,cheese,0
+vqr,cheese,0
+babybel,cheese,0
+president,cheese,-1
+caprice dieux,cheese,0
+saint moret,cheese,0
+st moret,cheese,0
+philadelphia,cheese,0
+fondue savoyarde,cheese,0
+halloumi,cheese,0
+beaufort,cheese,0
+abondance,cheese,0
+ossau,cheese,0
+manchego,cheese,0
+pecorino,cheese,0
+gorgonzola,cheese,0
+croque gouda,cheese,0
+fromage rape,cheese,0
+tartare ail,cheese,0
+tartare,cheese,0
+leerdammer,cheese,0
+entremont,cheese,-1
+apericube,cheese,0
+apericub,cheese,0
+rondele,cheese,0
+saint agur,cheese,0
+st agur,cheese,0
+chaource,cheese,0
+epoisses,cheese,0
+livarot,cheese,0
+neufchatel,cheese,0
+pont eveque,cheese,0
+carre est,cheese,0
+carre frais,cheese,0
+elle vire fromage,cheese,-1
+tranche burger,cheese,0
+cancoillotte,cheese,0
+port salut,cheese,0
+saint paulin,cheese,0
+etorki,cheese,0
+cantadou,cheese,0
+chavroux,cheese,0
+chaussee moines,cheese,0
+tete moine,cheese,0
+appenzell,cheese,0
+provolone,cheese,0
+scamorza,cheese,0
+toastinette,cheese,0
+crottin,cheese,0
+creme dessert,dairy_dessert,0
+crem dess,dairy_dessert,0
+creme brulee,dairy_dessert,0
+creme caramel,dairy_dessert,0
+mousse chocolat,dairy_dessert,0
+riz lait,dairy_dessert,0
+riz au lait,dairy_dessert,0
+semoule lait,dairy_dessert,0
+danette,dairy_dessert,0
+la laitiere,dairy_dessert,-1
+laitiere,dairy_dessert,0
+liegeois,dairy_dessert,0
+ile flottante,dairy_dessert,0
+flan,dairy_dessert,0
+flan caramel,dairy_dessert,0
+flanby,dairy_dessert,0
+panna cotta,dairy_dessert,0
+viennois,dairy_dessert,0
+dessert lacte,dairy_dessert,0
+tiramisu,dairy_dessert,0
+bonne maman mousse,dairy_dessert,-1
+gu,dairy_dessert,-1
+cheesecake,dairy_dessert,0
+mousse choco,dairy_dessert,0
+mousse citron,dairy_dessert,0
+profiterole,dairy_dessert,0
+entremets chocolat,dairy_dessert,0
+mont blanc,dairy_dessert,0
+creme patissiere,dairy_dessert,0
+pot creme,dairy_dessert,0
+boisson soja,plant_milk,1
+boisson amande,plant_milk,1
+boisson avoine,plant_milk,1
+boisson vegetale,plant_milk,1
+lait coco,plant_milk,1
+lait amande,plant_milk,1
+lait soja,plant_milk,1
+lait avoine,plant_milk,1
+lait riz,plant_milk,1
+boisson riz,plant_milk,1
+boisson coco,plant_milk,1
+boisson noisette,plant_milk,1
+alpro,plant_milk,0
+bjorg soja,plant_milk,0
+creme soja,plant_milk,1
+dessert soja,plant_milk,1
+soja vanille,plant_milk,1
+soja nature,plant_milk,1
+sojasun,plant_milk,0
+soja,plant_milk,0
+oatly,plant_milk,0
+creme coco,plant_milk,1
+yaourt soja,plant_milk,1
+creme avoine,plant_milk,1
+beurre,butter_cream,0
+beurre doux,butter_cream,0
+beurre demi sel,butter_cream,0
+creme,butter_cream,0
+creme fraiche,butter_cream,0
+crem fraiche,butter_cream,0
+creme epaisse,butter_cream,0
+creme liquide,butter_cream,0
+creme legere,butter_cream,0
+creme entiere,butter_cream,0
+creme semi epaisse,butter_cream,0
+creme fluide,butter_cream,0
+elle vire,butter_cream,-1
+bridelice,butter_cream,-1
+creme chantilly,butter_cream,0
+chantilly,butter_cream,0
+creme uht,butter_cream,0
+creme cuisson,butter_cream,0
+elle vire creme,butter_cream,-1
+huile,oil_fat,0
+huile olive,oil_fat,0
+huile tournesol,oil_fat,0
+huile colza,oil_fat,0
+huile pepin raisin,oil_fat,0
+huile arachide,oil_fat,0
+huile fleur,oil_fat,0
+huile sesame,oil_fat,0
+huile noix,oil_fat,0
+huile friture,oil_fat,0
+margarine,oil_fat,0
+margar,oil_fat,0
+fruit or,oil_fat,0
+planta fin,oil_fat,0
+primevere,oil_fat,0
+st hubert,oil_fat,0
+saint hubert,oil_fat,0
+omega 3,oil_fat,0
+lesieur,oil_fat,-1
+puget,oil_fat,-1
+isio,oil_fat,0
+vegetaline,oil_fat,0
+graisse canard,oil_fat,0
+graisse oie,oil_fat,0
+tartine cuisson,oil_fat,0
+astra,oil_fat,-1
+sauce,sauce_condiment,0
+sce,sauce_condiment,0
+sc,sauce_condiment,0
+ketchup,sauce_condiment,0
+mayonnaise,sauce_condiment,0
+mayo,sauce_condiment,0
+moutarde,sauce_condiment,0
+vinaigre,sauce_condiment,0
+vinaigrette,sauce_condiment,0
+pesto,sauce_condiment,0
+sauce tomate,sauce_condiment,0
+sauce bolognaise,sauce_condiment,0
+sauce soja,sauce_condiment,0
+soy sauce,sauce_condiment,0
+nuoc mam,sauce_condiment,0
+tabasco,sauce_condiment,0
+harissa,sauce_condiment,0
+concentre tomate,sauce_condiment,0
+tomate chataigne,sauce_condiment,0
+capre,sauce_condiment,0
+maggi,sauce_condiment,0
+arome maggi,sauce_condiment,0
+arome,sauce_condiment,0
+roux,sauce_condiment,0
+bechamel,sauce_condiment,0
+aioli,sauce_condiment,0
+rouille,sauce_condiment,0
+tapenade,sauce_condiment,0
+guacamole,sauce_condiment,0
+tzatziki,sauce_condiment,0
+caviar aubergine,sauce_condiment,0
+sauce burger,sauce_condiment,0
+sauce salade,sauce_condiment,0
+creme balsamique,sauce_condiment,0
+tahin,sauce_condiment,0
+tahini,sauce_condiment,0
+miso,sauce_condiment,0
+sriracha,sauce_condiment,0
+chutney,sauce_condiment,0
+tartinade,sauce_condiment,0
+bolognaise,sauce_condiment,0
+heinz,sauce_condiment,-1
+amora,sauce_condiment,-1
+maille,sauce_condiment,-1
+benedicta,sauce_condiment,-1
+lesieur mayo,sauce_condiment,-1
+knorr,sauce_condiment,-1
+kikkoman,sauce_condiment,-1
+suzi wan,sauce_condiment,-1
+blue dragon,sauce_condiment,-1
+barbecue,sauce_condiment,0
+sauce curry,sauce_condiment,0
+sauce pesto,sauce_condiment,0
+dip,sauce_condiment,0
+jus viande,sauce_condiment,0
+buitoni sauce,sauce_condiment,-1
+houmous betterave,sauce_condiment,0
+marinade,sauce_condiment,0
+sacla,sauce_condiment,-1
+ail fines herbes,sauce_condiment,0
+sauce huitre,sauce_condiment,0
+sauce poisson,sauce_condiment,0
+vinaigre cidre,sauce_condiment,0
+sucre,sugar_spread,0
+sucre poudre,sugar_spread,0
+cassonade,sugar_spread,0
+miel,sugar_spread,0
+confiture,sugar_spread,0
+conf,sugar_spread,0
+gelee groseille,sugar_spread,-1
+marmelade,sugar_spread,0
+pate tartiner,sugar_spread,0
+nutella,sugar_spread,0
+sirop erable,sugar_spread,0
+sirop agave,sugar_spread,0
+edulcorant,sugar_spread,0
+stevia,sugar_spread,0
+sucrette,sugar_spread,0
+creme marron,sugar_spread,0
+bonne maman,sugar_spread,-1
+bonne maman confiture,sugar_spread,-1
+daddy,sugar_spread,-1
+sucre vanille,sugar_spread,0
+sucre glace,sugar_spread,0
+caramel liquide,sugar_spread,0
+sucre roux,sugar_spread,0
+sucre canne,sugar_spread,0
+compotee fraise,sugar_spread,0
+sirop glucose,sugar_spread,0
+ovomaltine spread,sugar_spread,0
+fructose,sugar_spread,0
+beghin,sugar_spread,-1
+vergeoise,sugar_spread,0
+canderel,sugar_spread,0
+chocolat,sweets,0
+choco,sweets,0
+choc,sweets,0
+tablette chocolat,sweets,0
+choc noir,sweets,0
+choc lait,sweets,0
+chocolat noir,sweets,0
+chocolat lait,sweets,0
+bonbon,sweets,0
+confiserie,sweets,0
+dragee,sweets,0
+caramel,sweets,0
+reglisse,sweets,0
+guimauve,sweets,0
+marshmallow,sweets,0
+sucette,sweets,0
+chewing gum,sweets,0
+hollywood,sweets,0
+freedent,sweets,0
+mentos,sweets,0
+haribo,sweets,0
+carambar,sweets,0
+tic tac,sweets,0
+lindt,sweets,0
+milka,sweets,0
+cote or,sweets,0
+kinder surprise,sweets,-1
+kinder,sweets,0
+ferrero,sweets,0
+rocher,sweets,0
+raffaello,sweets,0
+mon cheri,sweets,0
+toblerone,sweets,0
+nestle dessert,sweets,-1
+mars,sweets,0
+snickers,sweets,0
+twix,sweets,0
+bounty,sweets,0
+kit kat,sweets,0
+kitkat,sweets,0
+lion,sweets,0
+m m s,sweets,0
+truffe chocolat,sweets,0
+truffe,sweets,0
+praline,sweets,0
+nougat,sweets,0
+pate fruit,sweets,0
+oeuf chocolat,sweets,0
+oeuf praline,sweets,0
+oeuf paques,sweets,0
+sac oeuf,sweets,0
+st oeuf,sweets,0
+lapin chocolat,sweets,0
+calendrier avent,sweets,0
+papillote,sweets,0
+marron glace,sweets,0
+marr glac,sweets,0
+revillon,sweets,0
+celebration,sweets,0
+quality street,sweets,0
+maltesers,sweets,0
+smarties,sweets,0
+crunch,sweets,0
+merveille monde,sweets,0
+pastille,sweets,0
+ricola,sweets,0
+vichy pastille,sweets,0
+bonbon menthe,sweets,0
+sucre orge,sweets,0
+chamallow,sweets,0
+schoko,sweets,0
+after eight,sweets,0
+daim,sweets,0
+hollywood chewing,sweets,-1
+arlequin,sweets,0
+dragibus,sweets,0
+tagada,sweets,0
+poulain,sweets,0
+nestle noir,sweets,0
+cacao,sweets,0
+confiserie chocolat,sweets,0
+petit ourson guimauve,sweets,0
+glace,ice_cream,0
+creme glacee,ice_cream,0
+cr glacee,ice_cream,0
+sorbet,ice_cream,0
+cornet,ice_cream,0
+cone,ice_cream,0
+esquimau,ice_cream,0
+magnum,ice_cream,0
+batonnet glace,ice_cream,0
+buche glacee,ice_cream,0
+haagen dazs,ice_cream,0
+ben jerry,ice_cream,0
+ben jerrys,ice_cream,0
+extreme,ice_cream,0
+vacherin glace,ice_cream,0
+omelette norvegienne,ice_cream,0
+mister freeze,ice_cream,0
+bac glace,ice_cream,0
+carte or,ice_cream,0
+mini extreme,ice_cream,0
+sundae,ice_cream,0
+granite,ice_cream,0
+viennetta,ice_cream,-1
+nuii,ice_cream,0
+chips,savory_snack,0
+crackers,savory_snack,0
+cracker,savory_snack,0
+aperitif,savory_snack,0
+tuc,savory_snack,0
+curly,savory_snack,0
+bretzel,savory_snack,0
+lays,savory_snack,0
+pringles,savory_snack,0
+vico,savory_snack,-1
+bret,savory_snack,-1
+popcorn,savory_snack,0
+pop corn,savory_snack,0
+souffle,savory_snack,0
+belin,savory_snack,0
+crackers fromage,savory_snack,0
+monster munch,savory_snack,0
+doritos,savory_snack,0
+tortilla chips,savory_snack,0
+torti chips,savory_snack,0
+torti chip,savory_snack,0
+chip,savory_snack,0
+old el paso,savory_snack,-1
+nachos,savory_snack,0
+croustille,savory_snack,0
+bugles,savory_snack,0
+gressin apero,savory_snack,0
+3d bugles,savory_snack,0
+benenuts,savory_snack,0
+wasabi,savory_snack,0
+petit pois wasabi,savory_snack,0
+cacahuete wasabi,savory_snack,0
+croustillant apero,savory_snack,0
+mini bretzel,savory_snack,0
+chips crevette,savory_snack,0
+3ds,savory_snack,0
+tyrrells,savory_snack,0
+melange aperitif,savory_snack,0
+snacking,savory_snack,0
+apero,savory_snack,0
+plat cuisine,prepared_meal,0
+lasagne,prepared_meal,0
+lasagnes,prepared_meal,0
+pizza,prepared_meal,0
+piz,prepared_meal,0
+quiche,prepared_meal,0
+cordon bleu dinde,prepared_meal,0
+paella,prepared_meal,0
+tajine,prepared_meal,0
+hachis parmentier,prepared_meal,0
+hachis,prepared_meal,0
+parmentier,prepared_meal,0
+gratin,prepared_meal,0
+tartiflette,prepared_meal,0
+soupe,prepared_meal,0
+veloute,prepared_meal,0
+potage,prepared_meal,0
+gaspacho,prepared_meal,0
+soup,prepared_meal,0
+taboule,prepared_meal,0
+salade composee,prepared_meal,0
+salade piemontaise,prepared_meal,0
+piemontaise,prepared_meal,0
+salade pate,prepared_meal,0
+carotte rapee,prepared_meal,0
+celeri remoulade,prepared_meal,0
+remoulade,prepared_meal,0
+salade thon,prepared_meal,0
+salade riz,prepared_meal,0
+nem,prepared_meal,0
+samoussa,prepared_meal,0
+rouleau printemps,prepared_meal,0
+sushi,prepared_meal,0
+maki,prepared_meal,0
+croque monsieur,prepared_meal,0
+croque,prepared_meal,0
+croq,prepared_meal,0
+sandwich,prepared_meal,0
+burger prepare,prepared_meal,0
+hamburger,prepared_meal,0
+cheeseburger,prepared_meal,0
+panini,prepared_meal,0
+wrap poulet,prepared_meal,0
+ravioli,prepared_meal,0
+tortellini,prepared_meal,0
+tortelloni,prepared_meal,0
+cappelletti,prepared_meal,0
+raviole,prepared_meal,0
+cannelloni boeuf,prepared_meal,0
+cannello,prepared_meal,0
+moussaka,prepared_meal,0
+chili con carne,prepared_meal,0
+cassoulet,prepared_meal,0
+choucroute,prepared_meal,0
+choucroute garnie,prepared_meal,0
+choucrout,prepared_meal,0
+petit sale,prepared_meal,0
+brandade parmentier,prepared_meal,0
+bouchee reine,prepared_meal,0
+vol vent,prepared_meal,0
+crepe jambon,prepared_meal,0
+crepe fromage,prepared_meal,0
+crepes from,prepared_meal,0
+galette ble noir,prepared_meal,0
+feuillete,prepared_meal,0
+friand,prepared_meal,0
+tourte,prepared_meal,0
+flammekueche,prepared_meal,0
+kebab,prepared_meal,0
+tacos,prepared_meal,0
+fajitas,prepared_meal,0
+enchilada,prepared_meal,0
+burrito,prepared_meal,0
+curry poulet,prepared_meal,0
+poulet curry,prepared_meal,0
+poulet basquaise,prepared_meal,0
+yakitori,prepared_meal,0
+riz cantonais,prepared_meal,0
+nouille instantanee,prepared_meal,0
+nouille poulet,prepared_meal,0
+bolino,prepared_meal,0
+cup noodles,prepared_meal,0
+sodebo,prepared_meal,0
+marie,prepared_meal,0
+buitoni,prepared_meal,-1
+findus,prepared_meal,-1
+picard,prepared_meal,-1
+galette legume,prepared_meal,0
+herta vegetal,prepared_meal,-1
+gyoza,prepared_meal,0
+brochette yakitori,prepared_meal,0
+bo bun,prepared_meal,0
+poke,prepared_meal,0
+tarte flambee,prepared_meal,0
+tarte poireau,prepared_meal,0
+tarte tomate,prepared_meal,0
+tarte chevre,prepared_meal,0
+saute poulet riz,prepared_meal,0
+ble legume,prepared_meal,0
+salade cesar,prepared_meal,0
+ristorante,prepared_meal,0
+dr oetker pizza,prepared_meal,-1
+risotto,prepared_meal,0
+brick,prepared_meal,0
+bricks,prepared_meal,0
+pastilla,prepared_meal,0
+dim sum,prepared_meal,0
+vapeur crevette,prepared_meal,0
+weight watchers,prepared_meal,-1
+puree jambon,prepared_meal,0
+mac cheese,prepared_meal,0
+poele,prepared_meal,0
+fondue,prepared_meal,0
+pierrade,prepared_meal,0
+duo riz,prepared_meal,0
+plateau aperitif,prepared_meal,0
+plateau raclette,prepared_meal,0
+mini burger,prepared_meal,0
+petit four,prepared_meal,0
+bouchee,prepared_meal,0
+ramen,prepared_meal,0
+eau,water,0
+eau source,water,0
+eau minerale,water,0
+eau auv,water,0
+cristaline,water,0
+cristalin,water,0
+evian,water,0
+vittel,water,0
+volvic,water,0
+contrex,water,0
+hepar,water,0
+badoit,water,0
+perrier,water,0
+san pellegrino,water,0
+s pellegrino,water,0
+pellegrino,water,0
+st yorre,water,0
+vichy celestin,water,0
+vichy celestins,water,0
+quezac,water,0
+salvetat,water,0
+courmayeur,water,0
+thonon,water,0
+mont roucous,water,0
+eau gazeuse,water,0
+rozana,water,0
+wattwiller,water,0
+st amand,water,0
+saint amand,water,0
+luchon,water,0
+mont dore,water,0
+eau petillante,water,0
+soda,soft_drink,0
+cola,soft_drink,0
+coca,soft_drink,0
+coca cola,soft_drink,0
+pepsi,soft_drink,0
+orangina,soft_drink,0
+oasis,soft_drink,0
+fanta,soft_drink,0
+sprite,soft_drink,0
+schweppes,soft_drink,0
+7up,soft_drink,0
+seven up,soft_drink,0
+limonade,soft_drink,0
+ice tea,soft_drink,0
+the glace,soft_drink,0
+lipton ice,soft_drink,0
+fuze tea,soft_drink,0
+may tea,soft_drink,0
+sirop,soft_drink,0
+sirop menthe,soft_drink,0
+sirop grenadine,soft_drink,0
+sirop citron,soft_drink,0
+teisseire,soft_drink,0
+red bull,soft_drink,0
+monster energy,soft_drink,0
+monster,soft_drink,0
+energy drink,soft_drink,0
+boisson energisante,soft_drink,0
+tonic,soft_drink,0
+lorina,soft_drink,0
+canada dry,soft_drink,0
+dr pepper,soft_drink,0
+ginger beer,soft_drink,0
+moulin valdonne,soft_drink,-1
+capri sun,soft_drink,0
+powerade,soft_drink,0
+gatorade,soft_drink,0
+boisson gazeuse,soft_drink,0
+mogu,soft_drink,0
+mogu mogu,soft_drink,0
+volvic fruit,soft_drink,0
+volvic juicy,soft_drink,0
+pulco,soft_drink,0
+citronnade,soft_drink,0
+champomy,soft_drink,0
+breizh cola,soft_drink,-1
+boisson fruit,soft_drink,0
+ricqles,soft_drink,0
+gini,soft_drink,0
+boisson aloe,soft_drink,0
+jus,juice,1
+pj,juice,1
+jus orange,juice,0
+jus pomme,juice,0
+jus raisin,juice,0
+jus ananas,juice,0
+jus multifruit,juice,0
+nectar,juice,1
+smoothie,juice,0
+innocent,juice,0
+tropicana,juice,0
+joker,juice,0
+andros jus,juice,-1
+pago,juice,0
+rea,juice,-1
+jus tomate,juice,0
+jus citron,juice,0
+multifruit,juice,0
+jus fruit,juice,0
+pur jus,juice,1
+cidou,juice,-1
+granini,juice,-1
+cafe,coffee_tea,0
+cafe moulu,coffee_tea,0
+cafe grain,coffee_tea,0
+capsule,coffee_tea,0
+dosette,coffee_tea,0
+expresso,coffee_tea,0
+espresso,coffee_tea,0
+cappuccino,coffee_tea,0
+nescafe,coffee_tea,0
+carte noire,coffee_tea,0
+senseo,coffee_tea,0
+nespresso,coffee_tea,0
+tassimo,coffee_tea,0
+lavazza,coffee_tea,0
+grand mere,coffee_tea,-1
+maison cafe,coffee_tea,0
+jacques vabre,coffee_tea,0
+malongo,coffee_tea,-1
+l or,coffee_tea,-1
+ricore,coffee_tea,0
+chicoree,coffee_tea,0
+the,coffee_tea,0
+the vert,coffee_tea,0
+the noir,coffee_tea,0
+the menthe,coffee_tea,0
+infusion,coffee_tea,0
+tisane,coffee_tea,0
+verveine,coffee_tea,0
+camomille,coffee_tea,0
+tilleul,coffee_tea,0
+rooibos,coffee_tea,0
+lipton,coffee_tea,-1
+twinings,coffee_tea,0
+elephant,coffee_tea,-1
+starbucks,coffee_tea,0
+mate,coffee_tea,0
+dolce gusto,coffee_tea,0
+chocolat poudre,coffee_tea,0
+nesquik,coffee_tea,0
+banania,coffee_tea,0
+poulain poudre,coffee_tea,0
+ovomaltine,coffee_tea,0
+chai,coffee_tea,0
+matcha,coffee_tea,0
+legal,coffee_tea,-1
+stentor,coffee_tea,-1
+decafeine,coffee_tea,0
+vin,alcohol,0
+vin rouge,alcohol,0
+vin blanc,alcohol,0
+vin rose,alcohol,0
+biere,alcohol,0
+cidre,alcohol,0
+champagne,alcohol,0
+cremant,alcohol,0
+mousseux,alcohol,0
+prosecco,alcohol,0
+whisky,alcohol,0
+whiskey,alcohol,0
+vodka,alcohol,0
+rhum,alcohol,0
+gin,alcohol,0
+tequila,alcohol,0
+cognac,alcohol,0
+armagnac,alcohol,0
+calvados,alcohol,0
+pastis,alcohol,0
+ricard,alcohol,0
+porto,alcohol,0
+martini,alcohol,0
+aperol,alcohol,0
+spritz,alcohol,0
+sangria,alcohol,0
+liqueur,alcohol,0
+bordeaux,alcohol,0
+cotes rhone,alcohol,0
+cote rhone,alcohol,0
+bourgogne,alcohol,0
+beaujolais,alcohol,0
+cotes provence,alcohol,0
+muscat,alcohol,0
+muscadet,alcohol,0
+riesling,alcohol,0
+gewurztraminer,alcohol,0
+sauvignon,alcohol,0
+chardonnay,alcohol,0
+merlot,alcohol,0
+cabernet,alcohol,0
+rose,alcohol,0
+igp,alcohol,0
+aop vin,alcohol,0
+aoc,alcohol,0
+aop,alcohol,0
+heineken,alcohol,0
+kronenbourg,alcohol,0
+1664,alcohol,0
+leffe,alcohol,0
+desperados,alcohol,0
+grimbergen,alcohol,0
+hoegaarden,alcohol,0
+corona,alcohol,0
+affligem,alcohol,0
+pelforth,alcohol,0
+tsing tao,alcohol,0
+tsingtao,alcohol,0
+ipa,alcohol,0
+blonde biere,alcohol,0
+biere blonde,alcohol,0
+brune biere,alcohol,0
+panache biere,alcohol,0
+baileys,alcohol,0
+malibu,alcohol,0
+get 27,alcohol,0
+suze,alcohol,0
+ricard pastis,alcohol,0
+kir,alcohol,0
+chateau,alcohol,0
+medoc,alcohol,0
+graves,alcohol,0
+saint emilion,alcohol,0
+st emilion,alcohol,0
+pinot,alcohol,0
+syrah,alcohol,0
+grenache,alcohol,0
+lambrusco,alcohol,0
+sake,alcohol,0
+mezcal,alcohol,0
+bourbon,alcohol,0
+cubi,alcohol,0
+bib,alcohol,0
+manzana,alcohol,0
+limoncello,alcohol,0
+soju,alcohol,0
+punch,alcohol,0
+mojito,alcohol,0
+despe,alcohol,0
+buckler,alcohol,0
+eau vie,alcohol,0
+saumur,alcohol,0
+chinon,alcohol,0
+bergerac,alcohol,0
+buzet,alcohol,0
+corbieres,alcohol,0
+minervois,alcohol,0
+languedoc,alcohol,0
+tariquet,alcohol,0
+petit pot,baby_food,0
+pot bebe,baby_food,0
+lait infantile,baby_food,0
+lait croissance,baby_food,0
+lait 2eme age,baby_food,0
+lait 1er age,baby_food,0
+2e age,baby_food,0
+3e age,baby_food,0
+bledina,baby_food,0
+blediner,baby_food,0
+bledichef,baby_food,0
+gallia,baby_food,0
+guigoz,baby_food,0
+hipp,baby_food,0
+babybio,baby_food,0
+cereale bebe,baby_food,0
+blediscuit,baby_food,0
+nestle bebe,baby_food,-1
+compote bebe,baby_food,0
+naturnes,baby_food,0
+modilac,baby_food,0
+p tit brasse,baby_food,0
+lait suite,baby_food,0
+petit gourmand,baby_food,0
+sel,grocery_other,-1
+sel fin,grocery_other,0
+gros sel,grocery_other,0
+levure,grocery_other,0
+levure boulangere,grocery_other,0
+levure chimique,grocery_other,0
+bicarbonate alimentaire,grocery_other,0
+gelatine,grocery_other,0
+agar agar,grocery_other,0
+arome vanille,grocery_other,0
+extrait vanille,grocery_other,0
+colorant alimentaire,grocery_other,0
+preparation gateau,grocery_other,0
+nappage,grocery_other,0
+vermicelle chocolat decor,grocery_other,0
+decor gateau,grocery_other,0
+pectine,grocery_other,0
+ferment,grocery_other,0
+ancel,grocery_other,-1
+alsa,grocery_other,0
+vahine,grocery_other,0
+dr oetker,grocery_other,-1
+la baleine,grocery_other,-1
+amande poudre patisserie,grocery_other,0
+fecule pdt,grocery_other,0
+preparation,grocery_other,0
+sucre decor,grocery_other,0
+perle sucre,grocery_other,0
+creme tartre,grocery_other,0
+gelifiant,grocery_other,0
+dentifrice,oral_care,1
+dent,oral_care,1
+dent gel,oral_care,0
+gel dentaire,oral_care,0
+brosse dent,oral_care,1
+brossette,oral_care,1
+bain bouche,oral_care,0
+fil dentaire,oral_care,0
+interdentaire,oral_care,0
+colgate,oral_care,0
+signal,oral_care,0
+sanogyl,oral_care,-1
+sensodyne,oral_care,0
+oral b,oral_care,0
+elmex,oral_care,0
+parodontax,oral_care,-1
+listerine,oral_care,0
+eludril,oral_care,0
+steradent,oral_care,0
+aquafresh,oral_care,-1
+polident,oral_care,0
+fixodent,oral_care,0
+bdb,oral_care,0
+bdbche,oral_care,0
+white now,oral_care,0
+fluocaril,oral_care,0
+gel douche,body_care,1
+gel dche,body_care,0
+gd,body_care,0
+douche,body_care,1
+savon,body_care,0
+savonnette,body_care,0
+bain moussant,body_care,1
+deodorant,body_care,0
+deo,body_care,0
+deod,body_care,0
+anti transpirant,body_care,1
+rasoir,body_care,0
+lame rasoir,body_care,0
+mousse raser,body_care,0
+gel raser,body_care,0
+apres rasage,body_care,0
+gillette,body_care,0
+wilkinson,body_care,0
+bic rasoir,body_care,-1
+lait corps,body_care,0
+creme main,body_care,0
+creme corps,body_care,0
+huile corps,body_care,0
+coton,body_care,0
+coton tige,body_care,0
+cotons,body_care,0
+disque demaquillant,body_care,0
+coton demaquillant,body_care,0
+dove,body_care,0
+nivea,body_care,0
+axe,body_care,0
+sanex,body_care,0
+rexona,body_care,0
+monsavon,body_care,0
+le petit marseillais,body_care,-1
+petit marseillais,body_care,0
+lpm,body_care,0
+lpo,body_care,0
+ushuaia,body_care,0
+narta,body_care,0
+tahiti,body_care,0
+palmolive,body_care,0
+neutrogena,body_care,0
+mennen,body_care,-1
+gel hydroalcoolique,body_care,0
+hydroalcoolique,body_care,0
+parfum,body_care,0
+eau toilette,body_care,0
+edt,body_care,0
+edp,body_care,0
+creme solaire,body_care,0
+ambre solaire,body_care,0
+cire epilation,body_care,0
+epilation,body_care,0
+epilatoire,body_care,0
+veet,body_care,0
+tahi,body_care,0
+mousse nettoyante main,body_care,0
+savon liquide,body_care,0
+savon main,body_care,0
+batonnet ouate,body_care,0
+batonnet oreille,body_care,0
+recharge savon,body_care,0
+beurre karite,body_care,0
+mixa,body_care,0
+talc,body_care,0
+cot tige,body_care,0
+obao,body_care,0
+adidas,body_care,-1
+fraicheur,body_care,0
+shampoing,hair_care,1
+shampooing,hair_care,1
+shp,hair_care,0
+shamp,hair_care,0
+apres shampoing,hair_care,0
+apres shamp,hair_care,0
+ap shamp,hair_care,0
+masque cheveux,hair_care,0
+soin cheveux,hair_care,0
+coloration,hair_care,0
+color,hair_care,0
+movida,hair_care,0
+casting,hair_care,-1
+laque,hair_care,0
+gel coiffant,hair_care,0
+gel cheveux,hair_care,0
+cire cheveux,hair_care,0
+elseve,hair_care,0
+garnier,hair_care,0
+schwarzkopf,hair_care,0
+head shoulders,hair_care,-1
+h s,hair_care,0
+head shoulder,hair_care,0
+pantene,hair_care,0
+franck provost,hair_care,0
+tresemme,hair_care,0
+syoss,hair_care,0
+timotei,hair_care,0
+fructis,hair_care,0
+ultra doux,hair_care,0
+ult doux,hair_care,0
+demelant,hair_care,0
+brosse cheveux,hair_care,0
+peigne,hair_care,0
+barrette,hair_care,0
+elastique cheveux,hair_care,0
+chouchou,hair_care,0
+pince cheveux,hair_care,0
+excellence creme,hair_care,0
+saint algue,hair_care,-1
+dop,hair_care,0
+vivelle,hair_care,0
+anti pelliculaire,hair_care,0
+antipelliculaire,hair_care,0
+chatain,hair_care,0
+blond,hair_care,0
+cheveux,hair_care,0
+creme visage,beauty,0
+creme jour,beauty,0
+creme nuit,beauty,0
+serum,beauty,0
+demaquillant,beauty,0
+demaq,beauty,0
+lait demaquillant,beauty,0
+eau micellaire,beauty,0
+micellaire,beauty,0
+lotion tonique,beauty,0
+masque visage,beauty,0
+mascara,beauty,0
+rouge levre,beauty,0
+rge levre,beauty,0
+gloss,beauty,0
+vernis,beauty,0
+fond teint,beauty,0
+poudre visage,beauty,0
+crayon khol,beauty,0
+khol,beauty,0
+eyeliner,beauty,0
+fard,beauty,0
+blush,beauty,0
+anti ride,beauty,0
+antiride,beauty,0
+baume levre,beauty,0
+stick levre,beauty,0
+labello,beauty,0
+maybelline,beauty,0
+gemey,beauty,0
+loreal,beauty,0
+l oreal,beauty,0
+dermo expert,beauty,0
+dermo ex,beauty,0
+dermo,beauty,-1
+bourjois,beauty,0
+diadermine,beauty,0
+roc,beauty,-1
+avene,beauty,-1
+la roche posay,beauty,-1
+dissolvant,beauty,0
+faux ongle,beauty,0
+faux cil,beauty,0
+pinceau maquillage,beauty,0
+gommage,beauty,0
+patch,beauty,0
+hydratant,beauty,0
+hydra,beauty,0
+soin visage,beauty,0
+contour yeux,beauty,0
+nyx,beauty,-1
+essence maquillage,beauty,-1
+creme hydratante,beauty,0
+bb creme,beauty,0
+correcteur teint,beauty,0
+revitalift,beauty,0
+age perfect,beauty,0
+lingette demaquillante,beauty,0
+pince epiler,beauty,0
+lime ongle,beauty,0
+serviette hygienique,feminine_hygiene,0
+serv hyg,feminine_hygiene,0
+tampon,feminine_hygiene,0
+tampax,feminine_hygiene,0
+protege slip,feminine_hygiene,0
+protege lingerie,feminine_hygiene,0
+prot slip,feminine_hygiene,0
+nana,feminine_hygiene,0
+always,feminine_hygiene,0
+vania,feminine_hygiene,0
+coupe menstruelle,feminine_hygiene,0
+culotte menstruelle,feminine_hygiene,0
+serv maxi,feminine_hygiene,0
+maxi nuit,feminine_hygiene,0
+serviette nuit,feminine_hygiene,0
+tena,feminine_hygiene,0
+incontinence,feminine_hygiene,0
+couche,baby_care,0
+couche bebe,baby_care,0
+pampers,baby_care,0
+huggies,baby_care,0
+lingette bebe,baby_care,0
+lait toilette bebe,baby_care,0
+mustela,baby_care,0
+biberon,baby_care,0
+tetine,baby_care,0
+liniment,baby_care,0
+change bebe,baby_care,0
+lotus baby,baby_care,-1
+creme change,baby_care,0
+culotte bebe,baby_care,0
+sucette bebe,baby_care,0
+bavoir,baby_care,0
+preservatif,health,0
+preserv,health,0
+durex,health,0
+manix,health,0
+pansement,health,0
+sparadrap,health,0
+compresse,health,0
+bande gaze,health,0
+desinfectant plaie,health,0
+serum physiologique,health,0
+serum physio,health,0
+masque chirurgical,health,0
+masque ffp2,health,0
+thermometre,health,0
+vitamine,health,0
+complement alimentaire,health,0
+magnesium,health,0
+gelule,health,0
+anti moustique,health,0
+insect ecran,health,0
+lubrifiant,health,0
+test grossesse,health,0
+gant latex,health,0
+alcool 70,health,0
+eau oxygenee,health,0
+hansaplast,health,0
+urgo,health,0
+melatonine,health,0
+propolis,health,0
+gelee royale,health,0
+juvamine,health,0
+probiotique,health,0
+lentille contact,health,0
+lunette lecture,health,0
+lessive,laundry,0
+less,laundry,0
+adoucissant,laundry,0
+assouplissant,laundry,0
+detachant,laundry,0
+ariel,laundry,0
+skip,laundry,0
+persil lessive,laundry,-1
+le chat,laundry,0
+dash,laundry,0
+omo,laundry,0
+soupline,laundry,0
+lenor,laundry,0
+cajoline,laundry,0
+vanish,laundry,0
+mir laine,laundry,0
+mir vetement,laundry,0
+woolite,laundry,0
+xtra,laundry,-1
+x tra,laundry,0
+eau repassage,laundry,0
+parfum linge,laundry,0
+anti decoloration,laundry,0
+decolor stop,laundry,0
+lingette couleur,laundry,0
+super croix,laundry,0
+blanchissant,laundry,0
+amidon,laundry,0
+gama,laundry,-1
+caps lessive,laundry,0
+anti calcaire lave linge,laundry,0
+calgon,laundry,0
+percarbonate,laundry,0
+perle parfum,laundry,0
+liquide vaisselle,dishwashing,0
+liq vaisselle,dishwashing,0
+vaisselle,dishwashing,0
+vsl,dishwashing,0
+vaiss,dishwashing,0
+tablette lave vaisselle,dishwashing,0
+tab lave vaisselle,dishwashing,0
+tab lv,dishwashing,0
+lave vaisselle,dishwashing,0
+paic,dishwashing,0
+mir vaisselle,dishwashing,-1
+mir vsl,dishwashing,0
+fairy,dishwashing,0
+sun,dishwashing,-1
+finish,dishwashing,0
+liquide rincage,dishwashing,0
+rincage,dishwashing,0
+sel regenerant,dishwashing,0
+sel lave vaisselle,dishwashing,0
+pastille lave vaisselle,dishwashing,0
+all in one,dishwashing,0
+nettoyant,cleaning,0
+nett,cleaning,0
+multi usage,cleaning,0
+multi usages,cleaning,0
+javel,cleaning,0
+eau javel,cleaning,0
+degraissant,cleaning,0
+desinfectant,cleaning,0
+desodorisant,cleaning,0
+desodo,cleaning,0
+gel wc,cleaning,0
+bloc wc,cleaning,0
+wc,cleaning,0
+canard wc,cleaning,0
+harpic,cleaning,0
+anticalcaire,cleaning,0
+anti calcaire,cleaning,0
+detartrant,cleaning,0
+cillit,cleaning,0
+cillit bang,cleaning,0
+ajax,cleaning,0
+ajx,cleaning,0
+cif,cleaning,-1
+mr propre,cleaning,0
+mr prop,cleaning,0
+st marc,cleaning,0
+saint marc,cleaning,0
+sanytol,cleaning,0
+sanyt,cleaning,0
+carolin,cleaning,0
+domestos,cleaning,-1
+eponge,cleaning,0
+epong,cleaning,0
+microfibre,cleaning,0
+serpilliere,cleaning,0
+balai,cleaning,0
+balayette,cleaning,0
+pelle,cleaning,0
+seau,cleaning,0
+lingette,cleaning,0
+lingette menagere,cleaning,0
+lingettes nettoyantes,cleaning,0
+swiffer,cleaning,0
+spray vitre,cleaning,0
+vitre,cleaning,0
+deboucheur,cleaning,0
+destop,cleaning,0
+vinaigre menager,cleaning,0
+vinaigre blanc menager,cleaning,0
+vinaigre alcool menager,cleaning,0
+bicarbonate,cleaning,0
+bicarbonate menager,cleaning,0
+savon noir,cleaning,0
+cristaux soude,cleaning,0
+lavette,cleaning,0
+tampon recurer,cleaning,0
+recurer,cleaning,0
+gant menage,cleaning,0
+gants menage,cleaning,0
+chiffon,cleaning,0
+depoussierant,cleaning,0
+pliz,cleaning,0
+insecticide,cleaning,0
+anti mite,cleaning,0
+anti fourmi,cleaning,0
+raid,cleaning,0
+febreze,cleaning,0
+air wick,cleaning,0
+airwick,cleaning,0
+glade,cleaning,0
+bougie parfumee,cleaning,0
+diffuseur parfum,cleaning,0
+ambi pur,cleaning,0
+aspirateur sac,cleaning,0
+sac aspirateur,cleaning,0
+cire meuble,cleaning,0
+spontex,cleaning,0
+scotch brite,cleaning,0
+starwax,cleaning,0
+pisto,cleaning,0
+mousse nettoyante,cleaning,0
+power gel wc,cleaning,0
+poudre recurer,cleaning,0
+manche balai,cleaning,0
+papier toilette,paper,0
+pap toilette,paper,0
+papier hygienique,paper,0
+p hyg,paper,0
+ph,paper,0
+rlx,paper,0
+rouleau,paper,0
+rlx hyg,paper,0
+mouchoir,paper,0
+mouch,paper,0
+essuie tout,paper,0
+essuietout,paper,0
+ess tout,paper,0
+essuie,paper,0
+sopalin,paper,0
+lotus,paper,0
+okay,paper,0
+kleenex,paper,0
+renova,paper,0
+moltonel,paper,0
+boite mouchoir,paper,0
+serviette papier,paper,0
+serv papier,paper,0
+serviette,paper,0
+serv,paper,0
+nappe papier,paper,0
+sac poubelle,kitchen_supplies,0
+sac poub,kitchen_supplies,0
+sacs poub,kitchen_supplies,0
+poubelle,kitchen_supplies,0
+sac congelation,kitchen_supplies,0
+sac congel,kitchen_supplies,0
+sac zip,kitchen_supplies,0
+film alimentaire,kitchen_supplies,0
+film etirable,kitchen_supplies,0
+papier aluminium,kitchen_supplies,0
+alu,kitchen_supplies,0
+aluminium,kitchen_supplies,0
+papier cuisson,kitchen_supplies,0
+papier sulfurise,kitchen_supplies,0
+barquette alu,kitchen_supplies,0
+plat alu,kitchen_supplies,0
+ramequin alu,kitchen_supplies,0
+moule papier,kitchen_supplies,0
+caissette,kitchen_supplies,0
+assiette carton,kitchen_supplies,0
+assiette jetable,kitchen_supplies,0
+gobelet,kitchen_supplies,0
+gobelet carton,kitchen_supplies,0
+verre plastique,kitchen_supplies,0
+paille,kitchen_supplies,0
+cure dent,kitchen_supplies,0
+cuillere bois,kitchen_supplies,0
+couvert jetable,kitchen_supplies,0
+couvert bois,kitchen_supplies,0
+allumette,kitchen_supplies,0
+filtre cafe,kitchen_supplies,0
+filtre,kitchen_supplies,0
+handy bag,kitchen_supplies,0
+albal,kitchen_supplies,0
+alfapac,kitchen_supplies,0
+sac isotherme,kitchen_supplies,0
+sac glacon,kitchen_supplies,0
+sac 30l,kitchen_supplies,0
+sac 50l,kitchen_supplies,0
+sac 100l,kitchen_supplies,0
+pique brochette,kitchen_supplies,0
+pic bois,kitchen_supplies,0
+pince linge,kitchen_supplies,0
+allume feu,kitchen_supplies,0
+charbon bois,kitchen_supplies,0
+charbon,kitchen_supplies,0
+briquet,kitchen_supplies,0
+eco cup,kitchen_supplies,0
+lien fermeture,kitchen_supplies,0
+boite conservation,kitchen_supplies,0
+assiette,home_goods,0
+bol,home_goods,0
+mug,home_goods,0
+tasse,home_goods,0
+verre,home_goods,0
+couteau,home_goods,0
+fourchette,home_goods,0
+cuillere,home_goods,0
+couvert,home_goods,0
+casserole,home_goods,0
+poele,home_goods,0
+wok,home_goods,0
+cocotte,home_goods,0
+sauteuse,home_goods,0
+plat four,home_goods,0
+plat carre,home_goods,0
+moule,home_goods,0
+saladier,home_goods,0
+planche,home_goods,0
+planche decouper,home_goods,0
+passoire,home_goods,0
+spatule,home_goods,0
+fouet,home_goods,0
+ouvre boite,home_goods,0
+epluche,home_goods,0
+econome,home_goods,0
+rape cuisine,home_goods,0
+balance cuisine,home_goods,0
+boite provision,home_goods,0
+boite hermetique,home_goods,0
+lunch box,home_goods,0
+bouteille isotherme,home_goods,0
+gourde inox,home_goods,0
+torchon,home_goods,0
+nappe,home_goods,0
+set table,home_goods,0
+tablier,home_goods,0
+manique,home_goods,0
+serviette bain,home_goods,0
+drap bain,home_goods,0
+drap,home_goods,0
+housse couette,home_goods,0
+housse,home_goods,0
+couette,home_goods,0
+oreiller,home_goods,0
+taie,home_goods,0
+plaid,home_goods,0
+coussin,home_goods,0
+rideau,home_goods,0
+tapis,home_goods,0
+tapis bain,home_goods,0
+egouttoir,home_goods,0
+essoreuse,home_goods,0
+cintre,home_goods,0
+panier,home_goods,0
+panier linge,home_goods,0
+corbeille,home_goods,0
+etagere,home_goods,0
+boite rangement,home_goods,0
+rangement,home_goods,0
+vase,home_goods,0
+cadre,home_goods,0
+cadre photo,home_goods,0
+bougie,home_goods,0
+photophore,home_goods,0
+lampe,home_goods,0
+horloge,home_goods,0
+miroir,home_goods,0
+ampoule,home_goods,0
+amp led,home_goods,0
+led,home_goods,0
+multiprise,home_goods,0
+rallonge,home_goods,0
+tournevis,home_goods,0
+marteau,home_goods,0
+vis,home_goods,0
+clou,home_goods,0
+ruban adhesif,home_goods,0
+scotch,home_goods,0
+colle,home_goods,0
+colle forte,home_goods,0
+super glue,home_goods,0
+peinture,home_goods,0
+mastic,home_goods,0
+cadenas,home_goods,0
+crochet,home_goods,0
+patere,home_goods,0
+parapluie,home_goods,0
+etendoir,home_goods,0
+etend,home_goods,0
+planche repasser,home_goods,0
+table repasser,home_goods,0
+rideau douche,home_goods,0
+brosse wc,home_goods,0
+distributeur savon,home_goods,0
+cafetiere italienne,home_goods,0
+carafe,home_goods,0
+brita,home_goods,0
+cartouche filtre,home_goods,0
+theiere,home_goods,0
+decapsuleur,home_goods,0
+tire bouchon,home_goods,0
+tapis egouttoir,home_goods,0
+dessous plat,home_goods,0
+coupelle,home_goods,0
+ramequin,home_goods,0
+coquetier,home_goods,0
+valise,home_goods,0
+sac voyage,home_goods,0
+trolley,home_goods,0
+glaciere,home_goods,0
+pelle tarte,home_goods,0
+moule cake,home_goods,0
+moule tarte,home_goods,0
+moule silicone,home_goods,0
+plateau,home_goods,0
+corbeille pain,home_goods,0
+poivrier,home_goods,0
+thermos,home_goods,0
+bouilloire inox,home_goods,0
+porte manteau,home_goods,0
+marchepied,home_goods,0
+verre eau,home_goods,0
+boite,home_goods,0
+cruche,home_goods,0
+pichet,home_goods,0
+tefal,home_goods,-1
+pyrex,home_goods,0
+luminarc,home_goods,0
+duralex,home_goods,0
+pince,home_goods,0
+bassine,home_goods,0
+cuvette,home_goods,0
+bac rangement,home_goods,0
+crochet adhesif,home_goods,0
+autocuiseur,home_goods,0
+plante,plants_garden,0
+plte,plants_garden,0
+fleur,plants_garden,0
+flrie,plants_garden,0
+bouquet fleur,plants_garden,0
+orchidee,plants_garden,0
+rose bouquet,plants_garden,0
+tulipe,plants_garden,0
+jonquille,plants_garden,0
+jacinthe,plants_garden,0
+calandiva,plants_garden,0
+kalanchoe,plants_garden,0
+guzmania,plants_garden,0
+poinsettia,plants_garden,0
+anthurium,plants_garden,0
+bromelia,plants_garden,0
+sansevieria,plants_garden,0
+zamioculcas,plants_garden,0
+muguet,plants_garden,0
+mimosa,plants_garden,0
+cactus,plants_garden,0
+succulente,plants_garden,0
+ficus,plants_garden,0
+chrysantheme,plants_garden,0
+cyclamen,plants_garden,0
+begonia,plants_garden,0
+geranium,plants_garden,0
+petunia,plants_garden,0
+lavande pot,plants_garden,0
+terreau,plants_garden,0
+engrais,plants_garden,0
+pot fleur,plants_garden,0
+jardiniere pot,plants_garden,0
+graine potager,plants_garden,0
+graine gazon,plants_garden,0
+semence,plants_garden,0
+arrosoir,plants_garden,0
+secateur,plants_garden,0
+sapin,plants_garden,0
+sapin noel,plants_garden,0
+bulbe,plants_garden,0
+azalee,plants_garden,0
+hortensia,plants_garden,0
+primevere pot,plants_garden,0
+pensee,plants_garden,0
+rosier,plants_garden,0
+lys,plants_garden,0
+amaryllis,plants_garden,0
+bambou plante,plants_garden,0
+olivier,plants_garden,0
+compo,plants_garden,0
+cache pot,plants_garden,0
+yucca,plants_garden,0
+dracaena,plants_garden,0
+pothos,plants_garden,0
+phalaenopsis,plants_garden,0
+bruyere,plants_garden,0
+chat adulte,pet_care,1
+chien,pet_care,1
+croquette chat,pet_care,1
+croquette,pet_care,0
+croquette chien,pet_care,1
+patee,pet_care,0
+litiere,pet_care,0
+litiere chat,pet_care,1
+whiskas,pet_care,0
+felix,pet_care,0
+sheba,pet_care,0
+friskies,pet_care,0
+purina,pet_care,0
+pedigree,pet_care,0
+gourmet gold,pet_care,0
+one chat,pet_care,-1
+cesar,pet_care,-1
+frolic,pet_care,-1
+kitekat,pet_care,0
+nourriture chat,pet_care,0
+nourriture oiseau,pet_care,0
+friandise chien,pet_care,0
+dentastix,pet_care,0
+catisfaction,pet_care,0
+graine oiseau,pet_care,0
+os chien,pet_care,0
+anti puce,pet_care,0
+collier chien,pet_care,0
+pile,electronics,0
+pil,electronics,0
+telephone,electronics,0
+smartphone,electronics,0
+iphone,electronics,0
+samsung galaxy,electronics,0
+redmi,electronics,0
+xiaomi,electronics,0
+tablette tactile,electronics,0
+chargeur,electronics,0
+cable,electronics,0
+cable usb,electronics,0
+usb,electronics,0
+cle usb,electronics,0
+ecouteur,electronics,0
+casque audio,electronics,0
+enceinte,electronics,0
+souris,electronics,0
+clavier,electronics,0
+ordinateur,electronics,0
+imprimante,electronics,0
+cartouche encre,electronics,0
+cart encre,electronics,0
+hp 24,electronics,0
+ecran,electronics,0
+moniteur,electronics,0
+television,electronics,0
+tv,electronics,0
+hdmi,electronics,0
+coque telephone,electronics,0
+coque,electronics,0
+verre trempe,electronics,0
+carte sd,electronics,0
+micro sd,electronics,0
+disque dur,electronics,0
+ssd,electronics,0
+aspirateur,electronics,0
+mixeur,electronics,0
+blender,electronics,0
+robot,electronics,0
+grille pain,electronics,0
+bouilloire,electronics,0
+cafetiere,electronics,0
+machine cafe,electronics,0
+inissia,electronics,0
+fer repasser,electronics,0
+seche cheveux,electronics,0
+lisseur,electronics,0
+brosse soufflante,electronics,0
+micro onde,electronics,0
+four,electronics,0
+refrigerateur,electronics,0
+lave linge,electronics,0
+ventilateur,electronics,0
+radiateur,electronics,0
+chauffage,electronics,0
+tondeuse,electronics,0
+rasoir electrique,electronics,0
+brosse dent electrique,electronics,0
+brosse electrique,electronics,0
+montre connectee,electronics,0
+radio,electronics,0
+reveil,electronics,0
+calculatrice,electronics,0
+duracell,electronics,0
+energizer,electronics,0
+varta,electronics,0
+balance,electronics,0
+pese personne,electronics,0
+epilateur,electronics,0
+batteur,electronics,0
+friteuse,electronics,0
+appareil raclette,electronics,0
+gaufrier,electronics,0
+centrale vapeur,electronics,0
+adaptateur,electronics,0
+batterie externe,electronics,0
+powerbank,electronics,0
+console,electronics,0
+manette,electronics,0
+nintendo,electronics,0
+playstation,electronics,0
+cartouche hp,electronics,0
+cartouche canon,electronics,0
+cartouche epson,electronics,0
+bdb elec,electronics,0
+chemise,clothing,0
+chem,clothing,0
+chemisier,clothing,0
+polo,clothing,0
+tshirt,clothing,0
+t shirt,clothing,0
+tee shirt,clothing,0
+ts,clothing,0
+pull,clothing,0
+gilet,clothing,0
+sweat,clothing,0
+veste,clothing,0
+blouson,clothing,0
+manteau,clothing,0
+doudoune,clothing,0
+parka,clothing,0
+pantalon,clothing,0
+pant,clothing,0
+jean,clothing,0
+short,clothing,0
+bermuda,clothing,0
+jupe,clothing,0
+robe,clothing,0
+legging,clothing,0
+collant,clothing,0
+chaussette,clothing,0
+chauss,clothing,0
+mi chaussette,clothing,0
+mi chauss,clothing,0
+socquette,clothing,0
+slip,clothing,0
+boxer,clothing,0
+calecon,clothing,0
+culotte,clothing,0
+soutien gorge,clothing,0
+sout gorge,clothing,0
+brassiere,clothing,0
+debardeur,clothing,0
+body,clothing,0
+pyjama,clothing,0
+pyj,clothing,0
+nuisette,clothing,0
+chemise nuit,clothing,0
+maillot bain,clothing,0
+peignoir,clothing,0
+robe chambre,clothing,0
+chausson,clothing,0
+chaussure,clothing,0
+basket,clothing,0
+basket homme,clothing,0
+botte,clothing,0
+sandale,clothing,0
+tong,clothing,0
+mocassin,clothing,0
+bonnet,clothing,0
+echarpe,clothing,0
+gant,clothing,0
+gants hiver,clothing,0
+casquette,clothing,0
+chapeau,clothing,0
+ceinture,clothing,0
+cravate,clothing,0
+sac main,clothing,0
+portefeuille,clothing,0
+lunette soleil,clothing,0
+bijou,clothing,0
+collier,clothing,0
+bracelet,clothing,0
+montre,clothing,0
+semelle,clothing,0
+lacet,clothing,0
+tex,clothing,0
+dim,clothing,0
+athena,clothing,-1
+jogging,clothing,0
+survetement,clothing,0
+combinaison,clothing,0
+cardigan,clothing,0
+bas,clothing,0
+lingerie,clothing,0
+tablier ecole,clothing,0
+foulard,clothing,0
+cahier,stationery_books,0
+classeur,stationery_books,0
+stylo,stationery_books,0
+crayon,stationery_books,0
+crayon couleur,stationery_books,0
+feutre,stationery_books,0
+feutr,stationery_books,0
+surligneur,stationery_books,0
+gomme,stationery_books,0
+taille crayon,stationery_books,0
+regle,stationery_books,0
+compas,stationery_books,0
+equerre,stationery_books,0
+trousse,stationery_books,0
+cartable,stationery_books,0
+agenda,stationery_books,0
+feuille,stationery_books,0
+feuille a4,stationery_books,0
+ramette,stationery_books,0
+papier a4,stationery_books,0
+ram papier,stationery_books,0
+ramette papier,stationery_books,0
+copie double,stationery_books,0
+copies,stationery_books,0
+copie,stationery_books,0
+intercalaire,stationery_books,0
+interc,stationery_books,0
+pochette plastique,stationery_books,0
+chemise carton,stationery_books,0
+chem carton,stationery_books,0
+chem 3r,stationery_books,0
+chem 3 rbt,stationery_books,0
+chem 3rbt,stationery_books,0
+repertoire,stationery_books,0
+bloc note,stationery_books,0
+bloc notes,stationery_books,0
+carnet,stationery_books,0
+carnet spirale,stationery_books,0
+enveloppe,stationery_books,0
+env,stationery_books,0
+timbre,stationery_books,0
+post it,stationery_books,0
+postit,stationery_books,0
+etiquette,stationery_books,0
+agrafe,stationery_books,0
+agrafeuse,stationery_books,0
+trombone,stationery_books,0
+ciseaux,stationery_books,0
+scotch bureau,stationery_books,0
+baton colle,stationery_books,0
+colle stick,stationery_books,0
+stick colle,stationery_books,0
+uhu,stationery_books,0
+correcteur,stationery_books,0
+ruban correcteur,stationery_books,0
+rech ruban,stationery_books,0
+recharge ruban,stationery_books,0
+effaceur,stationery_books,0
+cartouche stylo,stationery_books,0
+papier cadeau,stationery_books,0
+sac cadeau,stationery_books,0
+carte postale,stationery_books,0
+carte anniversaire,stationery_books,0
+livre,stationery_books,0
+roman,stationery_books,0
+bd,stationery_books,0
+manga,stationery_books,0
+magazine,stationery_books,0
+journal,stationery_books,0
+tele,stationery_books,0
+tele 7,stationery_books,0
+tele z,stationery_books,0
+dictionnaire,stationery_books,0
+cahier vacances,stationery_books,0
+calendrier,stationery_books,0
+marqueur,stationery_books,0
+ardoise,stationery_books,0
+craie,stationery_books,0
+oxford,stationery_books,0
+clairefontaine,stationery_books,0
+stabilo,stationery_books,0
+point 88,stationery_books,0
+pilot,stationery_books,0
+maped,stationery_books,0
+bic,stationery_books,0
+paper mate,stationery_books,-1
+papier photo,stationery_books,0
+protege cahier,stationery_books,0
+prot cahier,stationery_books,0
+copie simple,stationery_books,0
+classeur a4,stationery_books,0
+lutin,stationery_books,0
+porte document,stationery_books,0
+chemise elastique,stationery_books,0
+trieur,stationery_books,0
+parapheur,stationery_books,0
+punaise,stationery_books,0
+plastifieuse,stationery_books,0
+jouet,toys_leisure,0
+jeu,toys_leisure,0
+jeu carte,toys_leisure,0
+jeu societe,toys_leisure,0
+poupee,toys_leisure,0
+peluche,toys_leisure,0
+lego,toys_leisure,0
+playmobil,toys_leisure,0
+puzzle,toys_leisure,0
+voiture miniature,toys_leisure,0
+hot wheels,toys_leisure,0
+barbie,toys_leisure,0
+nerf,toys_leisure,0
+ballon,toys_leisure,0
+balle,toys_leisure,0
+raquette,toys_leisure,0
+velo,toys_leisure,0
+trottinette,toys_leisure,0
+casque velo,toys_leisure,0
+piscine,toys_leisure,0
+bouee,toys_leisure,0
+ballon baudruche,toys_leisure,0
+serpentin,toys_leisure,0
+confetti,toys_leisure,0
+deguisement,toys_leisure,0
+guirlande,toys_leisure,0
+boule noel,toys_leisure,0
+deco noel,toys_leisure,0
+deco table,toys_leisure,0
+bougie anniversaire,toys_leisure,0
+bougie chiffre,toys_leisure,0
+tente,toys_leisure,0
+sac couchage,toys_leisure,0
+cd,toys_leisure,0
+dvd,toys_leisure,0
+blu ray,toys_leisure,0
+jeu video,toys_leisure,0
+jeu switch,toys_leisure,0
+pate modeler,toys_leisure,0
+play doh,toys_leisure,0
+figurine,toys_leisure,0
+cartes pokemon,toys_leisure,0
+pokemon,toys_leisure,0
+halter,toys_leisure,0
+haltere,toys_leisure,0
+tapis gym,toys_leisure,0
+feu artifice,toys_leisure,0
+halloween,toys_leisure,0
+puericulture,toys_leisure,0
+mario,toys_leisure,0
+peche hamecon,toys_leisure,0
+cotillon,toys_leisure,0
+loto,toys_leisure,0
+sac cabas,deposit,0
+cabas,deposit,0
+sac consigne,deposit,0
+sac reutilisable,deposit,0
+sac reutilisables consigne,deposit,0
+sacs reutilisables consignes,deposit,0
+sac caisse,deposit,0
+sac kraft,deposit,0
+sac carrefour,deposit,0
+sac courses,deposit,0
+consigne,deposit,0
+sac papier,deposit,0
+sac fruit legume,deposit,0
+filet reutilisable,deposit,0
+sac isotherme caisse,deposit,0
+ectpx,adjustment,1
+ecart prix,adjustment,1
+rbtcl,adjustment,1
+priorite clt,adjustment,1
+remboursement,adjustment,1
+avoir client,adjustment,1
+geste commercial,adjustment,1
+hle,oil_fat,0
+hle olive,oil_fat,0
+verre hle,oil_fat,0
+verr hle,oil_fat,0
+vh olive,oil_fat,0
+hle tournesol,oil_fat,0
+hle colza,oil_fat,0
+sh omega,oil_fat,1
+sh 41,oil_fat,1
+primevre,oil_fat,0
+o3,oil_fat,0
+tournesol,oil_fat,0
+colza,oil_fat,0
+pepin raisin,oil_fat,0
+jb,processed_meat,0
+j b,processed_meat,0
+jbn,processed_meat,0
+blc plt,processed_meat,0
+bl plt,processed_meat,0
+blc poulet,processed_meat,0
+blc pl,processed_meat,0
+blc dde,processed_meat,0
+blc dinde,processed_meat,0
+blanc plt,processed_meat,0
+fine blc,processed_meat,0
+tr roti,processed_meat,0
+t roti,processed_meat,0
+roti porc tr,processed_meat,0
+filet poulet tr,processed_meat,0
+tr filet,processed_meat,0
+tr filet poulet,processed_meat,0
+bon paris,processed_meat,0
+bparis,processed_meat,0
+knacki,processed_meat,0
+knack ball,processed_meat,0
+cordon,processed_meat,0
+pane plt,processed_meat,0
+panes poulet,processed_meat,0
+pane,processed_meat,0
+wing,processed_meat,0
+tender,processed_meat,0
+tenders,processed_meat,0
+montbeliard,processed_meat,0
+morteau,processed_meat,0
+bloc foie gras,processed_meat,0
+fg canard,processed_meat,0
+fg,processed_meat,0
+merg,processed_meat,0
+chipo,processed_meat,0
+chipos,processed_meat,0
+saucis,processed_meat,0
+sauc sec,processed_meat,0
+sauc seche,processed_meat,0
+sauc strasbourg,processed_meat,0
+sauc francfort,processed_meat,0
+jambon paris,processed_meat,0
+poitrine fume,processed_meat,0
+tr bacon,processed_meat,0
+all fum,processed_meat,0
+allum fum,processed_meat,0
+lardon fume,processed_meat,0
+pat campagne,processed_meat,0
+jbon,processed_meat,0
+des jbon,processed_meat,0
+fine tr jbon,processed_meat,0
+blc plet,processed_meat,0
+blc poul,processed_meat,0
+allumet fum,processed_meat,0
+allumette fume,processed_meat,0
+emince plt,poultry,0
+emince poulet,poultry,0
+emince dinde,poultry,0
+emince,poultry,0
+esc dinde,poultry,0
+esc plt,poultry,0
+esc poulet,poultry,0
+esc dde,poultry,0
+dde,poultry,0
+coq aile,poultry,0
+sh limousin,meat_red,0
+hache,meat_red,0
+vh,meat_red,0
+steak vbf,meat_red,0
+pulpe tomate,vegetable,0
+pulpe,vegetable,0
+polpa,vegetable,0
+pelees,vegetable,0
+tomate pelee,vegetable,0
+tomate concassee,vegetable,0
+chair tomate,vegetable,0
+passata,vegetable,0
+coulis tomate,vegetable,0
+puree tomate,vegetable,0
+asp,vegetable,0
+asp blc,vegetable,0
+har,vegetable,0
+hv,vegetable,0
+pois,vegetable,0
+petit pois carotte,vegetable,0
+champignon paris,vegetable,0
+cornichon frais,vegetable,0
+poiv,vegetable,0
+haricot coco,vegetable,0
+poivron vert,vegetable,0
+olive,savory_snack,0
+oliv,savory_snack,0
+olive verte,savory_snack,0
+olive noire,savory_snack,0
+olive nre,savory_snack,0
+oliv vrt,savory_snack,0
+gressin,savory_snack,0
+tortilla nacho,savory_snack,0
+nacho,savory_snack,0
+nachip,savory_snack,0
+tuile paprika,savory_snack,0
+aperifruit,savory_snack,0
+cocktail aperitif,savory_snack,0
+pik croq,savory_snack,0
+sco sour cream,savory_snack,0
+cornichon,sauce_condiment,0
+sauc,sauce_condiment,0
+mout,sauce_condiment,0
+moutard,sauce_condiment,0
+vinaigret,sauce_condiment,0
+vinaig,sauce_condiment,0
+vinaig alc,sauce_condiment,0
+salsa,sauce_condiment,0
+bolo,sauce_condiment,0
+capres,sauce_condiment,0
+condiment,sauce_condiment,0
+bouillon,grocery_other,0
+bouil,grocery_other,0
+tab bouillon,grocery_other,0
+tab bouil,grocery_other,0
+tab kub,grocery_other,0
+kub,grocery_other,0
+fond veau,grocery_other,0
+fond volaille,grocery_other,0
+fumet,grocery_other,0
+court bouillon,grocery_other,0
+cube bouillon,grocery_other,0
+sucre vanille alsa,grocery_other,0
+orange jus,fruit,1
+orange a jus,fruit,0
+clem,fruit,0
+pom golden,fruit,0
+pom gala,fruit,0
+golden,fruit,0
+gala,fruit,0
+granny,fruit,0
+pink lady,fruit,0
+conference,fruit,0
+williams,fruit,0
+banan,fruit,0
+mandar,fruit,0
+raisin blanc,fruit,0
+raisin noir,fruit,0
+raisin italia,fruit,0
+raisin rose,fruit,0
+raisin rouge,fruit,0
+oranges jus,fruit,1
+prepa fraise,fruit_processed,1
+prepa myrtille,fruit_processed,1
+prepa framboise,fruit_processed,1
+prepa fruit,fruit_processed,0
+dess fruit,fruit_processed,0
+dess frt,fruit_processed,0
+dess frts,fruit_processed,0
+pom nat,fruit_processed,0
+compot,fruit_processed,0
+andros pomme,fruit_processed,0
+yrt,yogurt,0
+yao,yogurt,0
+pan 0,yogurt,0
+pan0,yogurt,0
+bifi,yogurt,0
+bifidus,yogurt,0
+bif nature,yogurt,0
+velou,yogurt,0
+velou fruix,yogurt,0
+yaourt vanille,yogurt,0
+brasse,yogurt,0
+ss pan,yogurt,0
+fr pan,yogurt,0
+fruit pan,yogurt,0
+fruit panach,yogurt,0
+fruit pana,yogurt,0
+fr panac,yogurt,0
+skyr nature,yogurt,0
+fbl,yogurt,0
+fb,yogurt,0
+frais fruit,yogurt,0
+p filous,yogurt,0
+petits filous,yogurt,0
+yao grec,yogurt,0
+fromage blc,yogurt,0
+from blc,yogurt,0
+from blanc,yogurt,0
+fromage frais,yogurt,0
+lt demi,milk,0
+lt 1 2,milk,0
+lt ecr,milk,0
+lt uht,milk,0
+lt entier,milk,0
+lt,milk,0
+ml 0g,milk,0
+boisson lactee,milk,0
+candy up,milk,0
+candyup,milk,0
+salakis,cheese,0
+minibaby,cheese,0
+mini baby,cheese,0
+mini babybel,cheese,0
+coulo,cheese,0
+coulom,cheese,0
+st albray,cheese,0
+saint albray,cheese,0
+carrement,cheese,0
+chaussee,cheese,0
+aperic,cheese,0
+emm,cheese,0
+emmen,cheese,0
+chev,cheese,0
+buch chevre,cheese,0
+buche chvre,cheese,0
+mimol,cheese,0
+st marcellin,cheese,0
+saint marcellin,cheese,0
+toque,cheese,0
+billes mozza,cheese,0
+emm rape,cheese,1
+emmental rape,cheese,1
+rape emmental,cheese,0
+rape,cheese,-1
+burger emm,cheese,0
+tr burger,cheese,0
+chaumes,cheese,0
+p louis,cheese,0
+petit louis,cheese,0
+kiri creme,cheese,0
+boursi,cheese,0
+pyrenee,cheese,0
+pyrenees,cheese,0
+maroilles,cheese,0
+rouy,cheese,0
+tartiner,cheese,0
+plat raclette,cheese,0
+ppc,dairy_dessert,0
+petit pot creme,dairy_dessert,0
+ile,dairy_dessert,0
+ile flot,dairy_dessert,0
+lieg,dairy_dessert,0
+liegeoi,dairy_dessert,0
+cr caramel,dairy_dessert,0
+cr cara,dairy_dessert,0
+cr oeuf,dairy_dessert,0
+creme oeuf,dairy_dessert,0
+cr dessert,dairy_dessert,0
+cr dess,dairy_dessert,0
+cr vanille,dairy_dessert,0
+riz van,dairy_dessert,0
+riz vanille,dairy_dessert,0
+riz nat,dairy_dessert,0
+riz lt,dairy_dessert,0
+semoule van,dairy_dessert,0
+semoule vanille,dairy_dessert,0
+semoule nappe,dairy_dessert,0
+semoule lt,dairy_dessert,0
+mousse chocolat noir,dairy_dessert,0
+mous choc,dairy_dessert,0
+danet,dairy_dessert,0
+dan choc,dairy_dessert,0
+crem choc,dairy_dessert,0
+lt dessert,dairy_dessert,0
+beur,butter_cream,0
+beur dx,butter_cream,0
+beur doux,butter_cream,0
+beur 1 2,butter_cream,0
+beur ds,butter_cream,0
+pl beur,butter_cream,0
+pl beurre,butter_cream,0
+plaquette beurre,butter_cream,0
+pl tendre,butter_cream,0
+cr fraiche,butter_cream,0
+cr epaisse,butter_cream,0
+cr liquide,butter_cream,0
+cr entiere,butter_cream,0
+cr legere,butter_cream,0
+crem uht,butter_cream,0
+crem fr,butter_cream,0
+crem,butter_cream,0
+cr uht,butter_cream,0
+biscot sucree,pastry,0
+bisc,pastry,0
+madel,pastry,0
+madelein,pastry,0
+tartelet,pastry,0
+brioch,pastry,0
+gache,pastry,0
+crois,pastry,0
+clafouti,pastry,0
+sble,pastry,0
+sables,pastry,0
+genoise,pastry,0
+pt beurre,pastry,0
+pt quatre,pastry,0
+pains choc,pastry,0
+pain choc,pastry,0
+p choc,pastry,0
+p lait,pastry,0
+pt lu,pastry,0
+barre cereal,pastry,0
+barr cereal,pastry,0
+barr cerea,pastry,0
+bte champs,pastry,0
+champ elysee,pastry,0
+champ ely,pastry,0
+champ el,pastry,0
+champs elysees,pastry,0
+gauf,pastry,0
+choco bn,pastry,0
+prince choco,pastry,0
+cooky,pastry,0
+cookies choc,pastry,0
+crep,pastry,0
+creme sucree,pastry,0
+brownies,pastry,0
+gouter,pastry,0
+quat quart,pastry,0
+roule fraise,pastry,0
+feuillete pomme,pastry,0
+coco sable,pastry,0
+mad choco,pastry,0
+petit eco,pastry,0
+carre abricot,pastry,0
+grille pomme,pastry,0
+coffret,sweets,0
+coffret choc,sweets,0
+revil,sweets,0
+dragee chewing,sweets,0
+drag,sweets,0
+drag chloro,sweets,0
+hlw,sweets,1
+et hlw,sweets,0
+tab hlw,sweets,0
+assortiment choc,sweets,0
+cda,sweets,0
+mini rocher,sweets,0
+oeuf feuill,sweets,0
+ballotin,sweets,0
+escargot choc,sweets,0
+bonb,sweets,0
+suc,sweets,0
+sucet,sweets,0
+tab lait,sweets,0
+tab noir,sweets,0
+noir degustation,sweets,0
+pat fruit,sweets,0
+mms,sweets,0
+menthe claire,sweets,0
+pate noisette,sugar_spread,0
+pate speculoos,sugar_spread,0
+pat noisette,sugar_spread,0
+pate choco,sugar_spread,0
+pat choco,sugar_spread,0
+pat caramel,sugar_spread,0
+pat a tart,sugar_spread,0
+pate a tart,sugar_spread,0
+gelee,sugar_spread,0
+gelee mure,sugar_spread,0
+gelee cassis,sugar_spread,0
+gelee framboise,sugar_spread,0
+gelee coing,sugar_spread,0
+conf fraise,sugar_spread,0
+conf abricot,sugar_spread,0
+confit fraise,sugar_spread,0
+morceau sucre,sugar_spread,0
+suc poudre,sugar_spread,0
+suc vanille,sugar_spread,0
+sucre morceaux,sugar_spread,0
+suc canne,sugar_spread,0
+bonne maman fraise,sugar_spread,0
+bonne maman abricot,sugar_spread,0
+bonne maman framboise,sugar_spread,0
+bonne maman myrtille,sugar_spread,0
+pate arachide,nuts_seeds,0
+pate cacahuete,nuts_seeds,0
+pat cacahuete,nuts_seeds,0
+cocktail graine,nuts_seeds,0
+cockt grain,nuts_seeds,0
+cocktail grain,nuts_seeds,0
+cacah,nuts_seeds,0
+cajoux,nuts_seeds,0
+chataigne nature,nuts_seeds,0
+noix,nuts_seeds,-1
+noix cerneaux,nuts_seeds,0
+bdc,nuts_seeds,0
+chata,nuts_seeds,0
+cacahouet,nuts_seeds,0
+cocktail sans sel,nuts_seeds,0
+raisin sultanine,fruit_dried,0
+prunx,fruit_dried,0
+pruneaux,fruit_dried,0
+abricots secs,fruit_dried,0
+raisin sultan,fruit_dried,0
+cassis surgele,fruit_berry,0
+fr rouge,fruit_berry,0
+plt fraise,fruit_berry,0
+jeun pousse,vegetable_leafy,0
+feuil chene,vegetable_leafy,0
+epin,vegetable_leafy,0
+epinards,vegetable_leafy,0
+ble,grain_refined,-1
+spaghetton,grain_refined,0
+capell,grain_refined,0
+lingui,grain_refined,0
+spag,grain_refined,0
+spagh,grain_refined,0
+coquil,grain_refined,0
+torsad,grain_refined,0
+torsade,grain_refined,0
+riz basmati,grain_refined,0
+riz thai,grain_refined,0
+riz long,grain_refined,0
+riz rond,grain_refined,0
+bles tendre,grain_refined,0
+couscous,grain_refined,0
+couscous fin,grain_refined,0
+couscous moyen,grain_refined,0
+cousc moyen,grain_refined,0
+couscous gros,grain_refined,0
+semoul,grain_refined,0
+far ble,grain_refined,0
+far fluide,grain_refined,0
+far,grain_refined,1
+nouil,grain_refined,0
+pate,grain_refined,-1
+riz noir,grain_whole,1
+riz cpl,grain_whole,1
+spaghetti cpl,grain_whole,1
+pate cpl,grain_whole,1
+penne cpl,grain_whole,1
+ble noir,grain_whole,0
+far ble noir,grain_whole,0
+floc avoine,grain_whole,0
+flocon,grain_whole,0
+floc,grain_whole,0
+flocon davoine,grain_whole,0
+riz rouge,grain_whole,0
+far complete,grain_whole,0
+far sarrasin,grain_whole,0
+cpl,grain_whole,0
+pdm complet,bread_whole,0
+pdm cpl,bread_whole,0
+pdm cereale,bread_whole,0
+pdm cereal,bread_whole,0
+ams complet,bread_whole,0
+ams complete,bread_whole,0
+ams cereale,bread_whole,0
+ams cereal,bread_whole,0
+ams cpl,bread_whole,0
+tranche complete,bread_whole,0
+biscotte complete,bread_whole,0
+biscot complete,bread_whole,0
+biscot compl,bread_whole,0
+bisc complete,bread_whole,0
+pain compl,bread_whole,0
+pain cpl,bread_whole,0
+burger complet,bread_whole,1
+burger cplt,bread_whole,1
+pain sandw cereale,bread_whole,1
+pdm,bread,0
+ams,bread,0
+ssa,bread,0
+pain ss croute,bread,0
+bag,bread,0
+bague,bread,0
+froment,bread,0
+biscot,bread,0
+p grill,bread,0
+pt p grill,bread,0
+ppg,bread,0
+tartine,bread,0
+bun,bread,0
+buns,bread,0
+maxi tranche,bread,0
+maxi ssa,bread,0
+mie nature,bread,0
+americ sandw,bread,0
+americain sandwich,bread,0
+ssa briochee,bread,0
+peta riz,breakfast_cereal,0
+petal,breakfast_cereal,0
+petale riz,breakfast_cereal,0
+petale ble,breakfast_cereal,0
+cereal,breakfast_cereal,0
+cereale,breakfast_cereal,-1
+fourre choco,breakfast_cereal,0
+gir,prepared_meal,0
+girasoli,prepared_meal,0
+pizz,prepared_meal,0
+pizzaiolo,prepared_meal,0
+cousc royal,prepared_meal,0
+couscous royal,prepared_meal,0
+couscs,prepared_meal,0
+couscs royale,prepared_meal,0
+couscous poulet,prepared_meal,0
+couscous legume,prepared_meal,0
+couscous garni,prepared_meal,0
+crepe jbn,prepared_meal,0
+crepe champignon,prepared_meal,0
+crep jambon,prepared_meal,0
+tarte saumon,prepared_meal,0
+tarte poireaux,prepared_meal,0
+tarte legume,prepared_meal,0
+tarte fromage,prepared_meal,0
+saumon marie,prepared_meal,0
+nugget vegetal,prepared_meal,0
+lasag,prepared_meal,0
+lasag bolognaise,prepared_meal,0
+plat,prepared_meal,0
+box,prepared_meal,0
+pates box,prepared_meal,0
+quich,prepared_meal,0
+wraps,prepared_meal,0
+hach parm,prepared_meal,0
+hach parmentier,prepared_meal,0
+parment,prepared_meal,0
+salade pates,prepared_meal,0
+cannelloni,prepared_meal,0
+quenel,prepared_meal,0
+quenelle,prepared_meal,0
+quenelle nature,prepared_meal,1
+brandade,prepared_meal,0
+acra,prepared_meal,0
+accra,prepared_meal,0
+cannelo,prepared_meal,0
+steak soja,legume,0
+steak vegetal,legume,0
+ht vert soja,legume,0
+lentil,legume,0
+pois cass,legume,0
+pois chich,legume,0
+har rge,legume,0
+har blc,legume,0
+flageol,legume,0
+feves,legume,0
+saum,fish,0
+saum fum,fish,0
+saumon fume,fish,0
+sf,fish,0
+sard,fish,0
+sardin,fish,0
+maquer,fish,0
+maqx,fish,0
+mqx,fish,0
+mq,fish,0
+fritur,fish,0
+friture,fish,0
+thon entier,fish,0
+thon naturel,fish,0
+calam,fish,0
+beignet calamar,fish,0
+colin alaska,fish,0
+truite fumee,fish,0
+truit,fish,0
+cabillau,fish,0
+crevet,fish,0
+filet maquereau,fish,0
+filets maquereaux,fish,0
+hareng doux,fish,0
+dos cabillaud,fish,0
+dos colin,fish,0
+bat poisson,fish,0
+batonnet surimi,fish,0
+moule cuite,fish,0
+moules marinieres,fish,0
+moule fraiche,fish,0
+moule bouchot,fish,0
+moule,fish,-1
+pl pdt,potato,0
+rape pdt,potato,0
+rape pomme terre,potato,0
+pomme noisettes,potato,0
+frites four,potato,0
+pom terre,potato,0
+p de t,potato,0
+p d t,potato,0
+choux fleur,vegetable_cruciferous,0
+choufleur,vegetable_cruciferous,0
+brocolis,vegetable_cruciferous,0
+choux brux,vegetable_cruciferous,0
+menthe fraiche,herb_spice,0
+menthe bouquet,herb_spice,0
+poiv noir,herb_spice,0
+poivre moulin,herb_spice,0
+herbes provence,herb_spice,0
+persil plat,herb_spice,0
+gingembre,herb_spice,0
+piment,herb_spice,0
+piment vert,herb_spice,0
+menthe teisseire,soft_drink,0
+grenad teisseire,soft_drink,0
+sirop teisseire,soft_drink,0
+grenadine,soft_drink,0
+tourtel,soft_drink,0
+ice t,soft_drink,0
+icetea,soft_drink,0
+sir,soft_drink,0
+sir menthe,soft_drink,0
+sir fram,soft_drink,0
+sir cass,soft_drink,0
+boisson petillante,soft_drink,0
+boisson citron,soft_drink,0
+sans alcool,soft_drink,1
+cappu,coffee_tea,0
+capp,coffee_tea,0
+choco instant,coffee_tea,0
+choc poudre,coffee_tea,0
+chocolat instantane,coffee_tea,0
+macchiato,coffee_tea,0
+tnr,coffee_tea,0
+earl grey,coffee_tea,0
+tea,coffee_tea,0
+caps,coffee_tea,0
+capsules,coffee_tea,0
+lor,coffee_tea,0
+infus,coffee_tea,0
+nesc,coffee_tea,0
+caf,coffee_tea,0
+cranberry juice,juice,0
+ocean spray,juice,0
+pj orange,juice,1
+pur jus orange,juice,1
+multivit,juice,0
+ace,juice,0
+vittel bouchon,water,0
+cristal,water,0
+eau crist,water,0
+pellegr,water,0
+jack daniels,alcohol,0
+jack daniel,alcohol,0
+jameson,alcohol,0
+ballantines,alcohol,0
+absolut,alcohol,0
+smirnoff,alcohol,0
+bacardi,alcohol,0
+havana,alcohol,0
+chivas,alcohol,0
+johnnie walker,alcohol,0
+champ brut,alcohol,0
+bordx,alcohol,0
+cdr,alcohol,0
+cotes du rhone,alcohol,0
+bdx,alcohol,0
+cr glac,ice_cream,0
+crm glac,ice_cream,0
+crm gl,ice_cream,0
+crm glacee,ice_cream,0
+b j,ice_cream,0
+bac van,ice_cream,0
+bac vanille,ice_cream,0
+bac vanil,ice_cream,0
+bat van,ice_cream,0
+mini magnum,ice_cream,0
+praliss,ice_cream,0
+pralissim,ice_cream,0
+gl vanille,ice_cream,0
+cones,ice_cream,0
+cornets,ice_cream,0
+sorb,ice_cream,0
+petits pots,baby_food,0
+dch,body_care,0
+dche,body_care,0
+dch int,body_care,0
+gel dch,body_care,0
+dche h,body_care,0
+sav,body_care,0
+savo,body_care,0
+d b,body_care,0
+bat tige,body_care,0
+batonnet tige,body_care,0
+cartouche rasoir,body_care,0
+cartouche mach,body_care,0
+cartouches fusion,body_care,0
+gel antibact,body_care,0
+gel antibacterien,body_care,0
+eau de cologne,body_care,0
+edc,body_care,0
+snx,body_care,0
+bain douche,body_care,0
+cr main,body_care,0
+cr corps,body_care,0
+soin main,body_care,0
+lt corps,body_care,0
+rasoirs,body_care,0
+jetable rasoir,body_care,0
+mach 3,body_care,0
+fusion,body_care,0
+venus,body_care,0
+sp deo,body_care,0
+deo sp,body_care,0
+bille,body_care,0
+deo bille,body_care,0
+den,oral_care,1
+dentif,oral_care,1
+i8,oral_care,1
+list,oral_care,0
+psa,oral_care,1
+bdd,oral_care,0
+bdent,oral_care,0
+brosse dents,oral_care,0
+fraich dent,oral_care,0
+blancheur dent,oral_care,0
+sensit,oral_care,0
+isio 4 dents,oral_care,0
+b dent,oral_care,0
+bab,oral_care,-1
+ash,hair_care,0
+ap sh,hair_care,0
+colo,hair_care,0
+ser cheveux,hair_care,0
+masque cheveu,hair_care,0
+gel fix,hair_care,0
+gel fixant,hair_care,0
+spray fix,hair_care,0
+mousse coiffante,hair_care,0
+shpg,hair_care,0
+shamping,hair_care,0
+sh,hair_care,0
+pot cr,beauty,0
+cr jour,beauty,0
+cr nuit,beauty,0
+cr visage,beauty,0
+cr hydra,beauty,0
+gel nett,beauty,0
+gel nettoyant visage,beauty,0
+lingette demaq,beauty,0
+demaquil,beauty,0
+eau demaq,beauty,0
+nett visage,beauty,0
+tonique,beauty,0
+coton demaq,beauty,0
+pansemen,health,0
+gel hydroalcool,health,0
+gel hydro,health,0
+masques chirurgicaux,health,0
+band mercurochrome,health,0
+mercurochrome,health,0
+alcool 90,health,0
+ps,feminine_hygiene,0
+ps large,feminine_hygiene,0
+serv norm,feminine_hygiene,0
+serv ultra,feminine_hygiene,0
+serv super,feminine_hygiene,0
+serv long,feminine_hygiene,0
+prot lingerie,feminine_hygiene,0
+pl nrl,feminine_hygiene,0
+serv ultra norm,feminine_hygiene,0
+serviettes ultra,feminine_hygiene,0
+lsv,laundry,0
+lsv liq,laundry,0
+lessiv,laundry,0
+assoup,laundry,0
+adouc,laundry,0
+less liq,laundry,0
+less poudre,laundry,0
+caps ariel,laundry,0
+liq vais,dishwashing,0
+liq vaiss,dishwashing,0
+vaissel,dishwashing,0
+tab lave,dishwashing,0
+boule inox,dishwashing,0
+boules inox,dishwashing,0
+all 1,dishwashing,0
+tout en 1 vaisselle,dishwashing,0
+lv,dishwashing,0
+deboucheur canalis,cleaning,0
+canalisation,cleaning,0
+nettoy,cleaning,0
+desinf,cleaning,0
+lingettes,cleaning,0
+ling,cleaning,0
+sp nett,cleaning,0
+gel javel,cleaning,0
+past javel,cleaning,0
+pastille javel,cleaning,0
+eponges,cleaning,0
+gratounette,cleaning,0
+sac aspi,cleaning,0
+sacs aspirateur,cleaning,0
+gant confort,cleaning,0
+gant taille,cleaning,0
+gant sensib,cleaning,0
+gant latex menage,cleaning,0
+canard gel,cleaning,0
+acide chlorhydrique,cleaning,0
+acide chlorhydr,cleaning,0
+acetone,cleaning,0
+dissolvant menager,cleaning,0
+mouchoirs boite,paper,0
+bte mouchoir,paper,0
+etui mouchoir,paper,0
+mouchoirs ultra,paper,0
+essuie tt,paper,0
+ess tt,paper,0
+et 3p,paper,0
+mouchoirs etui,paper,0
+p toilette,paper,0
+pt hyg,paper,0
+boite mouch,paper,0
+sacs liens,kitchen_supplies,0
+sac lien,kitchen_supplies,0
+sac pbl,kitchen_supplies,0
+sacs coul,kitchen_supplies,0
+serv 24,kitchen_supplies,0
+serv 25cm,kitchen_supplies,0
+serv 33,kitchen_supplies,0
+serv 40,kitchen_supplies,0
+serviette 33,kitchen_supplies,0
+serv dec,kitchen_supplies,0
+serv decor,kitchen_supplies,0
+serv cocktail,kitchen_supplies,0
+gob,kitchen_supplies,0
+gobelets,kitchen_supplies,0
+verre jetable,kitchen_supplies,0
+assiette dessert carton,kitchen_supplies,0
+papier alu,kitchen_supplies,0
+film,kitchen_supplies,0
+pap cuisson,kitchen_supplies,0
+pap alu,kitchen_supplies,0
+sac coulissant,kitchen_supplies,0
+chauffe plat,home_goods,0
+chauffe plats,home_goods,0
+cheville,home_goods,0
+chev frapper,home_goods,0
+chev bet,home_goods,0
+patin,home_goods,0
+visserie,home_goods,0
+equerre metal,home_goods,0
+ampoules,home_goods,0
+led e27,home_goods,0
+bloc tiroir,home_goods,0
+ciseau cuisine,home_goods,0
+combine dch,home_goods,0
+combine douche,home_goods,0
+flexible dch,home_goods,0
+pommeau dch,home_goods,0
+pommeau douche,home_goods,0
+bloc a4,stationery_books,0
+bloc a5,stationery_books,0
+f bristol,stationery_books,0
+bristol,stationery_books,0
+fbristol,stationery_books,0
+fbrist,stationery_books,0
+4 couleur,stationery_books,0
+4 couleurs,stationery_books,0
+souris tipp ex,stationery_books,0
+tipp ex,stationery_books,0
+tipp,stationery_books,0
+pochettes perforees,stationery_books,0
+pochette perforee,stationery_books,0
+pperf,stationery_books,0
+p perf,stationery_books,0
+pochette coin,stationery_books,0
+pochette cd,stationery_books,0
+surlig,stationery_books,0
+gom,stationery_books,0
+craies,stationery_books,0
+gommes,stationery_books,0
+cable hdmi,electronics,0
+piles aa,electronics,0
+piles aaa,electronics,0
+lr6,electronics,0
+lr3,electronics,0
+lr 6,electronics,0
+lr 3,electronics,0
+lr03,electronics,0
+bouilloir,electronics,0
+switch,electronics,0
+bloc prise,electronics,0
+bloc multiprise,electronics,0
+bab seche,electronics,0
+seche cheveu,electronics,0
+sac cab,deposit,0
+sp95,fuel,0
+sp98,fuel,0
+sp 95,fuel,0
+sp 98,fuel,0
+sp95 e10,fuel,0
+gazole,fuel,0
+gasoil,fuel,0
+carburant,fuel,0
+superethanol,fuel,0
+cape bain,baby_care,0
+os canin,pet_care,0

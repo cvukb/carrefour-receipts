@@ -22,39 +22,46 @@ Carrefour API ──(curl/cookies)──▶ JSON / CSV in data/
    raw schema in DuckDB
         │
         ▼  dbt
-   staging  ──▶  intermediate  ──▶  marts  ──▶  marts/analytics
+   staging  ──▶  marts  ──▶  marts/analytics
 ```
 
 ## Layers
 
-- **staging** (views) — one model per raw entity, renamed/typed: `stg_receipts`,
-  `stg_receipt_lines`, `stg_loyalty`, `stg_payments`.
-- **intermediate** (tables) — enrichment that needs Python:
-  - `int_loyalty_matched` — the fidélité one-to-one join.
-  - `int_product_categorized` — keyword product categorization.
+- **staging** (views) — one model per raw entity, renamed/typed (`stg_receipts`,
+  `stg_receipt_lines`, `stg_orders`, `stg_loyalty`...). They read the raw tables through
+  the `raw_table` macro, which tolerates missing tables and columns.
 - **marts** (tables) — the star schema: facts `fct_receipts`, `fct_receipt_lines`,
-  `fct_loyalty_lines` and dimension `dim_date`.
-- **marts/analytics** (tables) — presentation KPIs: `mart_monthly_spend`,
-  `mart_category_insights`, `mart_product_prices`, `mart_quantities`, built over the
-  gap-free `dim_month_spine`.
+  `fct_orders`, `fct_order_lines`, `fct_payments`, `fct_loyalty`; dimensions
+  `dim_products` (a Python model: classification and pack sizes), `dim_subcategories`,
+  `dim_date`.
+- **marts/analytics** (tables) — `int_purchases` and `int_purchase_lines` union both
+  channels; the `mart_*` KPIs are built on them, over the gap-free `dim_month_spine`.
 
 ## Conventions
 
 - `stg_*` clean & rename only; `int_*` enrich; `fct_*`/`dim_*` are the consumable star
   schema; `mart_*` are aggregate/presentation models.
-- Thresholds for the Python models are environment-driven (`config.py`), not dbt vars —
-  dbt vars are not visible inside dbt-duckdb Python models.
+- Discounts, coupons and cagnotte amounts are positive everywhere from staging on, even
+  where the API reports a negative movement.
+- An unknown amount is NULL, never 0.
 
 {% enddocs %}
 
 
-{% docs product_categorization %}
-Product labels are classified into a coarse `category` (food / hygiene_beauty / household
-/ other) and a finer `subcategory` by fuzzy-matching (rapidfuzz `partial_ratio`) against
-the curated `seed_product_categories` keyword table. A label scoring below
-`config.CATEGORY_MATCH_THRESHOLD` gets a NULL category and falls back to the VAT-based
-heuristic (`vat_category`) downstream. Logic lives in
-`carrefour_receipts_api.categorization` (no fastembed required, so it runs in CI).
+{% docs product_classification %}
+One row per distinct product label, with its subcategory and pack size, both read from the
+label itself. Three sources, in this order (`classified_by`): `local` decisions
+(`data/product_labels.csv`, written by `make classify` and corrected by hand), generic
+French keywords (`seed_product_keywords`), and otherwise the VAT rate alone, which only
+gives a coarse `category`. Logic: `carrefour_receipts_api.categorization`.
+{% enddocs %}
+
+
+{% docs loyalty_coverage %}
+Cagnotte earned and spent per month, with the origin of the figure. The loyalty history
+only reaches back about a year; earlier months are summed from the receipts, which report
+the same cagnotte (`total_deferred_discount`). Months where no source mentions it are
+`unknown`, with a NULL amount: a zero there would be a guess.
 {% enddocs %}
 
 

@@ -43,40 +43,45 @@ from carrefour_receipts_api.logging_config import get_logger
 
 logger = get_logger(__name__)
 
-# Loyalty history fields that hold numeric amounts (coerced to float so dlt types them
-# DOUBLE uniformly — burned is int on some rows, float on others, which would otherwise
-# make dlt split it into a variant column).
-_LOYALTY_NUMERIC = ("earned", "burned")
+# Amount and weight fields, wherever they sit in a document. dlt types a column from the
+# first value it sees: a discount is usually 0 (int), so it picks BIGINT and then routes
+# the genuine decimals (-1.1) to a separate "variant" column that nobody reads. Coercing
+# to float keeps a single DOUBLE column. Loyalty amounts may also be "0,21" strings.
+_RECEIPT_AMOUNTS = frozenset(
+    {
+        "immediateDiscount",
+        "unitPrice",
+        "totalPrice",
+        "weight",
+        "amount",
+        "amountWithVat",
+        "totalAmountWithVat",
+        "totalPaidAmount",
+        "totalAmountBeforeDiscount",
+        "totalAmountImmediateDiscount",
+        "totalAmountDeferredDiscount",
+        "totalAmountVats",
+        "vatAmount",
+        "vatTotalProducts",
+    }
+)
+_LOYALTY_AMOUNTS = frozenset({"earned", "burned"})
+
+
+def _coerce_amounts(node: Any, fields: frozenset[str]) -> None:
+    """In place: turn every value held by one of ``fields`` into a float, at any depth."""
+    if isinstance(node, list):
+        for item in node:
+            _coerce_amounts(item, fields)
+    elif isinstance(node, dict):
+        for key, value in node.items():
+            if key in fields:
+                node[key] = _as_float(value)
+            else:
+                _coerce_amounts(value, fields)
 
 
 # --- Receipts ----------------------------------------------------------------
-# Product money fields that must stay decimal. dlt infers a column's type from the values
-# it sees: immediateDiscount is usually 0 (int), so dlt picks BIGINT and then silently
-# NULLs a genuine decimal like -1.1. Coercing to float forces a DOUBLE column.
-_RECEIPT_PRODUCT_FLOAT_FIELDS = ("immediateDiscount", "unitPrice", "totalPrice")
-
-
-def _coerce_receipt_numbers(record: dict[str, Any]) -> None:
-    """In place: force decimal-capable product fields to float so dlt types them DOUBLE."""
-    attributes = record.get("attributes")
-    if not isinstance(attributes, dict):
-        return
-    products = attributes.get("products")
-    items = products.get("product") if isinstance(products, dict) else None
-    if not isinstance(items, list):
-        return
-    for item in items:
-        if not isinstance(item, dict):
-            continue
-        for field in _RECEIPT_PRODUCT_FLOAT_FIELDS:
-            value = item.get(field)
-            if value is not None:
-                try:
-                    item[field] = float(value)
-                except (TypeError, ValueError):
-                    pass
-
-
 def iter_receipt_files(source_dir: str | Path) -> Iterator[dict[str, Any]]:
     """Yield each receipt-detail JSON document found under ``source_dir``.
 
@@ -95,7 +100,7 @@ def iter_receipt_files(source_dir: str | Path) -> Iterator[dict[str, Any]]:
             continue
         for record in doc if isinstance(doc, list) else [doc]:
             if record and isinstance(record, dict) and record.get("id"):
-                _coerce_receipt_numbers(record)
+                _coerce_amounts(record, _RECEIPT_AMOUNTS)
                 count += 1
                 yield record
             else:
@@ -128,19 +133,6 @@ def _to_float(value: str | None) -> float | None:
         return None
 
 
-def _coerce_loyalty_numbers(doc: dict[str, Any]) -> None:
-    """In place: coerce each history entry's amount fields to float (uniform DOUBLE)."""
-    history = doc.get("history")
-    if not isinstance(history, list):
-        return
-    for item in history:
-        if not isinstance(item, dict):
-            continue
-        for field in _LOYALTY_NUMERIC:
-            if field in item:
-                item[field] = _as_float(item[field])
-
-
 def iter_loyalty_files(source_dir: str | Path) -> Iterator[dict[str, Any]]:
     """Yield each monthly loyalty document (one ``history`` array per month) under
     ``source_dir``.
@@ -168,7 +160,7 @@ def iter_loyalty_files(source_dir: str | Path) -> Iterator[dict[str, Any]]:
         if not month:
             logger.warning("skipping_loyalty_doc_without_id", file=str(file))
             continue
-        _coerce_loyalty_numbers(doc)
+        _coerce_amounts(doc, _LOYALTY_AMOUNTS)
         by_month[str(month)] = doc  # later (more recent) file wins
 
     count = 0
@@ -220,39 +212,86 @@ def _first_offer_price(product_attrs: dict[str, Any]) -> dict[str, Any]:
     return price if isinstance(price, dict) else {}
 
 
+def _order_line(product: dict[str, Any], *, is_substitution: bool) -> dict[str, Any]:
+    """One flat record for a product line (``offers`` price pulled up)."""
+    attrs = product.get("attributes") or {}
+    quantity = attrs.get("quantity") or {}
+    picked = attrs.get("pickedQuantityPerWeight") or {}
+    price = _first_offer_price(attrs)
+    total = price.get("totalPrice") or {}
+    return {
+        "ean": attrs.get("ean"),
+        "title": attrs.get("title"),
+        "brand": attrs.get("brand"),
+        "packaging": attrs.get("packaging"),
+        "order_category_code": attrs.get("category"),
+        "order_line_index": attrs.get("orderLineIndex"),
+        "is_substitution": is_substitution,
+        "is_returnable_bag": bool(attrs.get("isReturnableBag")),
+        "qty_requested": _as_float(quantity.get("requested")),
+        "qty_delivered": _as_float(quantity.get("delivered")),
+        "qty_refunded": _as_float(quantity.get("refunded")),
+        "picked_weight_kg": _as_float(picked.get("value")) if picked.get("unit") == "KG" else None,
+        "unit_price": _as_float(price.get("price")),
+        "line_total": _as_float(total.get("requested")),
+        "delivered_total": _as_float(total.get("delivered")),
+        "refunded_total": _as_float(total.get("refunded")),
+        "immediate_discount": _as_float(total.get("immediateDiscount")),
+    }
+
+
+def _add_multi_buy_units(lines: list[dict[str, Any]], charges: Any) -> None:
+    """In place: give back their units to the articles sold in a multi-buy offer.
+
+    With "second one at -40%", the product list shows those articles with a quantity of
+    zero; the real units sit in ``allowanceCharges[].items`` and the discount next to
+    them. The discount is shared between the articles in proportion to their price.
+    """
+    by_ean = {line["ean"]: line for line in reversed(lines)}  # first line of each EAN wins
+    for charge in charges or []:
+        items = [i for i in charge.get("items") or [] if i.get("gtin") in by_ean]
+        totals = [(i.get("price") or {}).get("totalPrice") or {} for i in items]
+        delivered = [_as_float(t.get("delivered")) or 0.0 for t in totals]
+        for item, total, amount in zip(items, totals, delivered, strict=True):
+            line, quantity = by_ean[item["gtin"]], item.get("quantity") or {}
+            share = amount / sum(delivered) if sum(delivered) else 0.0
+            for field, extra in (
+                ("qty_requested", _as_float(quantity.get("requested"))),
+                ("qty_delivered", _as_float(quantity.get("delivered"))),
+                ("line_total", _as_float(total.get("requested"))),
+                ("delivered_total", amount),
+                ("immediate_discount", share * (_as_float(charge.get("amount")) or 0.0)),
+            ):
+                line[field] = (line[field] or 0.0) + (extra or 0.0)
+
+
 def _order_lines(attributes: dict[str, Any]) -> list[dict[str, Any]]:
-    """Flatten productList.categories[].products[] into one record per purchased line."""
+    """Flatten productList.categories[].products[] into one record per purchased line.
+
+    Articles chosen by the store to replace a missing one are nested under it. The list
+    is repeated under every line asking for the same article, hence kept once per EAN.
+    """
     product_list = attributes.get("productList")
     categories = product_list.get("categories") if isinstance(product_list, dict) else None
     if not isinstance(categories, list):
         return []
     lines: list[dict[str, Any]] = []
+    substitutes: dict[str, list[dict[str, Any]]] = {}
     for category in categories:
         if not isinstance(category, dict):
             continue
         for product in category.get("products") or []:
             if not isinstance(product, dict):
                 continue
-            attrs = product.get("attributes") or {}
-            quantity = attrs.get("quantity") or {}
-            price = _first_offer_price(attrs)
-            total = price.get("totalPrice") or {}
-            lines.append(
-                {
-                    "ean": attrs.get("ean"),
-                    "title": attrs.get("title"),
-                    "brand": attrs.get("brand"),
-                    "order_category_code": attrs.get("category"),
-                    "order_line_index": attrs.get("orderLineIndex"),
-                    "qty_requested": _as_float(quantity.get("requested")),
-                    "qty_delivered": _as_float(quantity.get("delivered")),
-                    "qty_refunded": _as_float(quantity.get("refunded")),
-                    "unit_price": _as_float(price.get("price")),
-                    "line_total": _as_float(total.get("requested")),
-                    "immediate_discount": _as_float(total.get("immediateDiscount")),
-                }
-            )
-    return lines
+            line = _order_line(product, is_substitution=False)
+            lines.append(line)
+            related = product.get("relationships")
+            replaced_by = related.get("substitution") if isinstance(related, dict) else None
+            substitutes[str(line["ean"])] = [
+                _order_line(substitute, is_substitution=True) for substitute in replaced_by or []
+            ]
+    _add_multi_buy_units(lines, attributes.get("allowanceCharges"))
+    return lines + [line for group in substitutes.values() for line in group]
 
 
 def _flatten_order(doc: dict[str, Any]) -> dict[str, Any]:
@@ -272,6 +311,10 @@ def _flatten_order(doc: dict[str, Any]) -> dict[str, Any]:
         "order_status": attrs.get("orderStatus"),
         "total_amount": _as_float(attrs.get("totalAmount")),
         "immediate_discount_amount": _as_float(attrs.get("immediateDiscountAmount")),
+        "promo_code_amount": sum(
+            _as_float(code.get("amount")) or 0.0 for code in attrs.get("promotionCodes") or []
+        ),
+        "loyalty_earned_amount": _as_float(attrs.get("totalEarnedAmount")),
         "vat_at_20": _as_float(attrs.get("vatAt20")),
         "vat_at_5": _as_float(attrs.get("vatAt5")),
         "slot_date_begin": slot.get("dateBegin"),

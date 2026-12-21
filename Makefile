@@ -1,15 +1,12 @@
-.PHONY: demo eval-assistant install install-ml lint format format-check typecheck test elt dbt build clean dashboard assistant docs-dbt docker-build docker-run auth-service
+.PHONY: classify demo eval-assistant install lint format format-check typecheck test elt dbt build clean dashboard assistant docs-dbt docker-build docker-run auth-service
 
 # Dev workflow. Requires `uv` (https://docs.astral.sh/uv/).
 
 # Modern data stack modules — mypy scope (legacy modules have unresolved typing debt).
-STACK := src/carrefour_receipts_api/config.py src/carrefour_receipts_api/db.py src/carrefour_receipts_api/demo_data.py src/carrefour_receipts_api/embeddings.py src/carrefour_receipts_api/matching.py src/carrefour_receipts_api/categorization.py src/carrefour_receipts_api/logging_config.py src/carrefour_receipts_api/elt src/carrefour_receipts_api/dashboard src/carrefour_receipts_api/auth_service src/carrefour_receipts_api/assistant
+STACK := src/carrefour_receipts_api/config.py src/carrefour_receipts_api/db.py src/carrefour_receipts_api/demo_data.py src/carrefour_receipts_api/categorization.py src/carrefour_receipts_api/logging_config.py src/carrefour_receipts_api/elt src/carrefour_receipts_api/dashboard src/carrefour_receipts_api/auth_service src/carrefour_receipts_api/assistant
 
 install:  ## Create the venv and install the full local stack (dev + `all` extra)
 	uv sync --extra all
-
-install-ml:  ## Full stack plus the semantic-matching extra (fastembed, ONNX — no torch)
-	uv sync --extra all --extra ml
 
 lint:  ## Ruff lint (whole codebase)
 	uv run ruff check src tests
@@ -43,14 +40,17 @@ dashboard:  ## Run the Streamlit analytics dashboard (needs `make build` first)
 assistant:  ## Run the dashboard incl. the NL financial assistant page (ASSISTANT_MODEL in .env)
 	uv run --extra dashboard --extra assistant streamlit run src/carrefour_receipts_api/dashboard/Dashboard.py --server.address=127.0.0.1
 
+classify:  ## Let the configured model classify your product labels (then `make dbt`)
+	uv run --extra elt --extra assistant python -m carrefour_receipts_api.assistant.classify
+
 eval-assistant:  ## Score the assistant on reference questions, on fictional data (uses your quota)
-	uv run --extra elt --extra analysis --extra assistant python tools/eval_assistant.py
+	uv run --extra elt --extra assistant python tools/eval_assistant.py
 
 DEMO_ENV := DUCKDB_PATH=$(CURDIR)/data/demo/demo.duckdb
 demo:  ## Dashboard on a fictional 3-year dataset (never touches your own database)
-	uv run --extra elt --extra analysis python -m carrefour_receipts_api.demo_data --out data/demo
-	uv run --extra elt --extra analysis python -m carrefour_receipts_api.elt.load --source data/demo/receipts --loyalty data/demo/loyalty --orders data/demo/orders --db data/demo/demo.duckdb --pipelines-dir data/demo/.dlt
-	cd transform && $(DEMO_ENV) uv run --extra elt --extra analysis dbt build --profiles-dir .
+	uv run --extra elt python -m carrefour_receipts_api.demo_data --out data/demo
+	uv run --extra elt python -m carrefour_receipts_api.elt.load --source data/demo/receipts --loyalty data/demo/loyalty --orders data/demo/orders --db data/demo/demo.duckdb --pipelines-dir data/demo/.dlt
+	cd transform && $(DEMO_ENV) uv run --extra elt dbt build --profiles-dir .
 	$(DEMO_ENV) uv run --extra dashboard --extra assistant streamlit run src/carrefour_receipts_api/dashboard/Dashboard.py --server.address=127.0.0.1
 
 auth-service:  ## Run the FastAPI auth service (browser login -> cookies) at :8000

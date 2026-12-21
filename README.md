@@ -58,7 +58,7 @@ make build          # load the JSON into DuckDB + rebuild the dbt models
 ```
 
 > `make elt` only *loads* files already on disk; the extractor is what calls Carrefour.
-> Do not run `make clean` once real history has accumulated: loyalty older than ~12
+> Do not run `make clean` once real history has accumulated: loyalty older than a few
 > months cannot be fetched again (rebuild only from archived extracts).
 
 > The browser login uses Playwright with a persistent profile to pass Cloudflare Turnstile.
@@ -76,7 +76,7 @@ places:
 | [docs/usage.md](docs/usage.md) | **Start here** — full walkthrough: auth → extract → build → dashboard → refresh |
 | [docs/architecture.md](docs/architecture.md) | End-to-end data flow and how the pieces fit |
 | [docs/api-extraction.md](docs/api-extraction.md) | Scraping & authentication (cookies, Cloudflare), extractors |
-| [docs/processing.md](docs/processing.md) | Matching, embeddings, categorization, loyalty merge key |
+| [docs/processing.md](docs/processing.md) | Product classification, loading rules, loyalty coverage, reconciliation |
 | [docs/dashboard.md](docs/dashboard.md) | Running the Streamlit dashboard (local + Docker) |
 | [docs/assistant.md](docs/assistant.md) | Natural-language SQL assistant (subscription, API or local; setup, architecture) |
 | [docs/deployment.md](docs/deployment.md) | Containerized batch ingestion (`make build` as a re-runnable job) |

@@ -12,6 +12,7 @@ See ``.env.example`` for the full list of supported variables.
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 from dotenv import find_dotenv, load_dotenv
 
@@ -73,15 +74,15 @@ RECEIPTS_SOURCE_DIR: str = _get("RECEIPTS_SOURCE_DIR", "tests/fixtures/receipts"
 LOYALTY_SOURCE_DIR: str = _get("LOYALTY_SOURCE_DIR", "tests/fixtures/loyalty")
 ORDERS_SOURCE_DIR: str = _get("ORDERS_SOURCE_DIR", "tests/fixtures/orders")
 
-# --- Product categorization (dbt Python model int_product_categorized) ------
-# Minimum similarity (0..1) for a seed keyword to classify a product label; below
-# it the label falls back to the VAT-based category. Env-driven (dbt vars aren't
-# visible to Python models).
-CATEGORY_MATCH_THRESHOLD: float = float(_get("CATEGORY_MATCH_THRESHOLD", "0.80"))
-# Opt-in to the fastembed (ONNX) semantic categorizer instead of rapidfuzz. Off by
-# default so CI (which installs only elt + analysis, not the ml extra) stays fast
-# and deterministic.
-CATEGORY_USE_EMBEDDINGS: bool = _get("CATEGORY_USE_EMBEDDINGS", "false").lower() == "true"
+# --- Product classification (dbt Python model dim_products) -------------------
+# Your own label -> subcategory decisions, written by `make classify` and meant to be
+# corrected by hand. They win over the generic keywords. Contains your real purchases:
+# keep it out of git. Relative paths start from the folder of `.env`, not from wherever
+# dbt happens to run.
+_env_file = find_dotenv(usecwd=True)
+PRODUCT_LABELS_FILE: Path = (Path(_env_file).parent if _env_file else Path.cwd()) / _get(
+    "PRODUCT_LABELS_FILE", f"{DATA_DIRECTORY}/product_labels.csv"
+)
 
 # --- Assistant (Pydantic AI text-to-SQL over the DuckDB marts) ---------------
 # "provider:model". The provider decides who pays:

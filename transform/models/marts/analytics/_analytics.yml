@@ -61,8 +61,8 @@ models:
 
   - name: mart_product_prices
     description: >
-      Per-product monthly average unit price per channel, with flags for frequently
-      bought products and staple food baskets. One row per (product_label, year_month,
+      Per-product monthly average unit price per channel, with a flag for frequently
+      bought products. One row per (product_label, year_month,
       channel).
     columns:
       - name: product_label
@@ -89,13 +89,52 @@ models:
         description: "Total item quantity bought in the month/channel (0 when no shopping)."
         tests: [not_null]
 
-  - name: mart_loyalty_savings
-    description: >
-      Monthly fidélité savings (store programme): cagnotte earned, burned and item
-      loyalty discount. One row per year_month; no channel (Drive has no fidélité).
+  - name: mart_loyalty_coverage
+    description: '{{ doc("loyalty_coverage") }}'
     columns:
       - name: year_month
         tests: [not_null, unique]
-      - name: loyalty_savings
-        description: "What fidélité gave back this month: cagnotte earned + item loyalty discount."
+      - name: coverage
+        description: "Source of `earned_amount`: operations, operations_empty, receipts or unknown."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["operations", "operations_empty", "receipts", "unknown"]
+      - name: earned_amount
+        description: "Cagnotte earned; NULL (never 0) when unknown."
+      - name: burned_amount
+        description: "Cagnotte spent, known from the payments for every month."
         tests: [not_null]
+      - name: earned_gap
+        description: "History minus receipts, on the months where both exist (bonuses without a receipt)."
+
+  - name: mart_loyalty_programmes
+    description: "Cagnotte earned per programme and month, on the receipts that detail it."
+
+  - name: mart_purchase_reconciliation
+    description: "One row per purchase: products minus discounts against the amount paid."
+    columns:
+      - name: purchase_id
+        tests: [not_null]
+      - name: gap
+        description: "Paid minus expected, in euros (0 when the purchase adds up)."
+        tests: [not_null]
+
+  - name: int_purchases
+    description: "One row per receipt or Drive order, both channels, cancelled orders excluded."
+    columns:
+      - name: purchase_id
+        tests: [not_null]
+      - name: is_return
+        tests: [not_null]
+
+  - name: int_purchase_lines
+    description: "One row per article bought, both channels, with quantities and net content."
+    columns:
+      - name: purchase_id
+        tests: [not_null]
+      - name: priced_quantity
+        description: "Kilograms for loose produce, articles otherwise."
+      - name: net_grams
+        description: "Grams bought (scale, or pack size in the label); NULL when unknown."

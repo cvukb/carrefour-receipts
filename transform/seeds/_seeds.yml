@@ -1,31 +1,54 @@
 version: 2
 
 seeds:
-  - name: seed_product_categories
+  - name: seed_subcategories
     description: >
-      Curated keyword -> (category, subcategory) reference used to classify product
-      labels. Hand-maintained (no PII); bootstrapped from the Drive-order subCategory
-      taxonomy. Consumed by the int_product_categorized Python model via rapidfuzz.
+      The product taxonomy. `diet` is the plant/animal origin (`mixed` when a product can
+      be either); `vat_rates` lists the French VAT rates its products can carry, which the
+      classifier uses to discard impossible answers.
     config:
       column_types:
-        priority: integer
+        vat_rates: varchar
     columns:
-      - name: keyword
-        description: "Lowercase keyword fuzzy-matched (substring) against a product label."
-        tests:
-          - not_null
+      - name: subcategory
+        tests: [not_null, unique]
       - name: category
-        description: "Coarse category assigned when this keyword wins."
         tests:
           - not_null
           - accepted_values:
               arguments:
                 values: ["food", "hygiene_beauty", "household", "other"]
+      - name: label_fr
+        tests: [not_null, unique]
+      - name: diet
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["plant", "animal", "mixed"]
+
+  - name: seed_product_keywords
+    description: >
+      Generic French grocery vocabulary (words, till abbreviations, national brands) ->
+      subcategory, matched word by word by carrefour_receipts_api.categorization. Holds no
+      personal data: decisions about your own labels live in `data/product_labels.csv`.
+    config:
+      column_types:
+        priority: integer
+    columns:
+      - name: keyword
+        tests: [not_null]
       - name: subcategory
-        description: "Finer label (e.g. fruit, dairy, dishwashing, oral_care)."
         tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('seed_subcategories')
+                field: subcategory
       - name: priority
-        description: "Tie-breaker: higher priority wins when similarity scores are close."
+        description: "1 for unambiguous words, 0 by default, -1 for brands and flavours."
         tests:
           - not_null
+          - accepted_values:
+              arguments:
+                values: [-1, 0, 1]
+                quote: false

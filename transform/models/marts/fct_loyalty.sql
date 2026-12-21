@@ -1,9 +1,9 @@
--- Operation-grain fidélité fact: one row per loyalty operation, with the cagnotte
--- earned and burned. Replaces the old line-grain fct_loyalty_lines (the API exposes
--- loyalty only at operation level, so there is no item match to a receipt line).
+-- Operation-grain fidélité fact: one row per cagnotte movement, for the extracted months
+-- only (see mart_loyalty_coverage for the whole period).
 select
     loyalty_operation_id,
     loyalty_date,
+    strftime(loyalty_date, '%Y-%m') as year_month,
     store,
     earned_amount,
     burned_amount,

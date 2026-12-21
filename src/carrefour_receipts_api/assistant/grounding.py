@@ -37,8 +37,9 @@ EXAMPLE_QUERIES: list[tuple[str, str]] = [
     ),
     (
         "Combien la cagnotte fidélité m'a fait gagner cette année ?",
-        "select round(sum(loyalty_savings), 2) as cagnotte_gagnee\n"
-        "from main.mart_loyalty_savings\n"
+        "select round(sum(earned_amount), 2) as cagnotte_gagnee,\n"
+        "  count(*) filter (coverage = 'unknown') as mois_inconnus\n"
+        "from main.mart_loyalty_coverage\n"
         "where year_month >= strftime(date_trunc('year', current_date), '%Y-%m')",
     ),
     (
@@ -121,9 +122,14 @@ def schema_card(db_path: str | None = None, manifest_path: Path | None = None) -
         "int_purchases), les deux canaux réunis.",
         "- Dépense d'un produit ou d'une catégorie : `total_after_discount` des lignes "
         "(int_purchase_lines) ou `spend` (mart_category_insights).",
-        "- « Panier moyen » : total payé divisé par le nombre d'achats (int_purchases).",
-        "- Prix moyen d'un produit : somme payée divisée par la quantité, pas la moyenne "
-        "des moyennes mensuelles.",
+        "- « Panier moyen » : total payé divisé par le nombre d'achats, remboursements exclus "
+        "(int_purchases, `not is_return`).",
+        "- Prix moyen d'un produit : `sum(total_price) / sum(priced_quantity)` (au kilo si "
+        "`is_sold_by_weight`, à l'article sinon), pas la moyenne des moyennes mensuelles.",
+        "- Types de produits : colonne `subcategory`, noms français dans dim_subcategories. "
+        "Préfère-la à un filtre sur le libellé, très abrégé sur les tickets.",
+        "- Cagnotte gagnée : mart_loyalty_coverage. `earned_amount` est NULL les mois où "
+        "`coverage = 'unknown'` : dis alors que le total est partiel, ne parle jamais de 0 €.",
         "",
     ]
 

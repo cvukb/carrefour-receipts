@@ -26,7 +26,7 @@ Data flows left to right; each stage is independently runnable.
 | **Extract** | [user_api_extractor.py](../src/carrefour_receipts_api/user_api_extractor.py) | JSON under `data/` |
 | **Load (EL)** | [elt/load.py](../src/carrefour_receipts_api/elt/load.py) (dlt) | `raw.*` tables in DuckDB |
 | **Transform (T)** | [transform/](../transform/) (dbt) | star schema + analytics marts |
-| **Process (Python in dbt)** | [matching.py](../src/carrefour_receipts_api/matching.py), [categorization.py](../src/carrefour_receipts_api/categorization.py), [embeddings.py](../src/carrefour_receipts_api/embeddings.py) | imported by the dbt Python models |
+| **Process (Python in dbt)** | [categorization.py](../src/carrefour_receipts_api/categorization.py) | imported by the dbt Python model `dim_products` |
 | **Serve** | [dashboard/Dashboard.py](../src/carrefour_receipts_api/dashboard/Dashboard.py) (Streamlit) | interactive dashboard + NL [assistant](assistant.md) (text-to-SQL) |
 
 ## Design choices
@@ -37,12 +37,12 @@ Data flows left to right; each stage is independently runnable.
   stack; they do not duplicate the dbt model catalog.
 - **ELT, not ETL.** dlt loads raw data unchanged (auto-unnesting nested JSON into child
   tables); all transformation happens in dbt where it is tested.
-- **Env-driven config.** Paths, the DuckDB location and matching thresholds live in
+- **Env-driven config.** Paths, the DuckDB location and the product decisions file live in
   [config.py](../src/carrefour_receipts_api/config.py) / `.env`, never hard-coded.
   dbt Python models read these from the environment (dbt vars aren't visible to them).
-- **CI-safe by construction.** The fidélité match and product categorization use
-  rapidfuzz (deterministic), so the whole dbt build runs in CI without downloading any
-  model. The fastembed (ONNX) path is optional and off by default.
+- **CI-safe by construction.** Product classification is plain keyword matching, so the
+  whole dbt build runs in CI without any model. Asking a model (`make classify`) is a
+  separate, optional step whose answers land in a local file.
 - **No MongoDB.** The legacy MongoDB aggregation pipelines were fully removed; the modern
   stack replaces them.
 - **Deployment boundary.** Auth + extraction stay host-side CLI (they need a real browser for
