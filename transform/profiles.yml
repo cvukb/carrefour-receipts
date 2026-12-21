@@ -1,10 +1,11 @@
 # dbt-duckdb profile. The DuckDB file is produced by the dlt loader
-# (see carrefour_receipts_api.elt.load). Path is resolved relative to the
-# directory dbt runs in; override with DUCKDB_PATH (CI uses an absolute path).
+# (see carrefour_receipts_api.elt.load). Override it with DUCKDB_PATH. dbt runs in
+# transform/ and reads .env by itself, so a relative value is taken from the
+# repository root, like everywhere else.
 carrefour:
   target: dev
   outputs:
     dev:
       type: duckdb
-      path: "{{ env_var('DUCKDB_PATH', '../carrefour.duckdb') }}"
+      path: "{% set db = env_var('DUCKDB_PATH', 'carrefour.duckdb') %}{{ db if db.startswith('/') else '../' ~ db }}"
       threads: 4
