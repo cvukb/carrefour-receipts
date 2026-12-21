@@ -64,11 +64,46 @@ question ─▶ Pydantic AI agent ── any model
 | [grounding.py](../src/carrefour_receipts_api/assistant/grounding.py) | schema card, metric definitions, example queries |
 | [sql_guard.py](../src/carrefour_receipts_api/assistant/sql_guard.py) | static allowlist: one `SELECT` over `main.{fct_,dim_,int_,mart_}` |
 | [read_only_runner.py](../src/carrefour_receipts_api/assistant/read_only_runner.py) | execution, timeout, physical-plan check |
+| [mcp_server.py](../src/carrefour_receipts_api/assistant/mcp_server.py) | the same data for other MCP clients |
 | [charts.py](../src/carrefour_receipts_api/assistant/charts.py) | Plotly figures |
 
 The loyalty card number lives in the same DuckDB file (`raw.*`, `stg_*`), so three
 independent barriers protect it: the static guard, a connection that cannot write or reach
 files and network, and a check of the tables DuckDB's own planner is about to scan.
+
+## From Claude Code or Claude Desktop (MCP)
+
+A local MCP server gives any MCP client the same data, without the dashboard. It holds no
+model: the client brings its own. Two read-only tools, behind the same three barriers:
+
+- `describe_data`: tables, metric definitions, period covered, example queries;
+- `run_sql`: one `SELECT`, up to 200 rows returned.
+
+Claude Code, from this directory:
+
+```bash
+claude mcp add --scope user carrefour -- "$(which uv)" --directory "$PWD" run --extra mcp python -m carrefour_receipts_api.assistant.mcp_server
+```
+
+Claude Desktop, in `claude_desktop_config.json` (absolute paths, `which uv` gives the first):
+
+```json
+{
+  "mcpServers": {
+    "carrefour": {
+      "command": "/path/to/uv",
+      "args": ["--directory", "/path/to/carrefour_receipts", "run", "--extra", "mcp",
+               "python", "-m", "carrefour_receipts_api.assistant.mcp_server"]
+    }
+  }
+}
+```
+
+The client starts the server itself, with no network port, and the database is open only
+during a call, so `make build` is not blocked. Results go to the client's model provider,
+and **the conversation may hold other connectors** (mail, web): the server asks the model not
+to pass your data on, which is an instruction, not a barrier. The 40-question score above
+was measured on the dashboard assistant, not on this server. No charts.
 
 ## Why Pydantic AI
 

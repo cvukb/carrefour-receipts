@@ -81,7 +81,7 @@ places:
 | [docs/analysis.md](docs/analysis.md) | Inflation, spending breakdown, forecast: methods and limits |
 | [docs/nutrition.md](docs/nutrition.md) | Servings and nutrients: sources, conventions, limits |
 | [docs/dashboard.md](docs/dashboard.md) | Running the Streamlit dashboard (local + Docker) |
-| [docs/assistant.md](docs/assistant.md) | Natural-language SQL assistant (subscription, API or local; setup, architecture) |
+| [docs/assistant.md](docs/assistant.md) | Natural-language SQL assistant (subscription, API or local; setup, architecture) and MCP server |
 | [docs/deployment.md](docs/deployment.md) | Containerized batch ingestion (`make build` as a re-runnable job) |
 | [docs/development.md](docs/development.md) | Setup, extras, Make targets, tests/CI, env vars |
 

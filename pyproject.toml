@@ -66,11 +66,17 @@ assistant = [
     "plotly>=6.0",
     "sqlglot>=29",
 ]
+# MCP server: the same guarded data for Claude Code, Claude Desktop or any MCP client.
+mcp = [
+    "mcp>=2.3,<3",
+    "duckdb>=1.1",
+    "sqlglot>=29",
+]
 # Convenience aggregate for local development: the full runnable stack (pipeline +
 # dashboard + assistant + auth service). The heavy `scraping` extra (playwright) stays opt-in.
 # `make install` uses this; the Docker image and CI keep their own lean subsets.
 all = [
-    "carrefour_receipts_api[elt,analysis,dashboard,assistant,api]",
+    "carrefour_receipts_api[elt,analysis,dashboard,assistant,api,mcp]",
 ]
 
 [dependency-groups]

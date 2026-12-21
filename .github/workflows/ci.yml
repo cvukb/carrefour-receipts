@@ -28,7 +28,7 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync --extra elt --extra analysis --extra dashboard --extra api --extra assistant
+        run: uv sync --extra elt --extra analysis --extra dashboard --extra api --extra assistant --extra mcp
 
       - name: Ruff lint
         run: uv run ruff check src tests tools transform

@@ -166,6 +166,7 @@ all = [
     { name = "duckdb" },
     { name = "fastapi" },
     { name = "matplotlib" },
+    { name = "mcp" },
     { name = "plotly" },
     { name = "pydantic-ai-slim", extra = ["anthropic", "claude-agent", "openai"] },
     { name = "python-multipart" },
@@ -202,6 +203,11 @@ elt = [
     { name = "dlt", extra = ["duckdb"] },
     { name = "duckdb" },
 ]
+mcp = [
+    { name = "duckdb" },
+    { name = "mcp" },
+    { name = "sqlglot" },
+]
 scraping = [
     { name = "curl-cffi" },
     { name = "patchright" },
@@ -222,15 +228,17 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "carrefour-receipts-api", extras = ["elt", "analysis", "dashboard", "assistant", "api"], marker = "extra == 'all'" },
+    { name = "carrefour-receipts-api", extras = ["elt", "analysis", "dashboard", "assistant", "api", "mcp"], marker = "extra == 'all'" },
     { name = "curl-cffi", marker = "extra == 'scraping'", specifier = ">=0.7" },
     { name = "dbt-duckdb", marker = "extra == 'elt'", specifier = ">=1.9" },
     { name = "dlt", extras = ["duckdb"], marker = "extra == 'elt'", specifier = ">=1.27.2" },
     { name = "duckdb", marker = "extra == 'dashboard'", specifier = ">=1.1" },
     { name = "duckdb", marker = "extra == 'elt'", specifier = ">=1.1" },
+    { name = "duckdb", marker = "extra == 'mcp'", specifier = ">=1.1" },
     { name = "fastapi", marker = "extra == 'api'", specifier = ">=0.110" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "matplotlib", marker = "extra == 'analysis'", specifier = ">=3.8" },
+    { name = "mcp", marker = "extra == 'mcp'", specifier = ">=2.3,<3" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "pandas", specifier = ">=2.0" },
     { name = "patchright", marker = "extra == 'scraping'", specifier = ">=1.44" },
@@ -247,11 +255,12 @@ requires-dist = [
     { name = "scipy", marker = "extra == 'analysis'", specifier = ">=1.11" },
     { name = "seaborn", marker = "extra == 'analysis'", specifier = ">=0.13" },
     { name = "sqlglot", marker = "extra == 'assistant'", specifier = ">=29" },
+    { name = "sqlglot", marker = "extra == 'mcp'", specifier = ">=29" },
     { name = "streamlit", marker = "extra == 'dashboard'", specifier = ">=1.50" },
     { name = "structlog", specifier = ">=24.1" },
     { name = "uvicorn", extras = ["standard"], marker = "extra == 'api'", specifier = ">=0.30" },
 ]
-provides-extras = ["elt", "analysis", "scraping", "dashboard", "api", "assistant", "all"]
+provides-extras = ["elt", "analysis", "scraping", "dashboard", "api", "assistant", "mcp", "all"]
 
 [package.metadata.requires-dev]
 dev = [
