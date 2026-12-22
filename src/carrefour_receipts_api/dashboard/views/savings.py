@@ -67,7 +67,7 @@ def _history_note(months: pd.DataFrame) -> tuple[str | None, str]:
 def key_figures(months: pd.DataFrame) -> None:
     shelf, discount = months["shelf_spend"].sum(), months["immediate_discount"].sum()
     spent, earned = months["loyalty_burned"].sum(), months["loyalty_earned"].sum()
-    vouchers = months["voucher_saving"].sum()
+    vouchers, coupons = months["voucher_saving"].sum(), months["coupon_discount"].sum()
     history_note, history_help = _history_note(months)
     unknown = int(months["loyalty_earned"].isna().sum())
     known = len(months) - unknown
@@ -78,7 +78,12 @@ def key_figures(months: pd.DataFrame) -> None:
             "Remises en caisse, cagnotte dépensée et bons d'achat à prix réduit, rapportés au "
             "prix rayon.",
         ),
-        Tile("Remises en caisse", euro(discount), "Coupons et codes promo compris."),
+        Tile(
+            "Remises en caisse",
+            euro(discount),
+            "Promotions sur les articles et coupons de caisse, qui ne désignent aucun article.",
+            note=f"Coupons : {euro(coupons)}" if coupons else None,
+        ),
         Tile(
             "Cagnotte dépensée",
             euro(spent),
@@ -207,7 +212,8 @@ def discounts(months: pd.DataFrame) -> None:
     colors, all_months = theme(), months["year_month"].tolist()
     fig = figure(unit="€", hover="x unified", legend=True)
     series = {
-        "Remises en caisse": ("immediate_discount", colors.series[0]),
+        "Promotions": ("promotion_discount", colors.series[0]),
+        "Coupons de caisse": ("coupon_discount", colors.series[3]),
         "Cagnotte dépensée": ("loyalty_burned", colors.series[1]),
         "Bons d'achat à prix réduit": ("voucher_saving", colors.series[2]),
     }

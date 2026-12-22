@@ -167,6 +167,12 @@ models:
         tests: [not_null, unique]
       - name: total_paid
         tests: [not_null]
+      - name: coupon_discount
+        description: "Checkout coupons (\"Coupon Rem Caisse\"), part of immediate_discount; they name no article. Receipts only."
+        tests: [not_null]
+      - name: promotion_discount
+        description: "Rest of immediate_discount: promotions on the articles themselves."
+        tests: [not_null]
       - name: shelf_spend
         description: "Before checkout discounts: total_paid + immediate_discount."
       - name: discount_rate

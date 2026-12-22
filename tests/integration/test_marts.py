@@ -149,6 +149,17 @@ def test_overview_keeps_unknown_loyalty_unknown(demo):
     ).fetchone() == (1, "2025-12")
 
 
+def test_checkout_discounts_split_into_promotions_and_coupons(demo):
+    total, promotions, coupons, in_receipts = demo.execute(
+        """select sum(immediate_discount), sum(promotion_discount), sum(coupon_discount),
+                  (select sum(coupon_amount) from stg_receipt_coupons)
+           from mart_monthly_overview"""
+    ).fetchone()
+    assert coupons > 0 and promotions > 0
+    assert coupons == pytest.approx(in_receipts)
+    assert promotions + coupons == pytest.approx(total)
+
+
 def test_vouchers_bought_at_a_discount_are_a_saving(demo):
     paid, saved = demo.execute(
         "select sum(voucher_payment), sum(voucher_saving) from mart_monthly_overview"
