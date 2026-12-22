@@ -39,6 +39,43 @@ def test_loyalty_coverage_tells_known_from_unknown(demo):
     ).fetchone() == (True,)
 
 
+def test_spent_cagnotte_comes_from_the_payments_not_the_history(tmp_path, build_marts):
+    """A history without the spend must not hide what the receipts paid with the cagnotte."""
+    write(
+        tmp_path / "receipts",
+        [
+            receipt(
+                "20240305",
+                lines=[("PAIN", "5.5", 1, None, 10, 0)],
+                before=10,
+                paid=10,
+                payments=[("Carte PASS", 6), ("Cagnotte fidélité", 4)],
+            )
+        ],
+    )
+    month = {
+        "_id": "202403",
+        "history": [
+            {
+                "operationId": "64070450009",
+                "date": "2024-03-05",
+                "store": "S",
+                "earned": 0.5,
+                "burned": 0.0,
+                "canceled": False,
+            }
+        ],
+    }
+    write(tmp_path / "loyalty", [month])
+    with duckdb.connect(str(build_marts(tmp_path)), read_only=True) as connection:
+        assert connection.execute(
+            "select coverage, burned_amount, burned_history, burned_gap from mart_loyalty_coverage"
+        ).fetchall() == [("operations", 4.0, 0.0, -4.0)]
+        assert connection.execute(
+            "select loyalty_burned from mart_monthly_overview"
+        ).fetchall() == [(4.0,)]
+
+
 def test_cancelled_orders_and_refunds_are_not_purchases(demo):
     assert demo.execute(
         "select count(*) from int_purchases where purchase_id = '200000005'"

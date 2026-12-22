@@ -48,10 +48,27 @@ def _voucher_discount() -> float:
     return float(mart("dim_settings")["gift_voucher_discount"].iloc[0])
 
 
+def _history_note(months: pd.DataFrame) -> tuple[str | None, str]:
+    """What the Carrefour history counts as spent, when it differs from the payments.
+
+    Compared on the months it covers only: the others have no history to disagree with.
+    Returns the note, and what the tooltip must add.
+    """
+    covered = months[months["loyalty_burned_history"].notna()]
+    history = covered["loyalty_burned_history"].sum()
+    if covered.empty or abs(history - covered["loyalty_burned"].sum()) < 0.5:
+        return None, ""
+    extra = " L'historique Carrefour, indiqué en dessous, peut oublier des dépenses."
+    if len(covered) < len(months):
+        extra += f" Il ne couvre que {len(covered)} mois sur {len(months)}."
+    return f"Historique : {euro(history)}", extra
+
+
 def key_figures(months: pd.DataFrame) -> None:
     shelf, discount = months["shelf_spend"].sum(), months["immediate_discount"].sum()
     spent, earned = months["loyalty_burned"].sum(), months["loyalty_earned"].sum()
     vouchers = months["voucher_saving"].sum()
+    history_note, history_help = _history_note(months)
     unknown = int(months["loyalty_earned"].isna().sum())
     known = len(months) - unknown
     tiles(
@@ -65,7 +82,8 @@ def key_figures(months: pd.DataFrame) -> None:
         Tile(
             "Cagnotte dépensée",
             euro(spent),
-            "Lue dans les paiements : connue pour tous les mois.",
+            "Lue dans les paiements : connue pour tous les mois." + history_help,
+            note=history_note,
         ),
         *(
             [
@@ -164,10 +182,11 @@ def loyalty(months: pd.DataFrame) -> None:
                 "Source": months["loyalty_coverage"].map(SOURCES),
                 "Gagné": months["loyalty_earned"],
                 "Dépensé": months["loyalty_burned"],
+                "Dépensé selon l'historique": months["loyalty_burned_history"],
             }
         ),
         "savings-loyalty",
-        {"Gagné": "price", "Dépensé": "price"},
+        {"Gagné": "price", "Dépensé": "price", "Dépensé selon l'historique": "price"},
     )
 
 

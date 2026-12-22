@@ -36,6 +36,7 @@ select
     l.coverage                                              as loyalty_coverage,
     l.earned_amount                                         as loyalty_earned,
     coalesce(l.burned_amount, 0)                            as loyalty_burned,
+    l.burned_history                                        as loyalty_burned_history,
     coalesce(v.voucher_payment, 0)                          as voucher_payment,
     round(coalesce(v.voucher_payment, 0) * settings.gift_voucher_discount, 2) as voucher_saving,
     coalesce(p.trip_count, 0)                               as trip_count,
