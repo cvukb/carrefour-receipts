@@ -62,7 +62,7 @@ repos:
 
       - id: pytest
         name: pytest (offline tests, on push)
-        entry: uv run pytest -m "not integration" --cov=carrefour_receipts_api --cov-report=term-missing -q
+        entry: uv run pytest -m "not integration" --cov=carrefour_receipts_api --cov-report=term-missing --cov-fail-under=75 -q
         language: system
         pass_filenames: false
         always_run: true

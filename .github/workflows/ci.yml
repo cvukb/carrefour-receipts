@@ -18,6 +18,7 @@ jobs:
   # The files, not the history: old commits hold numbers that only a rewrite would remove.
   secrets:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
 
@@ -28,8 +29,12 @@ jobs:
   # touches the live Carrefour API: the integration tests need a logged-in session.
   quality:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       DUCKDB_PATH: ${{ github.workspace }}/carrefour.duckdb
+      # No .env here: keep dbt's and dlt's usage statistics off, as locally.
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+      RUNTIME__DLTHUB_TELEMETRY: "false"
     steps:
       - uses: actions/checkout@v7
 

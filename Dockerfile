@@ -23,7 +23,11 @@ RUN uv sync --no-dev --extra dashboard --frozen
 
 EXPOSE 8501
 
+# Not root: the dashboard only reads the mounted database. The environment is already
+# built, so the venv's streamlit runs directly, without uv writing anything.
+RUN useradd --create-home app
+USER app
+
 # Streamlit needs to bind to all interfaces inside the container.
-CMD ["uv", "run", "--no-dev", "--extra", "dashboard", \
-     "streamlit", "run", "src/carrefour_receipts_api/dashboard/Dashboard.py", \
+CMD ["/app/.venv/bin/streamlit", "run", "src/carrefour_receipts_api/dashboard/Dashboard.py", \
      "--server.address=0.0.0.0", "--server.port=8501"]

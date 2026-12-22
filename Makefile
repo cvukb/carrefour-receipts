@@ -21,7 +21,7 @@ typecheck:  ## Mypy on the modern stack code (legacy modules excluded — unreso
 	uv run mypy $(STACK)
 
 test:  ## Run offline tests with coverage (skip live-API integration tests)
-	uv run pytest -m "not integration" --cov=carrefour_receipts_api --cov-report=term-missing -q
+	uv run pytest -m "not integration" --cov=carrefour_receipts_api --cov-report=term-missing --cov-fail-under=75 -q
 
 elt:  ## Load receipt + loyalty fixtures into DuckDB via dlt
 	uv run python -m carrefour_receipts_api.elt.load

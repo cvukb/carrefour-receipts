@@ -191,7 +191,7 @@ def habits(period: Scope) -> None:
     left, right = st.columns(2, gap="large")
     with left:
         st.markdown("**Dépense par jour de la semaine**")
-        weekday = trips.groupby(day.dt.weekday)["total_paid"].agg(["sum", "size", "mean"])
+        weekday = trips.groupby(day.dt.day_of_week)["total_paid"].agg(["sum", "size", "mean"])
         weekday = weekday.reindex(range(7), fill_value=0)
         fig = figure(height=280, unit="€")
         fig.add_bar(
