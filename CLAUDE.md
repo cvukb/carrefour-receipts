@@ -8,7 +8,11 @@ Single user, runs on their own machine. **The repository is public; the data is 
 - Commit a real amount, product label, store, date of purchase or card number: not in code,
   tests, docs, commit messages or screenshots. Tests use fictional data
   (`demo_data.py`, `tests/fixtures/`).
-- Print or ask for cookies, card numbers or the contents of `.env` and `data/secrets.yml`.
+- Read, print or ask for the values in `.env` and `data/secrets.yml` (cookies, card numbers,
+  keys). Names and defaults are in `.env.example`; a harmless setting may be appended to
+  `.env` without showing it; ask the user for any value you need.
+- Send personal data (amounts, labels, names, e-mail) to an outside service.
+- Skip a hook (`--no-verify`): fix what it reports.
 - Run something billed or using the model quota (`make eval-assistant`, `make classify`, a real
   API call) without being asked. Tests simulate the model.
 - Commit, push or open a pull request without being asked. `main` changes through a branch
@@ -20,13 +24,19 @@ Single user, runs on their own machine. **The repository is public; the data is 
 `make lint format-check typecheck test`, plus `make dbt` when `transform/` changed. A dashboard
 change also needs a look at the page (`make demo`: fictional data, separate database).
 
+Test a setting the way the user sets it, in `.env`, not exported in the shell. Say what was
+not verified (a page not looked at, a Docker image not built).
+
 `make build` and `make dbt` write to the user's own `carrefour.duckdb`; `make clean` deletes it,
-along with loyalty months Carrefour no longer serves.
+along with loyalty months Carrefour no longer serves. Back it up before anything that could
+damage it.
 
 ## Rules that are easy to break
 
 - **Unknown is NULL, never 0** (loyalty months, weights, nutrients). Show the share that is
   known; say what is estimated.
+- **When two sources disagree**, one is the reference and the other stays visible as a second
+  figure (cagnotte spent: payments first, loyalty history second).
 - **Card numbers stay in `raw` and `stg_`.** Any table named `fct_`, `dim_`, `int_` or `mart_` is
   readable by the assistant and the MCP server, so by a model provider.
 - **Describe new models and columns in the dbt YAML**: the assistant reads those descriptions.
