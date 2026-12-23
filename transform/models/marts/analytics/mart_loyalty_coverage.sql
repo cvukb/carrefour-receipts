@@ -10,7 +10,9 @@
 --
 -- "Unknown" covers the months where no receipt mentions the cagnotte at all: a true zero
 -- and a missing figure look the same there. `burned_amount` comes from the payments, so
--- it is known for every month.
+-- it is known for every month, history or not: the history can miss spends (none is
+-- recorded before March 2026 in one real extract, while the receipts show hundreds of
+-- euros paid with the cagnotte). `burned_gap` measures it.
 with store as (
     select
         strftime(receipt_date, '%Y-%m')           as year_month,
@@ -79,8 +81,10 @@ select
         when 'operations_empty' then 0
         when 'receipts'         then earned_receipts
     end                                           as earned_amount,
-    case when coverage = 'operations' then burned_operations else burned_receipts end
-                                                  as burned_amount,
+    burned_receipts                               as burned_amount,
+    -- What the history says was spent: a second opinion, NULL without history.
+    case when coverage = 'operations' then burned_operations end
+                                                  as burned_history,
     -- Measured only where both sources exist: how far the receipts are from the truth.
     case when coverage = 'operations' then earned_operations - earned_receipts end
                                                   as earned_gap,

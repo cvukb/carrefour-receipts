@@ -60,6 +60,10 @@ where the figure comes from:
 | `receipts` | summed from receipts and orders; `earned_gap` measures the difference where both exist |
 | `unknown` | NULL: no source mentions the cagnotte that month |
 
+The cagnotte **spent** (`burned_amount`) always comes from the payments on the receipts and
+orders, whatever `coverage` says: the history can miss spends. It stays available as
+`burned_history`, and `burned_gap` is the difference.
+
 ## ELT — Drive orders flatten
 
 Drive order JSON nests each line's price under **dynamic dict keys**

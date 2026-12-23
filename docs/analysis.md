@@ -39,7 +39,9 @@ a price rise on a renamed product counts as `assortment`.
 
 The real discount rate adds three things of different natures, over the shelf price:
 
-- `immediate_discount`: checkout discounts, coupons and promo codes, read on the receipts;
+- `immediate_discount`: checkout discounts, coupons and promo codes, read on the receipts.
+  `coupon_discount` is the part given by the "Coupon Rem Caisse" lines, which reduce the
+  total without naming an article; `promotion_discount` is the rest, on the articles;
 - `loyalty_burned`: cagnotte spent, read in the payments. What is *earned* is shown apart,
   because it is only a promise, and it is unknown for some months;
 - `voucher_saving`: gift vouchers bought below their face value. The till cannot know, so

@@ -48,10 +48,27 @@ def _voucher_discount() -> float:
     return float(mart("dim_settings")["gift_voucher_discount"].iloc[0])
 
 
+def _history_note(months: pd.DataFrame) -> tuple[str | None, str]:
+    """What the Carrefour history counts as spent, when it differs from the payments.
+
+    Compared on the months it covers only: the others have no history to disagree with.
+    Returns the note, and what the tooltip must add.
+    """
+    covered = months[months["loyalty_burned_history"].notna()]
+    history = covered["loyalty_burned_history"].sum()
+    if covered.empty or abs(history - covered["loyalty_burned"].sum()) < 0.5:
+        return None, ""
+    extra = " L'historique Carrefour, indiqué en dessous, peut oublier des dépenses."
+    if len(covered) < len(months):
+        extra += f" Il ne couvre que {len(covered)} mois sur {len(months)}."
+    return f"Historique : {euro(history)}", extra
+
+
 def key_figures(months: pd.DataFrame) -> None:
     shelf, discount = months["shelf_spend"].sum(), months["immediate_discount"].sum()
     spent, earned = months["loyalty_burned"].sum(), months["loyalty_earned"].sum()
-    vouchers = months["voucher_saving"].sum()
+    vouchers, coupons = months["voucher_saving"].sum(), months["coupon_discount"].sum()
+    history_note, history_help = _history_note(months)
     unknown = int(months["loyalty_earned"].isna().sum())
     known = len(months) - unknown
     tiles(
@@ -61,11 +78,17 @@ def key_figures(months: pd.DataFrame) -> None:
             "Remises en caisse, cagnotte dépensée et bons d'achat à prix réduit, rapportés au "
             "prix rayon.",
         ),
-        Tile("Remises en caisse", euro(discount), "Coupons et codes promo compris."),
+        Tile(
+            "Remises en caisse",
+            euro(discount),
+            "Promotions sur les articles et coupons de caisse, qui ne désignent aucun article.",
+            note=f"Coupons : {euro(coupons)}" if coupons else None,
+        ),
         Tile(
             "Cagnotte dépensée",
             euro(spent),
-            "Lue dans les paiements : connue pour tous les mois.",
+            "Lue dans les paiements : connue pour tous les mois." + history_help,
+            note=history_note,
         ),
         *(
             [
@@ -164,10 +187,11 @@ def loyalty(months: pd.DataFrame) -> None:
                 "Source": months["loyalty_coverage"].map(SOURCES),
                 "Gagné": months["loyalty_earned"],
                 "Dépensé": months["loyalty_burned"],
+                "Dépensé selon l'historique": months["loyalty_burned_history"],
             }
         ),
         "savings-loyalty",
-        {"Gagné": "price", "Dépensé": "price"},
+        {"Gagné": "price", "Dépensé": "price", "Dépensé selon l'historique": "price"},
     )
 
 
@@ -188,7 +212,8 @@ def discounts(months: pd.DataFrame) -> None:
     colors, all_months = theme(), months["year_month"].tolist()
     fig = figure(unit="€", hover="x unified", legend=True)
     series = {
-        "Remises en caisse": ("immediate_discount", colors.series[0]),
+        "Promotions": ("promotion_discount", colors.series[0]),
+        "Coupons de caisse": ("coupon_discount", colors.series[3]),
         "Cagnotte dépensée": ("loyalty_burned", colors.series[1]),
         "Bons d'achat à prix réduit": ("voucher_saving", colors.series[2]),
     }
