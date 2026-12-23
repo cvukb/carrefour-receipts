@@ -11,9 +11,7 @@ Single user, runs on their own machine. **The repository is public; the data is 
 - Read, print or ask for the values in `.env` and `data/secrets.yml` (cookies, card numbers,
   keys). Names and defaults are in `.env.example`; a harmless setting may be appended to
   `.env` without showing it; ask the user for any value you need.
-- Send personal data (amounts, labels, stores, names, e-mail) to an outside service: web
-  searches and documentation lookups included. Names of the user's own providers (bank,
-  insurer, voucher seller) stay out of the repository too.
+- Send personal data (amounts, labels, names, e-mail) to an outside service.
 - Skip a hook (`--no-verify`): fix what it reports.
 - Run something billed or using the model quota (`make eval-assistant`, `make classify`, a real
   API call) without being asked. Tests simulate the model.
@@ -31,7 +29,7 @@ not verified (a page not looked at, a Docker image not built).
 
 `make build` and `make dbt` write to the user's own `carrefour.duckdb`; `make clean` deletes it,
 along with loyalty months Carrefour no longer serves. Back it up before anything that could
-damage it. Copies of real data go to `$TMPDIR` only, and are deleted at the end.
+damage it.
 
 ## Rules that are easy to break
 
