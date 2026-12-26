@@ -106,8 +106,8 @@ location). Used by the containerized batch to keep state on a persistent volume 
 `pytest` markers (see `pyproject.toml`): `fast`, and `integration` (hits the live API;
 needs local cookies/secrets). CI runs `-m "not integration"`. `tests/conftest.py` builds
 real databases (loader + dbt) on fictional data with known answers: see
-`tests/integration/test_marts.py`. Coverage: `make test` adds `--cov=carrefour_receipts_api
---cov-report=term-missing`.
+`tests/integration/test_marts.py`. Coverage: `make test` reports it and fails below 75%
+(`--cov-fail-under`, also in the push hook).
 
 ## CI
 
@@ -132,6 +132,7 @@ defaults in [.env.example](../.env.example):
 | `CARREFOUR_TLS_IMPERSONATE` | `edge101` | curl_cffi browser TLS fingerprint (past Cloudflare) |
 | `DUCKDB_PATH` | `carrefour.duckdb` | DuckDB file (also read by the dbt profile) |
 | `DUCKDB_DATASET` | `raw` | dlt target schema |
+| `DBT_SEND_ANONYMOUS_USAGE_STATS`, `RUNTIME__DLTHUB_TELEMETRY` | _(sent)_ | set both to `false` to keep dbt's and dlt's anonymous usage statistics off ([dbt](https://docs.getdbt.com/reference/global-configs/usage-stats), [dlt](https://dlthub.com/docs/reference/telemetry)) |
 | `RECEIPTS_SOURCE_DIR`, `LOYALTY_SOURCE_DIR`, `ORDERS_SOURCE_DIR` | fixtures | ELT inputs (dirs of JSON) |
 | `PRODUCT_LABELS_FILE` | `data/product_labels.csv` | your label → subcategory decisions ([how](processing.md)) |
 | `GIFT_VOUCHER_DISCOUNT_PERCENT` | `0` | discount at which you buy gift vouchers ([how](analysis.md#savings--mart_monthly_overview)) |
