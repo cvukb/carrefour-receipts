@@ -5,7 +5,7 @@
 # The image ships only the dashboard surface (no scraping/ml). It expects a
 # pre-built DuckDB file (run `make build` on the host) mounted at /data.
 # Pinned, as a named stage so that Dependabot can bump it. Same version as in the CI.
-FROM ghcr.io/astral-sh/uv:0.12.17 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 
 FROM python:3.13-slim
 

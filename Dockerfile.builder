@@ -7,7 +7,7 @@
 # does NOT extract from Carrefour (no browser); it only transforms files already
 # extracted on the host.
 # Pinned, as a named stage so that Dependabot can bump it. Same version as in the CI.
-FROM ghcr.io/astral-sh/uv:0.12.17 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 
 FROM python:3.13-slim
 
