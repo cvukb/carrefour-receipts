@@ -23,3 +23,8 @@ updates:
     directory: /
     schedule:
       interval: quarterly
+    # The Python version moves by hand: images, CI and pyproject.toml together, once the
+    # locked dependencies ship wheels for it. Patch releases still come through.
+    ignore:
+      - dependency-name: python
+        update-types: [version-update:semver-major, version-update:semver-minor]
