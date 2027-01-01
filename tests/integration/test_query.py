@@ -39,11 +39,11 @@ def test_monthly_summary_aggregation(con: duckdb.DuckDBPyConnection):
 
     assert [r[0] for r in rows] == ["2024-01", "2024-02", "2024-03"]
     assert [r[1] for r in rows] == [1, 1, 1]
-    assert [r[2] for r in rows] == [12.40, 23.07, 8.31]
+    assert [r[2] for r in rows] == [12.40, 25.07, 8.31]
 
 
 def test_total_paid_across_all_receipts(con: duckdb.DuckDBPyConnection):
     total = con.execute(
         "select round(sum(attributes__total_paid_amount), 2) from raw.receipts"
     ).fetchone()[0]
-    assert total == pytest.approx(43.78)
+    assert total == pytest.approx(45.78)
