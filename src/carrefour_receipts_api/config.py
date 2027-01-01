@@ -87,6 +87,9 @@ RECEIPTS_SOURCE_DIR: str = _get("RECEIPTS_SOURCE_DIR", "tests/fixtures/receipts"
 LOYALTY_SOURCE_DIR: str = _get("LOYALTY_SOURCE_DIR", "tests/fixtures/loyalty")
 ORDERS_SOURCE_DIR: str = _get("ORDERS_SOURCE_DIR", "tests/fixtures/orders")
 
+# `make backup` writes there: outside the repository.
+BACKUP_DIR: str = _get("BACKUP_DIR", "~/carrefour-backups")
+
 # --- Product classification (dbt Python model dim_products) -------------------
 # Your own label -> subcategory decisions, written by `make classify` and meant to be
 # corrected by hand. They win over the generic keywords. Contains your real purchases:

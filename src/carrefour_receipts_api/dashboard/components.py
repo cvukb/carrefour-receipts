@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from datetime import date
 from typing import Any, Literal
 
 import pandas as pd
@@ -63,6 +64,21 @@ def month_name(year_month: str, *, short: bool = False) -> str:
     """``2026-04`` -> ``avril 2026`` (or ``avr. 2026``)."""
     names = MONTHS_SHORT if short else MONTHS_FR
     return f"{names[int(year_month[5:7]) - 1]} {year_month[:4]}"
+
+
+# Receipts older than this: time to extract again.
+STALE_AFTER_DAYS = 45
+
+
+def stale_warning(last: date, today: date) -> str | None:
+    """What to say when the latest purchase loaded is old."""
+    days = (today - last).days
+    if days <= STALE_AFTER_DAYS:
+        return None
+    return (
+        f"Le dernier achat chargé date de {days} jours. Une nouvelle extraction est conseillée : "
+        "Carrefour ne garde qu'environ un an de fidélité."
+    )
 
 
 def month_ranges(year_months: Sequence[str]) -> str:

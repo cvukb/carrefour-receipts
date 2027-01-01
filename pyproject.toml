@@ -90,6 +90,7 @@ dev = [
     "pandas-stubs>=2.0",
     "types-PyYAML>=6.0",
     "types-requests>=2.31",
+    "pytest-xdist>=3.9.0",
 ]
 
 [project.urls]

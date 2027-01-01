@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 import pandas as pd
 import streamlit as st
 
@@ -12,6 +14,7 @@ from carrefour_receipts_api.dashboard.components import (
     month_ranges,
     number,
     percent,
+    stale_warning,
     table,
     tiles,
 )
@@ -142,6 +145,11 @@ def history() -> None:
         for channel, name in CHANNEL_LABELS.items()
         if (purchases["channel"] == channel).any()
     ]
+    last = pd.to_datetime(purchases["purchase_date"]).max()
+    if pd.notna(last):
+        facts.append(f"dernier achat chargé : {last:%d/%m/%Y}")
+        if warning := stale_warning(last.date(), date.today()):
+            st.warning(warning)
     if partial:
         facts.append(f"mois vus en partie, écartés des comparaisons : {month_ranges(partial)}")
     if empty:

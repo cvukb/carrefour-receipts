@@ -15,8 +15,8 @@ Single user, runs on their own machine. **The repository is public; the data is 
 - Skip a hook (`--no-verify`): fix what it reports.
 - Run something billed or using the model quota (`make eval-assistant`, `make classify`, a real
   API call) without being asked. Tests simulate the model.
-- Commit, push or open a pull request without being asked. `main` changes through a branch
-  and a pull request.
+- Commit, push or open a pull request without being asked. Changes reach `main` through a pull
+  request; the user may push a small, safe one to it directly.
 - Work around a site that refuses automated access.
 
 ## Check your work

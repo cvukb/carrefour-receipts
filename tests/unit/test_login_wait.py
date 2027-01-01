@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from carrefour_receipts_api.auth_service.browser import _wait_for_login
+from carrefour_receipts_api.auth_service import browser
 
 pytestmark = pytest.mark.fast
 
@@ -29,7 +29,7 @@ class _Browsing:
 
 
 def _wait(browsing, timeout_s=0.05):
-    asyncio.run(_wait_for_login(browsing, ACCOUNT, timeout_s, poll_s=0.001))
+    asyncio.run(browser._wait_for_login(browsing, ACCOUNT, timeout_s, poll_s=0.001))
 
 
 def test_coming_back_from_the_sso_is_a_login():
@@ -43,5 +43,6 @@ def test_browsing_the_shop_is_not_a_login():
         _wait(_Browsing(HOME, HOME + "drive"))
 
 
-def test_staying_on_the_account_page_means_already_signed_in():
+def test_staying_on_the_account_page_means_already_signed_in(monkeypatch):
+    monkeypatch.setattr(browser, "_ALREADY_SIGNED_IN_S", 0.01)  # ten real seconds otherwise
     _wait(_Browsing(ACCOUNT), timeout_s=20)

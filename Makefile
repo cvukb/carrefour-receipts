@@ -1,9 +1,9 @@
-.PHONY: audit refresh-cpi refresh-ciqual classify demo eval-assistant install lint format format-check typecheck test elt dbt build clean dashboard assistant docs-dbt docker-build docker-run auth-service
+.PHONY: audit backup refresh-cpi refresh-ciqual classify demo eval-assistant install lint format format-check typecheck test elt dbt build clean dashboard assistant docs-dbt docker-build docker-run auth-service
 
 # Dev workflow. Requires `uv` (https://docs.astral.sh/uv/).
 
 # Modern data stack modules — mypy scope (legacy modules have unresolved typing debt).
-STACK := src/carrefour_receipts_api/config.py src/carrefour_receipts_api/db.py src/carrefour_receipts_api/demo_data.py src/carrefour_receipts_api/categorization.py src/carrefour_receipts_api/analysis src/carrefour_receipts_api/logging_config.py src/carrefour_receipts_api/elt src/carrefour_receipts_api/dashboard src/carrefour_receipts_api/auth_service src/carrefour_receipts_api/assistant
+STACK := src/carrefour_receipts_api/config.py src/carrefour_receipts_api/db.py src/carrefour_receipts_api/backup.py src/carrefour_receipts_api/demo_data.py src/carrefour_receipts_api/categorization.py src/carrefour_receipts_api/analysis src/carrefour_receipts_api/logging_config.py src/carrefour_receipts_api/elt src/carrefour_receipts_api/dashboard src/carrefour_receipts_api/auth_service src/carrefour_receipts_api/assistant
 
 install:  ## Create the venv and install the full local stack (dev + `all` extra)
 	uv sync --extra all
@@ -21,7 +21,7 @@ typecheck:  ## Mypy on the modern stack code (legacy modules excluded — unreso
 	uv run mypy $(STACK)
 
 test:  ## Run offline tests with coverage (skip live-API integration tests)
-	uv run pytest -m "not integration" --cov=carrefour_receipts_api --cov-report=term-missing --cov-fail-under=75 -q
+	uv run pytest -n 4 -m "not integration" --cov=carrefour_receipts_api --cov-report=term-missing --cov-fail-under=75 -q
 
 elt:  ## Load receipt + loyalty fixtures into DuckDB via dlt
 	uv run python -m carrefour_receipts_api.elt.load
@@ -48,6 +48,9 @@ refresh-cpi:  ## Download the latest INSEE food price index (then `make dbt`)
 
 refresh-ciqual:  ## Extract the foods of seed_foods.csv from Anses's composition table (then `make dbt`)
 	uv run --with openpyxl python tools/refresh_ciqual.py
+
+backup:  ## Dated zip of extractions + database in BACKUP_DIR (never cookies or secrets)
+	uv run --extra elt python -m carrefour_receipts_api.backup
 
 audit:  ## Known vulnerabilities in the locked dependencies (experimental uv command)
 	uv audit --frozen --preview-features audit-command
